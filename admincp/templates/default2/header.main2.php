@@ -91,11 +91,16 @@ if (!$isgetcont) {
     echo $_SESSION["admin_template"];
     echo "/css/typekit-offline.css?v=";
     echo $versioncatch;
+    echo "\" rel=\"stylesheet\" />\n<link href=\"templates/";
+    echo $_SESSION["admin_template"];
+    echo "/css/arabpanel-admin.css?v=";
+    echo $versioncatch;
     echo "\" rel=\"stylesheet\" />\n\n <script type=\"application/javascript\">\n\n     // adds mobile browser class to html tag\n     var ua = navigator.userAgent.toLowerCase();\n     function removeSpaces(ua) {\n         return ua.split(' ').join('');\n     }\n     ua = removeSpaces(ua);\n     var iOS = ua.match(/(iphone|ipod|ipad)/);\n     if(iOS) {\n         \$('html').addClass('ios');\n     }\n     var iPad = ua.match(/(ipad)/);\n     if(iPad) {\n         \$('html').addClass('ipad');\n     }\n     var iPhone = ua.match(/(iphone|ipod)/);\n     if(iPhone) {\n         \$('html').addClass('iphone');\n     }\n     var android = ua.indexOf(\"android\") > -1;\n     if(android) {\n         \$('html').addClass('android');\n     }\n     var android4 = ua.indexOf(\"android4\") > -1;\n     if(android4) {\n         \$('html').addClass('android4');\n     }\n     var android2 = ua.indexOf(\"android2\") > -1;\n     if(android2) {\n         \$('html').addClass('android2');\n     }\n\n\n </script>\n\n\n</head>\n\n\n\n<body class=\"main2 ";
     echo $_SESSION["admintheme"];
     echo "\">\n\n\n\n    <div id=\"main_loader\" style=\"display: none;\">\n<div class=\"aProgress\"><div class=\"aBar slow\"></div><div class=\"aSpinner\"><div class=\"spinner-icon\"></div></div></div>\n</div>\n\n<div id=\"subpage\"  style=\"position: fixed; top: 0px; right: 0px; background: none repeat scroll 0% 0% white; border-left: 1px solid rgb(204, 204, 204); z-index: 1001; bottom: 0px; box-shadow: 0px 0px 10px 5px #ccc; left: 400px;display: none;\">\n  <div id=\"subpageheader\" class=\"clearfix\" style=\"padding:0 15px;background:#f4f4f4\">\n    <div style=\"float: left;\">\n        <span id=\"subpageheader_txt\">";
     echo $LNG["home"];
     echo "</span>\n    </div>\n\n    <div id=\"subpageheader_txt_profile\" style=\"float: right; line-height: 50px !important; margin-right: 20px;\" >\n        <input type=\"button\" value=\"X\" name=\"close\" class=\"close-edit\" id=\"closesubpage\"/>\n    </div>\n\n\n    <div style=\"clear: both;\"></div>\n  </div>\n  <iframe id=\"subpageiframe2\"  frameborder=\"0\" src=\"\" style=\"top:50px;z-index: 9;\"></iframe>\n</div>\n\n<div id=\"iframeforedit\"></div>\n\n\n<div class=\"firstDiv  column-tabbing\">\n\n\n<!--\n<i class=\"fa fa-pencil-square-o\"></i>\n-->\n\n\n";
+    include __DIR__ . "/../default/arabpanel_shell.php";
 }
 
 ?>

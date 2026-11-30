@@ -212,7 +212,9 @@ if ((($username && $password) || ($otp && !empty($_SESSION["otp_pending_admin_id
                             setcookie("FUSION_ADPW", $tmppass, time() - 90);
                         }
                         saveSettings("loginfailed", 0);
-                        loginDevices($_SESSION["deviceid"], $_SESSION["adminid"]);
+                        if (function_exists("loginDevices")) {
+                            loginDevices($_SESSION["deviceid"], $_SESSION["adminid"]);
+                        }
                         if ($_SESSION["admin_afterlogin_re"]) {
                             header("Location:" . $_SESSION["admin_afterlogin_re"]);
                             echo "<script>location.href='" . $_SESSION["admin_afterlogin_re"] . "';</script> ";
