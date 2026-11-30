@@ -39,16 +39,7 @@ if ($action == "verifyphone") {
         $POST["channel"] = $verifyby;
         $POST["accesskey"] = md5($licinfo["licensekey"] . "369");
         $POST["to"] = "+" . $phonenumber1 . $phonenumber;
-        $url = "https://cp.dhru.com/submit/verifylicense";
-        $Result = initCurl($url, $POST);
-        SMSCreditLog($Result, $phonenumber1 . $phonenumber);
-        $res = json_decode($Result, true);
-        if ($res["status"] == "success") {
-            $_SESSION["phonetoverify"] = $phonenumber1 . $phonenumber;
-            echo "showdiv:#verifyotp:Enter OTP to verify your phone number:.phoness";
-        } else {
-            echo "error: Unable to send OTP check phone number or contact support::#otpcounter";
-        }
+        echo "error: Phone OTP via Dhru Cloud is disabled in standalone mode::#otpcounter";
     } else {
         echo "error: Phone and Country code required::#otpcounter";
     }

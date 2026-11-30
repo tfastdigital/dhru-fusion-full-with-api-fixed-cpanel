@@ -89,9 +89,7 @@ if ($reset) {
         $license = preg_replace("/[^a-zA-Z0-9\\-]/", "", $license);
         $sql = dquery("SELECT * FROM tbl_admin where username='" . $uname . "' and email='" . $email . "'");
         if (mysqli_num_rows($sql)) {
-            $license = enc(str_replace("-", "", $license));
-            $lic = dquery("SELECT * FROM tbl_license where `license_key`='" . $license . "'");
-            if (mysqli_num_rows($lic)) {
+            if (false) {
                 $admn = mysqli_fetch_assoc($sql);
                 $_PASS = PassGen();
                 $encrypt = md5(md5($_PASS) . "9486");

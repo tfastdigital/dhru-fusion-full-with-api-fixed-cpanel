@@ -6,15 +6,13 @@ function getCurrencyRates($exchangecode = "", $response = false)
     $result = select_query("tbl_currencies", "", ["`default`" => "1"]);
     $data = mysqli_fetch_assoc($result);
     $currencycode = $data["code"];
-    $license = dquery("select * from tbl_license where id='1'");
-    $license = mysqli_fetch_assoc($license);
-    $curlreturn = initCurl("https://api.dhru.com/integration/api/v1/exchangerates?base=" . $currencycode . "&licensekey=1&token=" . $license["license_key"], []);
-    if (1==1) {
-        $curlreturn = json_decode($curlreturn, true);
-    }
+    $curlreturn = initCurl("https://open.er-api.com/v6/latest/" . urlencode((string) $currencycode), []);
+    $curlreturn = json_decode((string) $curlreturn, true);
     $exchrate[$currencycode] = 1;
-    foreach ($curlreturn["data"]["rates"] as $code => $rate) {
-        $exchrate[(string) $code] = (string) $rate;
+    if (!empty($curlreturn["rates"]) && is_array($curlreturn["rates"])) {
+        foreach ($curlreturn["rates"] as $code => $rate) {
+            $exchrate[(string) $code] = (string) $rate;
+        }
     }
     if ($exchangecode) {
         foreach ($exchrate as $cd => $rt) {
