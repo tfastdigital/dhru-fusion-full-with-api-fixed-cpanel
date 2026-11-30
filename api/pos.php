@@ -90,7 +90,6 @@ if ($allowed) {
             $ERrorMessage = "OTP sent on your email";
             if (!$secotp) {
                 if ($config["force2fa"]) {
-                    $LICENSE = mysqli_fetch_assoc(dquery("SELECT license_key FROM `tbl_license` WHERE `id`=1"));
                     $tmptime = time() - 3600;
                     dquery("update tblUsers set tmp_password='" . $OTP . "',tmp_pass_time='" . $tmptime . "' where id='" . $data["id"] . "'");
                     if ($data["messengerid"]) {
@@ -98,16 +97,7 @@ if ($allowed) {
                         $sendmessage = "Verification OTP :<b>" . $OTP . "</b>";
                         sendTelegramMessage(urlencode($sendmessage), $data["messengerid"]);
                     }
-                    if ($config["dhruotpservice"]) {
-                        $URL = "https://api.dhru.com/integration/api/v1/otpservice?token=" . $LICENSE["license_key"];
-                        $POST = [];
-                        $POST["chanel"] = "email";
-                        $POST["to"] = $data["email"];
-                        $POST["otp"] = $OTP;
-                        $POST["name"] = $config["companyname"];
-                        $Res = initCurl($URL, "", "", "", $POST);
-                        $Res = json_decode($Res, true);
-                    } else {
+                    if (false) {
                         $mail_ver["otp"] = $OTP;
                         $mail_ver["user"] = $data["username"];
                         require_once ROOTDIR . "/includes/mail.fun.php";

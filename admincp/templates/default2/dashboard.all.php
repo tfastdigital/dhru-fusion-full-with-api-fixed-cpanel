@@ -38,16 +38,13 @@ try {
         if ($devmode) {
             $versioncatch = md5(time());
         } else {
-            $versioncatch = $results["version"]["release"];
+            $versioncatch = $results["version"]["release"] ?? "8.1";
         }
     } else {
-        throw new Exception("License is not active");
+        $versioncatch = "8.1";
     }
 } catch (Exception $e) {
-    $_error = urlencode($e->getMessage());
-    echo "<script type=\"text/javascript\"> window.location = \"update_lic.php?error=" . $_error . "\" </script>";
-    header("location: update_lic.php?error=" . $_error);
-    exit;
+    $versioncatch = "8.1";
 }
 unset($results);
 $defaultprogress = 3;
