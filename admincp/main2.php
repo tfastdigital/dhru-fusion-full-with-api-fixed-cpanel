@@ -12,6 +12,7 @@ if ($storeowner["id"]) {
 require "../includes/fun.inc.php";
 require "includes/fun.inc.php";
 define("DATAGRID_DIR", "includes/3rdparty/datagrid/");
+define("DATAGRID_DIR2", "includes/3rdparty/datagrid/");
 define("PEAR_DIR", "includes/3rdparty/datagrid/pear/");
 require "includes/comm.inc.php";
 unset($_SESSION["admin_afterlogin_re"]);

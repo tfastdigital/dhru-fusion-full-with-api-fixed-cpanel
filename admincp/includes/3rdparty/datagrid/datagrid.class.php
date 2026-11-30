@@ -29,6 +29,7 @@ class DataGrid {
     public function AllowExportingTypes($types) {}
     public function SetDetailsModeTableProperties($props) {}
     public function SetTableEdit($table, $pk, $condition) {}
+    public function __call($name, $args) { return null; }
     public function WriteCssClass() {
         echo '<style>
             .dg-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
@@ -56,10 +57,14 @@ class DataGrid {
         $result = null;
         $error = "";
 
+        if (isset($this->db_conn->connection) && $this->db_conn->connection instanceof \mysqli) {
+            $result = $this->db_conn->connection->query($this->sql);
+            if (!$result) $error = $this->db_conn->connection->error;
+        }
         // Se for um objeto PEAR DB
-        if (method_exists($this->db_conn, 'query')) {
+        elseif (method_exists($this->db_conn, 'query')) {
             $result = $this->db_conn->query($this->sql);
-            if (\PEAR::isError($result)) {
+            if ($result instanceof \DB_Error || $result instanceof \PEAR_Error) {
                 $error = $result->getMessage();
                 $result = null;
             }

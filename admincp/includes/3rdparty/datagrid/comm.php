@@ -1,10 +1,17 @@
 <?php
 require_once DATAGRID_DIR . "datagrid.class.php";
+set_include_path(PEAR_DIR . PATH_SEPARATOR . get_include_path());
 require_once PEAR_DIR . "PEAR.php";
 require_once PEAR_DIR . "DB.php";
 $dbc = new DB();
-$db_conn = $dbc->factory("mysqli");
-$result_conn = $db_conn->connect($dbc->parseDSN("mysql://" . $DB_USER . ":" . $DB_PASS . "@" . $DB_HOST . "/" . $DB_NAME));
+require_once PEAR_DIR . "DB/mysqli.php";
+$db_conn = new DB_mysqli();
+global $db_host, $db_user, $db_pass, $db_name;
+$dgHost = !empty($DB_HOST) ? $DB_HOST : (!empty($db_host) ? $db_host : "127.0.0.1");
+$dgUser = !empty($DB_USER) ? $DB_USER : (!empty($db_user) ? $db_user : "root");
+$dgPass = isset($DB_PASS) ? $DB_PASS : ($db_pass ?? "");
+$dgName = !empty($DB_NAME) ? $DB_NAME : (!empty($db_name) ? $db_name : "dhru_local");
+$result_conn = $db_conn->connect($dbc->parseDSN("mysql://" . $dgUser . ":" . $dgPass . "@" . $dgHost . "/" . $dgName));
 
 $flag_red = "<span class=\"flag red\">&nbsp;</span>";
 $flag_yellow = "<span class=\"flag yellow\">&nbsp;</span>";

@@ -411,6 +411,37 @@ if (!function_exists("formatCurrency")) {
         return trim($prefix . " " . number_format((float) $amount, 2) . " " . $suffix);
     }
 }
+if (!function_exists("getCustomFields")) {
+    function getCustomFields($type = "", $relid = 0, $extra = "")
+    {
+        $fields = [];
+        if (function_exists("dquery")) {
+            $t = descape((string) $type);
+            $res = @dquery("SELECT * FROM `tbl_customfields` WHERE `type`='" . $t . "' ORDER BY `sortorder` ASC, `id` ASC");
+            if ($res instanceof \mysqli_result) {
+                while ($row = mysqli_fetch_assoc($res)) {
+                    $fields[] = $row;
+                }
+            }
+        }
+        return $fields;
+    }
+}
+if (!function_exists("getCurrencyCodeList")) {
+    function getCurrencyCodeList()
+    {
+        $list = [];
+        if (function_exists("dquery")) {
+            $res = dquery("SELECT id, code FROM tbl_currencies ORDER BY id ASC");
+            if ($res instanceof \mysqli_result) {
+                while ($row = mysqli_fetch_assoc($res)) {
+                    $list[$row["id"]] = $row["code"];
+                }
+            }
+        }
+        return $list;
+    }
+}
 function check_token()
 {
     if (defined("ADMIN") && ADMIN) {
