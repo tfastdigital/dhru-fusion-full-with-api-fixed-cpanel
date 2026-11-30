@@ -380,6 +380,37 @@ if (!function_exists("getBrowser")) {
         return ["userAgent" => $uAgent, "name" => $bname, "version" => "", "platform" => ""];
     }
 }
+if (!function_exists("convertCurrency")) {
+    function convertCurrency($amount, $fromId = 0, $toId = 0)
+    {
+        $amt = (float) $amount;
+        $from = (int) $fromId;
+        $to = (int) $toId;
+        if ($from <= 0 || $to <= 0 || $from === $to) {
+            return round($amt, 2);
+        }
+        $rFrom = mysqli_fetch_assoc(dquery("SELECT rate FROM tbl_currencies WHERE id='" . $from . "' LIMIT 1"));
+        $rTo = mysqli_fetch_assoc(dquery("SELECT rate FROM tbl_currencies WHERE id='" . $to . "' LIMIT 1"));
+        $fromRate = isset($rFrom["rate"]) && (float) $rFrom["rate"] > 0 ? (float) $rFrom["rate"] : 1.0;
+        $toRate = isset($rTo["rate"]) && (float) $rTo["rate"] > 0 ? (float) $rTo["rate"] : 1.0;
+        return round(($amt / $fromRate) * $toRate, 2);
+    }
+}
+if (!function_exists("formatCurrency")) {
+    function formatCurrency($amount, $currency = null)
+    {
+        $prefix = "$";
+        $suffix = "";
+        if (is_array($currency)) {
+            $prefix = $currency["prefix"] ?? "$";
+            $suffix = $currency["suffix"] ?? "";
+        } elseif (is_array($_SESSION["currency"] ?? null)) {
+            $prefix = $_SESSION["currency"]["prefix"] ?? "$";
+            $suffix = $_SESSION["currency"]["suffix"] ?? "";
+        }
+        return trim($prefix . " " . number_format((float) $amount, 2) . " " . $suffix);
+    }
+}
 function check_token()
 {
     if (defined("ADMIN") && ADMIN) {

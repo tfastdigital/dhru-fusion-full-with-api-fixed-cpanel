@@ -481,10 +481,12 @@ if ($_SESSION["uid"]) {
                                         $tempalte_ver["notification"]["success"] = $lng_languag["sentvarification"];
                                     }
                                     $tempalte_ver["imeiservicelist"] = getIMEIServices("", "", "", false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", $serverservice);
-                                    if (0 < $serverservice) {
-                                        $tempalte_ver["imeiservicelist"] = getIMEISearchService($_SESSION["uid"], $status, $serverservice);
-                                    } else {
-                                        $tempalte_ver["imeiservicelist"] = getIMEISearchService($_SESSION["uid"], $status);
+                                    if (function_exists("getIMEISearchService")) {
+                                        if (0 < $serverservice) {
+                                            $tempalte_ver["imeiservicelist"] = getIMEISearchService($_SESSION["uid"], $status, $serverservice);
+                                        } else {
+                                            $tempalte_ver["imeiservicelist"] = getIMEISearchService($_SESSION["uid"], $status);
+                                        }
                                     }
                                     $status = "all";
                                     $tempalte_ver["status"] = $status;
@@ -508,7 +510,7 @@ if ($_SESSION["uid"]) {
                                             }
                                         }
                                     }
-                                    if (count($imeis)) {
+                                    if (!empty($imeis) && is_array($imeis)) {
                                         $tempalte_ver["imeiorderslist"] = $NewArr;
                                     }
                                 }

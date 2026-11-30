@@ -8,7 +8,7 @@ $savedNotice = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save_ht_ui"])) {
     $current = getHalabtechUISettings();
     $checkboxes = [
-        "enabled", "show_tickers", "show_hero", "show_features",
+        "enabled", "show_navbar_halabtech_links", "show_tickers", "show_hero", "show_features",
         "show_dashboard_2fa", "show_dashboard_balances", "show_dashboard_orders",
         "show_dashboard_announcements", "show_android_btn", "show_floating_help",
         "show_footer_newsletter", "show_payment_badges",
@@ -49,6 +49,13 @@ $h = function ($v) {
                 <div class="col-md-4"><label class="form-label">WhatsApp URL</label><input class="form-control" name="whatsapp_url" value="<?php echo $h($ui["whatsapp_url"]); ?>" /></div>
                 <div class="col-md-4"><label class="form-label">All Firmware URL</label><input class="form-control" name="firmware_url" value="<?php echo $h($ui["firmware_url"]); ?>" /></div>
                 <div class="col-md-4"><label class="form-label">Android App URL</label><input class="form-control" name="android_app_url" value="<?php echo $h($ui["android_app_url"]); ?>" /></div>
+                <div class="col-md-12 pt-2">
+                    <label><input type="checkbox" name="show_navbar_halabtech_links" value="1" <?php echo $ui["show_navbar_halabtech_links"] ? "checked" : ""; ?> /> Show HalabTech Navbar Pages (Payment Method, Disclaimer, Be A Reseller, Offer)</label>
+                </div>
+                <div class="col-md-3"><label class="form-label">Payment Method URL</label><input class="form-control" name="payment_page_url" value="<?php echo $h($ui["payment_page_url"]); ?>" /></div>
+                <div class="col-md-3"><label class="form-label">Disclaimer URL</label><input class="form-control" name="disclaimer_page_url" value="<?php echo $h($ui["disclaimer_page_url"]); ?>" /></div>
+                <div class="col-md-3"><label class="form-label">Be A Reseller URL</label><input class="form-control" name="reseller_page_url" value="<?php echo $h($ui["reseller_page_url"]); ?>" /></div>
+                <div class="col-md-3"><label class="form-label">Offer Page URL</label><input class="form-control" name="offer_page_url" value="<?php echo $h($ui["offer_page_url"]); ?>" /></div>
             </div>
         </div>
 

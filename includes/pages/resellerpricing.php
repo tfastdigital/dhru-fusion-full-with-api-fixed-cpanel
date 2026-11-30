@@ -48,7 +48,7 @@ if ($action == "remote") {
                     }
                 }
             }
-            if ($cmslink["server"][$d["id"]]) {
+            if (is_array($cmslink) && !empty($cmslink["server"][$d["id"]])) {
                 $tempalte_ver["serverservicelist"][$k][$c]["time"] = $d["time"] . "<br />\n                 <span style='float: right;'><a target='_blank' \n                 href='" . $cmslink["server"][$d["id"]] . "'>Edit Service</a></span>";
             } else {
                 $tempalte_ver["serverservicelist"][$k][$c]["time"] = $d["time"];
@@ -91,7 +91,7 @@ if ($action == "remote") {
                         }
                     }
                 }
-                if ($cmslink["server"][$d["id"]]) {
+                if (is_array($cmslink) && !empty($cmslink["server"][$d["id"]])) {
                     $tempalte_ver["serverservicelist"][$k][$c]["time"] = $d["time"] . "<br />\n                 <span style='float: right;'><a target='_blank' \n                 href='" . $cmslink["server"][$d["id"]] . "'>Edit Service</a></span>";
                 } else {
                     $tempalte_ver["serverservicelist"][$k][$c]["time"] = $d["time"];
@@ -356,7 +356,7 @@ if ($action == "remote") {
                                         }
                                     }
                                 }
-                                if ($cmslink["imei"][$d["id"]]) {
+                                if (is_array($cmslink) && !empty($cmslink["imei"][$d["id"]])) {
                                     $tempalte_ver["imeiservicelist"][$k][$c]["time"] = $d["time"] . "<br />\n                 <span style='float: right;'><a target='_blank' \n                 href='" . $cmslink["imei"][$d["id"]] . "'>Edit Service</a></span>";
                                 } else {
                                     $tempalte_ver["imeiservicelist"][$k][$c]["time"] = $d["time"];

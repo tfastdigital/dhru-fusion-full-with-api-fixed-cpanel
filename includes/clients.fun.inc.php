@@ -13,6 +13,14 @@ if (!function_exists("getClientsDetails")) {
             $row["firstname"] = $row["first_name"] ?? ($row["username"] ?? "");
             $row["lastname"] = $row["last_name"] ?? "";
             $row["twofa"] = !empty($row["sndlogin"]);
+            $row["currency_id"] = (int) ($row["currency"] ?? 1);
+            $row["access"] = [
+                "imeiservice" => 1,
+                "serverlogservice" => 1,
+                "fileservice" => 1,
+                "remoteservice" => 1,
+                "credit_transfer" => 1,
+            ];
             $row["credit"] = [
                 "credit" => (float) ($row["credit_left"] ?? 0),
                 "unpaid" => 0.0,

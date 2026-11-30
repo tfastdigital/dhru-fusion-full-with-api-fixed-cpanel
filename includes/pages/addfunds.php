@@ -204,9 +204,9 @@ if (isset($_SESSION["uid"])) {
         $config["AddFundsMinimum"] = $user["minaddfund"];
         $config["AddFundsMaximum"] = $user["maxaddfund"];
     }
-    $min = convertCurrency($config["AddFundsMinimum"], $bid["id"], $_ClientsDetails["currency_id"]);
-    $max = convertCurrency($config["AddFundsMaximum"], $bid["id"], $_ClientsDetails["currency_id"]);
-    $maxbal = convertCurrency($config["AddFundsMaximumBalance"], $bid["id"], $_ClientsDetails["currency_id"]);
+    $min = \convertCurrency($config["AddFundsMinimum"], $bid["id"], $_ClientsDetails["currency_id"]);
+    $max = \convertCurrency($config["AddFundsMaximum"], $bid["id"], $_ClientsDetails["currency_id"]);
+    $maxbal = \convertCurrency($config["AddFundsMaximumBalance"], $bid["id"], $_ClientsDetails["currency_id"]);
     if (!$config["addfund"]) {
         $tempalte_ver["notification"]["error"] = $lng_languag["pagedisabled"];
         output($templatefile);
@@ -247,10 +247,13 @@ if (isset($_SESSION["uid"])) {
         } else {
             $amount = $config["AddFundsMinimum"];
         }
-        if (!function_exists(getGateways)) {
+        if (!function_exists("getGateways")) {
             include_once ROOTDIR . "/includes/gateway.fun.php";
         }
         $allwoedgate = getGateways("", true);
+        if (!is_array($allwoedgate)) {
+            $allwoedgate = [];
+        }
         foreach ($allwoedgate as $k => $detail) {
             if (mysqli_num_rows(dquery("select gateway from tbl_paymentgateways\nwhere gateway='" . $detail["sysname"] . "' and setting='hideaddfund' and value=1"))) {
                 unset($allwoedgate[$k]);
@@ -262,9 +265,9 @@ if (isset($_SESSION["uid"])) {
             $smarty->assign("disable", 1);
         }
         $smarty->assign("gateways", $allwoedgate);
-        $smarty->assign("minimumamount", formatCurrency($min));
-        $smarty->assign("maximumamount", formatCurrency($max));
-        $smarty->assign("maximumbalance", formatCurrency($maxbal));
+        $smarty->assign("minimumamount", \formatCurrency($min));
+        $smarty->assign("maximumamount", \formatCurrency($max));
+        $smarty->assign("maximumbalance", \formatCurrency($maxbal));
         $smarty->assign("amount", $min);
         $gat = dquery("select value,gateway from tbl_paymentgateways where gateway like 'directpaypal%' and setting='payto'");
         while ($rg = mysqli_fetch_assoc($gat)) {

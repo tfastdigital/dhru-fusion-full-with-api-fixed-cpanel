@@ -119,51 +119,73 @@
         <div class="collapse navbar-collapse" id="htMainNav">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item {if $currentpage eq 'index'}active{/if}">
-                    <a class="nav-link" href="index.php">Home</a>
+                    <a class="nav-link" href="{if $loggedin}main{else}index.php{/if}">Home</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.php/main">Client Area</a>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Reseller Pricing</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="resellerpricing/imei">IMEI Service</a>
+                        <a class="dropdown-item" href="resellerpricing/server">Server Service</a>
+                        <a class="dropdown-item" href="resellerpricing/file">File Service</a>
+                        <a class="dropdown-item" href="resellerpricing/remote">Remote Service</a>
+                    </div>
                 </li>
+                {if $loggedin}
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Place an order</a>
                     <div class="dropdown-menu">
-                        <a class="dropdown-item" href="index.php?action=imei">IMEI &amp; Remote Service</a>
-                        <a class="dropdown-item" href="index.php?action=server">Server &amp; Card &amp; Games Service</a>
+                        <a class="dropdown-item" href="resellerplaceorder/imei">IMEI Service</a>
+                        <a class="dropdown-item" href="resellerplaceorder/server">Server &amp; Card &amp; Games Service</a>
+                        <a class="dropdown-item" href="resellerplaceorder/file">File Service</a>
+                        <a class="dropdown-item" href="resellerplaceorder/remote">Remote Service</a>
                     </div>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Order History</a>
                     <div class="dropdown-menu">
-                        <a class="dropdown-item" href="index.php/imeiorders">IMEI Orders</a>
-                        <a class="dropdown-item" href="index.php/serverorders">Server Orders</a>
-                        <a class="dropdown-item" href="index.php/fileorders">File Orders</a>
+                        <a class="dropdown-item" href="orders/imei/status/all">IMEI Orders</a>
+                        <a class="dropdown-item" href="orders/action/newserver/status/all">Server Orders</a>
+                        <a class="dropdown-item" href="orders/action/file/status/all">File Orders</a>
+                        <a class="dropdown-item" href="orders/action/remote/status/all">Remote Orders</a>
                     </div>
                 </li>
+                {/if}
+                {if $ht_ui.show_navbar_halabtech_links}
+                <li class="nav-item"><a class="nav-link" href="{$ht_ui.payment_page_url|default:'pages/Payment'}">Payment Method</a></li>
+                <li class="nav-item"><a class="nav-link" href="{$ht_ui.disclaimer_page_url|default:'pages/Disclaimer'}">Disclaimer</a></li>
+                <li class="nav-item"><a class="nav-link" href="{$ht_ui.reseller_page_url|default:'pages/DISTRIBUTOR'}">Be A Reseller &#9889;</a></li>
+                <li class="nav-item"><a class="nav-link" href="{$ht_ui.offer_page_url|default:'pages/Offer'}">Offer</a></li>
+                {else}
                 <li class="nav-item"><a class="nav-link" href="{$ht_ui.firmware_url|default:'#'}" target="_blank">All Firmware</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.php/contactus">Contact Us</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.php/testimonial">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link" href="contactus">Contact Us</a></li>
+                {/if}
             </ul>
             <div class="d-flex align-items-center my-2 my-lg-0">
                 {if $loggedin}
+                    <a class="btn btn-sm btn-outline-light mr-2" href="addfunds"><i class="fas fa-plus mr-1"></i> +Add Funds</a>
                     <div class="dropdown">
                         <a href="#" class="btn btn-sm ht-btn-crimson dropdown-toggle" data-toggle="dropdown">
                             <i class="fas fa-user-circle mr-1"></i> {$userdetails.firstname|default:$userdetails.username} &middot; {$userdetails.currency.prefix} {$userdetails.credit.credit|default:0}
                         </a>
                         <div class="dropdown-menu dropdown-menu-right">
-                            <a class="dropdown-item" href="index.php/main"><i class="fas fa-tachometer-alt mr-1"></i> Dashboard</a>
-                            <a class="dropdown-item" href="index.php/settings"><i class="fas fa-user mr-1"></i> My Profile</a>
-                            <a class="dropdown-item" href="index.php/addfunds"><i class="fas fa-plus-circle mr-1"></i> +Add Funds</a>
-                            <a class="dropdown-item" href="index.php/invoices"><i class="fas fa-file-invoice mr-1"></i> My Invoices</a>
-                            <a class="dropdown-item" href="index.php/support"><i class="fas fa-life-ring mr-1"></i> My Tickets</a>
+                            <a class="dropdown-item" href="main"><i class="fas fa-tachometer-alt mr-1"></i> Dashboard</a>
+                            <a class="dropdown-item" href="settings/profile"><i class="fas fa-user mr-1"></i> Profile</a>
+                            <a class="dropdown-item" href="settings/statement"><i class="fas fa-list-alt mr-1"></i> My Statement</a>
+                            <a class="dropdown-item" href="settings/voucher"><i class="fas fa-ticket-alt mr-1"></i> Recharge Voucher</a>
+                            <a class="dropdown-item" href="settings/myservice"><i class="fas fa-server mr-1"></i> Service Status</a>
+                            <a class="dropdown-item" href="settings/ticket"><i class="fas fa-life-ring mr-1"></i> My Tickets</a>
+                            <a class="dropdown-item" href="settings/invoice"><i class="fas fa-file-invoice mr-1"></i> My Invoice</a>
+                            <a class="dropdown-item" href="addfunds"><i class="fas fa-plus-circle mr-1"></i> +Add Funds</a>
+                            <a class="dropdown-item" href="support"><i class="fas fa-headset mr-1"></i> Submit Ticket</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item text-danger" href="index.php/logout"><i class="fas fa-sign-out-alt mr-1"></i> Logout</a>
+                            <a class="dropdown-item text-danger" href="logout"><i class="fas fa-sign-out-alt mr-1"></i> Logout</a>
                         </div>
                     </div>
                 {else}
                     <a class="btn btn-sm ht-btn-crimson mr-2" data-toggle="modal" data-target="#login" href="#">
                         <i class="fas fa-lock mr-1"></i> {$lang.login|default:'Login'}
                     </a>
-                    <a class="btn btn-sm btn-outline-light" href="index.php/register">Register</a>
+                    <a class="btn btn-sm btn-outline-light" href="register">Register</a>
                 {/if}
             </div>
         </div>

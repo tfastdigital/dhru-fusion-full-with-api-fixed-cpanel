@@ -210,9 +210,6 @@ if ($iser["imei_services"] == "ALL") {
     $fileverioncheck = "6.1.0";
     DisplayOutput($templatefile);
     chkMd5sumsubpage();
-} else {
-    $qi = dquery("select group_id from tbl_services_imei where id in (" . $iser["imei_services"] . ")\n         group by group_id");
 }
-$grparr[] = $rqi["group_id"];
 
 ?>
