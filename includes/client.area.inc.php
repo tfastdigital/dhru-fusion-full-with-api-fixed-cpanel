@@ -2,6 +2,7 @@
 defined("DEFINE_MY_ACCESS") || exit("Restricted Access");
 
 require_once ROOTDIR . "/includes/smarty/Smarty.class.php";
+require_once ROOTDIR . "/includes/halabtech.ui.inc.php";
 
 global $smarty, $tempalte_ver, $config, $lng_languag;
 if (!is_array($tempalte_ver ?? null)) {
@@ -62,6 +63,7 @@ if (!function_exists("installclient")) {
         $tempalte_ver["loggedin"] = !empty($_SESSION["uid"]);
         $tempalte_ver["userdetails"] = $_ClientsDetails ?? [];
         $tempalte_ver["seofriendly"] = (($config["cms_seofriendly"] ?? "") === "on");
+        $tempalte_ver["ht_ui"] = getHalabtechUISettings();
         if ($smarty instanceof Smarty) {
             foreach ($tempalte_ver as $k => $v) {
                 $smarty->assign($k, $v);

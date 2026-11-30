@@ -1,0 +1,307 @@
+/* HalabTech Server UI Clone (theme5 + custom sections) */
+:root {
+    --ht-charcoal: #333333;
+    --ht-crimson: #C91B21;
+    --ht-crimson-dark: #7d1818;
+    --ht-gold: #ffdd7c;
+    --ht-orange: #ff6600;
+    --ht-navy: #1a2a44;
+    --ht-cyan: #0ab0ca;
+    --ht-green: #9EC038;
+    --ht-bg-light: #f5f5f5;
+    --ht-card-bg: #ffffff;
+    --ht-text: #333333;
+    --ht-border: #e0e2e6;
+}
+
+body.ht-theme {
+    background-color: var(--ht-bg-light) !important;
+    color: var(--ht-text);
+    font-family: 'myriad-pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+}
+
+body.ht-theme.ht-dark {
+    --ht-bg-light: #111827;
+    --ht-card-bg: #1f2937;
+    --ht-text: #f3f4f6;
+    --ht-border: #374151;
+}
+
+/* Top Marquee Announcement Strips */
+.ht-ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+}
+.ht-slider-row {
+    height: 32px;
+    line-height: 32px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    position: relative;
+}
+.ht-marquee-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ht-marquee 26s linear infinite;
+}
+.ht-slider-row:hover .ht-marquee-track {
+    animation-play-state: paused;
+}
+@keyframes ht-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Top Utility Bar */
+.ht-header-top {
+    background: #ffffff;
+    border-bottom: 1px solid #f6f6f6;
+    padding: 6px 0;
+    font-size: 13px;
+    color: #333333;
+}
+body.ht-theme.ht-dark .ht-header-top {
+    background: #1f2937;
+    border-bottom-color: #374151;
+    color: #e5e7eb;
+}
+.ht-header-top a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.85;
+}
+.ht-header-top a:hover {
+    opacity: 1;
+    color: var(--ht-crimson);
+}
+
+/* Main Charcoal Navbar */
+.ht-header-bottom {
+    background: var(--ht-charcoal);
+    padding: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.ht-header-bottom .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    font-size: 20px;
+    padding: 12px 0;
+}
+.ht-header-bottom .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px 12px !important;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+.ht-header-bottom .nav-link:hover,
+.ht-header-bottom .nav-item.active .nav-link {
+    color: #ffffff !important;
+    border-bottom-color: var(--ht-gold);
+}
+.ht-btn-crimson {
+    background: var(--ht-crimson);
+    border-color: var(--ht-crimson);
+    color: #ffffff !important;
+    font-weight: 600;
+    border-radius: 4px;
+}
+.ht-btn-crimson:hover {
+    background: #a51419;
+    border-color: #a51419;
+}
+
+/* Homepage Hero */
+.ht-hero {
+    background: linear-gradient(135deg, #0b0f19 0%, #1a2a44 60%, #7d1818 100%);
+    color: #ffffff;
+    padding: 56px 20px;
+    border-radius: 8px;
+    margin-bottom: 32px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.ht-hero-badge {
+    display: inline-block;
+    background: var(--ht-orange);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+.ht-hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.ht-hero p {
+    font-size: 17px;
+    color: #d1d5db;
+    max-width: 720px;
+    margin: 0 auto 24px;
+}
+
+/* 8 Dark-Navy Feature Cards */
+.ht-section-heading {
+    color: var(--ht-orange);
+    font-weight: 800;
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.ht-section-sub {
+    color: #1a2a44;
+    text-align: center;
+    font-size: 16px;
+    max-width: 760px;
+    margin: 0 auto 28px;
+}
+body.ht-theme.ht-dark .ht-section-sub {
+    color: #cbd5e1;
+}
+.ht-feature-card {
+    background: var(--ht-navy);
+    border-radius: 15px;
+    padding: 28px 22px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: block;
+    text-decoration: none !important;
+}
+.ht-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(255, 102, 0, 0.28);
+}
+.ht-feature-card i {
+    font-size: 36px;
+    color: var(--ht-orange);
+    margin-bottom: 14px;
+}
+.ht-feature-card h5 {
+    color: var(--ht-orange);
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+.ht-feature-card p {
+    color: #c0c0c0;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Client Dashboard Cards */
+.ht-card {
+    background: var(--ht-card-bg);
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    height: 100%;
+}
+.ht-card-title {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.75;
+    margin-bottom: 8px;
+}
+.ht-card-value {
+    font-size: 26px;
+    font-weight: 700;
+}
+.ht-alert-2fa {
+    background: var(--ht-cyan);
+    border-color: var(--ht-cyan);
+    color: #ffffff;
+    border-radius: 4px;
+}
+.ht-btn-android {
+    background: var(--ht-green);
+    color: #ffffff !important;
+    font-weight: 700;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+}
+
+/* Footer */
+.ht-footer-top {
+    background: #ffffff;
+    color: #000000;
+    padding: 42px 0 28px;
+    margin-top: 40px;
+    border-top: 1px solid #e5e7eb;
+}
+body.ht-theme.ht-dark .ht-footer-top {
+    background: #1f2937;
+    color: #f3f4f6;
+    border-top-color: #374151;
+}
+.ht-footer-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    position: relative;
+    padding-bottom: 8px;
+}
+.ht-footer-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 70px;
+    height: 3px;
+    background: #333333;
+}
+body.ht-theme.ht-dark .ht-footer-heading::after {
+    background: var(--ht-orange);
+}
+.ht-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.ht-footer-links li {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+.ht-footer-links a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.85;
+}
+.ht-footer-links a:hover {
+    opacity: 1;
+    color: var(--ht-crimson);
+}
+.ht-footer-bottom {
+    background: #000000;
+    color: #ffffff;
+    padding: 16px 0;
+    font-size: 13px;
+}
+.ht-float-help {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 1040;
+    background: #0088cc;
+    color: #ffffff !important;
+    padding: 10px 16px;
+    border-radius: 28px;
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    text-decoration: none !important;
+}
