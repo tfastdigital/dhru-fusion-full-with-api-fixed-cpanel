@@ -236,7 +236,7 @@ if ($username && $password) {
                                         $_SESSION["encdata"] = $encdata;
                                     }
                                     $_SESSION["last_login"] = $data["last_login"] . "," . $data["last_login_ip"];
-                                    $days = $data["lastpassreset"] + $config["password_expired"] * 86400;
+                                    $days = (int) ($data["lastpassreset"] ?? 0) + (int) ($config["password_expired"] ?? 0) * 86400;
                                     if ($days < time() && 0 < $config["password_expired"] && !$_SESSION["CART"]) {
                                         $_SESSION["afterloginredirect"] = "settings.php?action=password&msg=1";
                                     }

@@ -62,10 +62,17 @@ if (!function_exists("installclient")) {
         $tempalte_ver["charset"] = $config["charset"] ?? "UTF-8";
         $tempalte_ver["lang"] = $lng_languag ?? [];
         $tempalte_ver["config"] = $config ?? [];
+        if (empty($_ClientsDetails) && !empty($_SESSION["uid"])) {
+            @include_once ROOTDIR . "/includes/clients.fun.inc.php";
+            if (function_exists("getClientsDetails")) {
+                $_ClientsDetails = getClientsDetails($_SESSION["uid"]);
+            }
+        }
         $tempalte_ver["loggedin"] = !empty($_SESSION["uid"]);
         $tempalte_ver["userdetails"] = $_ClientsDetails ?? [];
         $tempalte_ver["seofriendly"] = (($config["cms_seofriendly"] ?? "") === "on");
         $tempalte_ver["ht_ui"] = getHalabtechUISettings();
+        $tempalte_ver["token"] = function_exists("generate_token") ? generate_token("form") : "";
         $tempalte_ver["actionlogin"] = "index.php/widget/save/login";
         $tempalte_ver["linkresetpassword"] = "index.php/forgetpassword";
         if (!empty($config["captcha_login"]) && empty($_SESSION["uid"])) {

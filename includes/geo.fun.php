@@ -161,7 +161,13 @@ function geoip_open($filename, $flags)
 }
 function geoip_close($gi)
 {
-    if ($gi->flags & GEOIP_SHARED_MEMORY) {
+    if (!is_object($gi)) {
+        return true;
+    }
+    if (($gi->flags ?? 0) & GEOIP_SHARED_MEMORY) {
+        return true;
+    }
+    if (!isset($gi->filehandle) || !is_resource($gi->filehandle)) {
         return true;
     }
     return fclose($gi->filehandle);

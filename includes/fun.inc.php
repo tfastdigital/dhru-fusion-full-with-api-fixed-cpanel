@@ -334,16 +334,62 @@ function compareArr($arr1, $arr2)
     }
     return $arr;
 }
+if (!function_exists("_josnOUT")) {
+    function _josnOUT($data)
+    {
+        return json_encode($data);
+    }
+}
+if (!function_exists("dContain")) {
+    function dContain($haystack, $needle)
+    {
+        if ($needle === "" || $needle === null) {
+            return false;
+        }
+        return stripos((string) $haystack, (string) $needle) !== false;
+    }
+}
+if (!function_exists("sendTelegramMessage")) {
+    function sendTelegramMessage($message, $chatId = "")
+    {
+        global $config;
+        if (empty($chatId) || empty($config["telegram_bot_token"])) {
+            return false;
+        }
+        $url = "https://api.telegram.org/bot" . urlencode((string) $config["telegram_bot_token"]) . "/sendMessage?chat_id=" . urlencode((string) $chatId) . "&text=" . $message . "&parse_mode=HTML";
+        if (function_exists("initCurl")) {
+            return initCurl($url, []);
+        }
+        return false;
+    }
+}
+if (!function_exists("getBrowser")) {
+    function getBrowser()
+    {
+        $uAgent = (string) ($_SERVER["HTTP_USER_AGENT"] ?? "Unknown");
+        $bname = "Unknown";
+        if (stripos($uAgent, "Edg") !== false) {
+            $bname = "Edge";
+        } elseif (stripos($uAgent, "Chrome") !== false) {
+            $bname = "Chrome";
+        } elseif (stripos($uAgent, "Firefox") !== false) {
+            $bname = "Firefox";
+        } elseif (stripos($uAgent, "Safari") !== false) {
+            $bname = "Safari";
+        }
+        return ["userAgent" => $uAgent, "name" => $bname, "version" => "", "platform" => ""];
+    }
+}
 function check_token()
 {
-    if (ADMIN) {
-        if ($_REQUEST["token"] != generate_token("plain")) {
+    if (defined("ADMIN") && ADMIN) {
+        if (($_REQUEST["token"] ?? "") != generate_token("plain")) {
             return false;
         }
     } else {
         global $lng_languag;
-        if ($_REQUEST["token"] != generate_token("plain")) {
-            exit($lng_languag["invalidtoken"]);
+        if (($_REQUEST["token"] ?? "") != generate_token("plain")) {
+            exit($lng_languag["invalidtoken"] ?? "Invalid Token");
         }
     }
     return true;

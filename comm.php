@@ -187,10 +187,11 @@ if (!defined("COMMSTART")) {
         if ($config["quick_checkout"] == "disable") {
             $config["quick_checkout"] = NULL;
         }
-        $config["captcha_registration"] = true;
-        $config["captcha_forget"] = true;
-        $config["captchaonnewsletter"] = true;
-        $config["captchaoncontact"] = true;
+        $config["captcha_login"] = false;
+        $config["captcha_registration"] = false;
+        $config["captcha_forget"] = false;
+        $config["captchaonnewsletter"] = false;
+        $config["captchaoncontact"] = false;
         $config["cart_page_limit"] = 50;
         $config["adminlistlimit"] = 50;
         $config["default_page_limit"] = 50;
@@ -406,7 +407,14 @@ if (!defined("COMMSTART")) {
                 }
                 unset($data);
             }
-            $_SESSION["currency"]["prefix"] = htmlentities($_SESSION["currency"]["prefix"]);
+            if (!is_array($_SESSION["currency"] ?? null)) {
+                $currId = (int) ($_SESSION["currency"] ?? 0);
+                $currQuery = $currId > 0
+                    ? dquery("SELECT * FROM `tbl_currencies` WHERE `id`='" . $currId . "' LIMIT 1")
+                    : dquery("SELECT * FROM `tbl_currencies` WHERE `default`='1' LIMIT 1");
+                $_SESSION["currency"] = ($currQuery instanceof \mysqli_result ? mysqli_fetch_assoc($currQuery) : null) ?: ["id" => 1, "code" => "USD", "prefix" => "$", "suffix" => "", "rate" => 1];
+            }
+            $_SESSION["currency"]["prefix"] = htmlentities((string) ($_SESSION["currency"]["prefix"] ?? ""));
             $filename = $_SERVER["PHP_SELF"];
             $filename = substr($filename, strrpos($filename, "/"));
             $filename = str_replace("/", "", $filename);

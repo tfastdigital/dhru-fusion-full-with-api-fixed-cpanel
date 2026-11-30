@@ -2,6 +2,7 @@
 
 <div class="m-auto  max-360 page-login">
     <form method="post" class="m-auto card" id="login_forms{$unique_id}">
+        {$token}
 
         <div class="login-panel">
 
