@@ -110,10 +110,13 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark ht-header-bottom">
     <div class="container">
+        <button class="btn btn-link text-white p-0 mr-2 ht-drawer-open" type="button" aria-label="Open menu" title="Menu">
+            <i class="fas fa-bars" style="font-size:18px;"></i>
+        </button>
         <a class="navbar-brand" href="index.php">
             {if $logo}<img src="{$logo}" style="max-height: 36px;" alt="{$ht_ui.brand_name}" />{else}{$ht_ui.brand_name|default:'HALABTECH SERVER'}{/if}
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#htMainNav">
+        <button class="navbar-toggler ht-drawer-open" type="button" aria-label="Open menu">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="htMainNav">
@@ -191,6 +194,90 @@
         </div>
     </div>
 </nav>
+
+<!-- HalabTech Slide-Out Navigation Drawer -->
+<div id="htDrawerBackdrop" class="ht-drawer-backdrop"></div>
+<aside id="htSideDrawer" class="ht-drawer" aria-hidden="true">
+    <div class="ht-drawer-header">
+        <button type="button" class="ht-drawer-close" aria-label="Close menu"><i class="fas fa-arrow-left"></i></button>
+        <div class="ht-drawer-avatar">
+            {if $loggedin}
+                {$userdetails.firstname|default:$userdetails.username|substr:0:1|upper}
+            {else}
+                <i class="fas fa-user"></i>
+            {/if}
+        </div>
+        <div class="ht-drawer-user">
+            {if $loggedin}
+                <div class="ht-drawer-name">{$userdetails.firstname|default:$userdetails.username}</div>
+                <div class="ht-drawer-email">{$userdetails.email|default:$userdetails.username}</div>
+            {else}
+                <div class="ht-drawer-name">{$ht_ui.brand_name|default:'HALABTECH SERVER'}</div>
+                <div class="ht-drawer-email">Guest &middot; <a href="#" data-toggle="modal" data-target="#login" class="text-white text-underline ht-drawer-close-trigger">Login</a></div>
+            {/if}
+        </div>
+    </div>
+    <div class="ht-drawer-body">
+        {if $loggedin}
+            <a class="ht-drawer-item" href="main"><span>Client Area</span><i class="fas fa-chevron-right"></i></a>
+            <div class="ht-drawer-section">PLACE AN ORDER</div>
+            <a class="ht-drawer-item" href="resellerplaceorder/imei"><span>IMEI &amp; Remote Service</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="resellerplaceorder/server"><span>Server &amp; Card &amp; Games Service</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="resellerplaceorder/file"><span>File Service</span><i class="fas fa-chevron-right"></i></a>
+            <div class="ht-drawer-section">ORDER HISTORY</div>
+            <a class="ht-drawer-item" href="orders/imei/status/all"><span>IMEI Orders</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="orders/action/newserver/status/all"><span>Server Orders</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="orders/action/file/status/all"><span>File Orders</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="orders/action/remote/status/all"><span>Remote Orders</span><i class="fas fa-chevron-right"></i></a>
+        {/if}
+        <div class="ht-drawer-section">SERVICES &amp; INFO</div>
+        <a class="ht-drawer-item" href="resellerpricing/imei"><span>Reseller Pricing</span><i class="fas fa-chevron-right"></i></a>
+        <a class="ht-drawer-item" href="{$ht_ui.payment_page_url|default:'pages/Payment'}"><span>Payment Method</span><i class="fas fa-chevron-right"></i></a>
+        <a class="ht-drawer-item" href="{$ht_ui.firmware_url|default:'#'}" target="_blank"><span>All Firmware</span><i class="fas fa-chevron-right"></i></a>
+        <a class="ht-drawer-item" href="{$ht_ui.disclaimer_page_url|default:'pages/Disclaimer'}"><span>Disclaimer</span><i class="fas fa-chevron-right"></i></a>
+        <a class="ht-drawer-item" href="{$ht_ui.reseller_page_url|default:'pages/DISTRIBUTOR'}"><span>Be A Reseller &#9889;</span><i class="fas fa-chevron-right"></i></a>
+        <a class="ht-drawer-item" href="{$ht_ui.offer_page_url|default:'pages/Offer'}"><span>Offer</span><i class="fas fa-chevron-right"></i></a>
+        {if $loggedin}
+            <div class="ht-drawer-section">ACCOUNT</div>
+            <a class="ht-drawer-item" href="addfunds"><span>+Add Funds</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="settings/profile"><span>Profile</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="settings/statement"><span>My Statement</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="settings/voucher"><span>Recharge Voucher</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="settings/myservice"><span>Service Status</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="settings/ticket"><span>My Tickets</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="settings/invoice"><span>My Invoice</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item text-danger" href="logout"><span>Logout</span><i class="fas fa-chevron-right"></i></a>
+        {else}
+            <div class="ht-drawer-section">ACCOUNT</div>
+            <a class="ht-drawer-item ht-drawer-close-trigger" data-toggle="modal" data-target="#login" href="#"><span>Login</span><i class="fas fa-chevron-right"></i></a>
+            <a class="ht-drawer-item" href="register"><span>Register</span><i class="fas fa-chevron-right"></i></a>
+        {/if}
+    </div>
+</aside>
+<script>
+(function () {
+    var drawer = document.getElementById('htSideDrawer');
+    var backdrop = document.getElementById('htDrawerBackdrop');
+    if (!drawer || !backdrop) return;
+    function openDrawer() {
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+    }
+    function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+    }
+    document.querySelectorAll('.ht-drawer-open').forEach(function (el) {
+        el.addEventListener('click', function (e) { e.preventDefault(); openDrawer(); });
+    });
+    document.querySelectorAll('.ht-drawer-close, .ht-drawer-close-trigger').forEach(function (el) {
+        el.addEventListener('click', closeDrawer);
+    });
+    backdrop.addEventListener('click', closeDrawer);
+})();
+</script>
 
 <div class="container py-4">
     {if !$currentpage|in_array:['index']}
