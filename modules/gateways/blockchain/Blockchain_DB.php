@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 require_once __DIR__ . "/../../../configuration.php";
 /**
  * Class Blockchain_DB
@@ -55,7 +48,7 @@ class Blockchain_DB
     }
     private function quote_smart($value)
     {
-        if (get_magic_quotes_gpc()) {
+        if (function_exists("get_magic_quotes_gpc") && get_magic_quotes_gpc()) {
             $value = stripslashes($value);
         }
         if (!is_numeric($value)) {

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"notification\"></div>\n<style>\n    .boxes{\n        width: 10px;\n        height: 10px;\n        float:left;\n        margin-top: 4px;\n        margin-right: 4px;\n    }\n    .hideme{\n        display:none;\n    }\n    .ts{\n        margin-left: 700px !important;\n        margin-top: 80px !important;\n    }\n</style>\n\n";
 $pageid = 373;
 checkPagePermission($pageid);

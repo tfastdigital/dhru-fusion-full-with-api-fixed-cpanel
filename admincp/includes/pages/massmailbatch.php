@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"notification\"></div>\r\n<div id=\"content\">\r\n    <div id=\"content_padded\">\r\n        To enable this automation features to run, make sure you set up a cron job to run <span style=\"color: red;font-weight: bold\">Every minute</span>. Create the following Cron Job using PHP | How to setup a Cron job in cPanel\r\n        ";
 if ($start) {
     dquery("UPDATE tbl_mail_batch set status=0 where id='" . $start . "'");

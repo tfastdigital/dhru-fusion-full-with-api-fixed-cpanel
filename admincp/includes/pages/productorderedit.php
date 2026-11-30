@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 186;
 checkPagePermission($pageid);
 $orderid = $id;
@@ -17,7 +10,7 @@ $Order = mysqli_fetch_assoc(dquery("select * from tbl_order_product\nwhere invoi
 $result = dquery("SELECT * FROM `tbl_shipping_services` WHERE `status`='1'\n         ORDER BY gateway");
 $Shippingarr = [];
 while ($data = @mysqli_fetch_assoc($result)) {
-    $Shippingarr[$data[id]] = $data["value"];
+    $Shippingarr[$data["id"]] = $data["value"];
 }
 if (is_file("../images/avtar/" . $Invoice["userid"] . "_avtar.jpg")) {
     $avatar = "../images/avtar/" . $Invoice["userid"] . "_avtar.jpg";
@@ -43,17 +36,17 @@ if ($avatar) {
 echo "                                </a>\n                                <div><span class=\"text-muted\"> ";
 echo $LNG["name"];
 echo " </span>\n                                    :  ";
-echo $_ClientsDetails[firstname];
+echo $_ClientsDetails["firstname"];
 echo " ";
-echo $_ClientsDetails[lastname];
+echo $_ClientsDetails["lastname"];
 echo "                                </div>\n                                <div><span class=\"text-muted\"> ";
 echo $LNG["email"];
 echo " </span>\n                                    :  ";
-echo $_ClientsDetails[email];
+echo $_ClientsDetails["email"];
 echo "                                </div>\n                                <div><span class=\"text-muted\"> ";
 echo $LNG["contact"];
 echo " </span>\n                                    :  ";
-echo $_ClientsDetails[phonenumber];
+echo $_ClientsDetails["phonenumber"];
 echo "                                </div>\n\n                            </div>\n                        </div>\n\n\n                        <div  class=\"groupstabes\" >\n                            <div class=\"groupstabescontant\">\n                                <div class=\"\" style=\"float: left; border-right:#ddd solid 1px;padding-right:20px;margin-right: 20px;\">\n                                    <h2><span class=\"groupstabesheadertext\">";
 echo $LNG["shipping"];
 echo "  ";
@@ -61,33 +54,33 @@ echo $LNG["detail"];
 echo " </span> </h2>\n\n                                    <div><span class=\"text-muted\"> ";
 echo $LNG["name"];
 echo " </span>\n                                        :  ";
-echo $Order[sh_firstname] ? $Order[sh_firstname] : $_ClientsDetails[firstname];
+echo $Order["sh_firstname"] ? $Order["sh_firstname"] : $_ClientsDetails["firstname"];
 echo " ";
-echo $Order[sh_lastname] ? $Order[sh_lastname] : $_ClientsDetails[lastname];
+echo $Order["sh_lastname"] ? $Order["sh_lastname"] : $_ClientsDetails["lastname"];
 echo "                                    </div>\n                                    <div><span class=\"text-muted\"> ";
 echo $LNG["email"];
 echo " </span>\n                                        :  ";
-echo $Order[sh_email] ? $Order[sh_email] : $_ClientsDetails[email];
+echo $Order["sh_email"] ? $Order["sh_email"] : $_ClientsDetails["email"];
 echo "                                    </div>\n                                    <div><span class=\"text-muted\"> ";
 echo $LNG["contact"];
 echo " </span>\n                                        :  ";
-echo $Order[sh_contact] ? $Order[sh_contact] : $_ClientsDetails[phonenumber];
+echo $Order["sh_contact"] ? $Order["sh_contact"] : $_ClientsDetails["phonenumber"];
 echo "                                    </div>\n                                    <div><span class=\"text-muted\"> ";
 echo $LNG["address"];
 echo " </span>\n                                        :  ";
-echo $Order[sh_address1] ? $Order[sh_address1] : $_ClientsDetails[address];
+echo $Order["sh_address1"] ? $Order["sh_address1"] : $_ClientsDetails["address"];
 echo " <br/> ";
-echo $Order[sh_address2] ? $Order[sh_address2] : $_ClientsDetails[address2];
+echo $Order["sh_address2"] ? $Order["sh_address2"] : $_ClientsDetails["address2"];
 echo "                                    </div>\n                                    <div><span class=\"text-muted\"> ";
 echo $LNG["city"];
 echo " </span>\n                                        :  ";
-echo $Order[sh_city] ? $Order[sh_city] : $_ClientsDetails[city];
+echo $Order["sh_city"] ? $Order["sh_city"] : $_ClientsDetails["city"];
 echo " ";
-echo $Order[sh_zip] ? $Order[sh_zip] : $_ClientsDetails[zip];
+echo $Order["sh_zip"] ? $Order["sh_zip"] : $_ClientsDetails["zip"];
 echo "                                    </div>\n                                    <div><span class=\"text-muted\"> ";
 echo $LNG["state"];
 echo " </span>\n                                        :  ";
-echo $Order[sh_state] ? $Order[sh_state] : $_ClientsDetails[state];
+echo $Order["sh_state"] ? $Order["sh_state"] : $_ClientsDetails["state"];
 echo "                                    </div>\n                                </div>\n                            </div>\n\n\n                            <div  class=\"groupstabes\" >\n                                <div class=\"groupstabescontant\">\n                                    <div class=\"\" style=\"float: left; border-right:#ddd solid 1px;padding-right:20px;margin-right: 20px;\">\n                                        <h2><span class=\"groupstabesheadertext\">";
 echo $LNG["payment"];
 echo "  ";
@@ -121,19 +114,19 @@ if ($Invoice["onhold"] == 1) {
 echo "                                        </div>\n                                        <div><span class=\"text-muted\"> ";
 echo $LNG["date"];
 echo "</span>\n                                            :  ";
-echo $Invoice[date];
+echo $Invoice["date"];
 echo "                                        </div>\n                                        <div><span class=\"text-muted\"> ";
 echo $LNG["paid"];
 echo " ";
 echo $LNG["amount"];
 echo "</span>\n                                            :  ";
-echo $Invoice[receivedamount];
+echo $Invoice["receivedamount"];
 echo "                                        </div>\n                                        <div><span class=\"text-muted\"> ";
 echo $LNG["total"];
 echo " ";
 echo $LNG["amount"];
 echo "</span>\n                                            :  ";
-echo $Invoice[total];
+echo $Invoice["total"];
 echo "                                        </div>\n\n                                    </div>\n                                </div>\n                                <div  class=\"groupstabes\" >\n                                    <div class=\"groupstabescontant\">\n                                        <button onclick=\"window.open('includes/pages/packingslip.php?id=";
 echo $orderid;
 echo "',  'windowname1',  'width=700, height=800');   return false;\" class=\"btn btn-inverse\">Print Packaging Slip</button>\n\n                                        <button  onclick=\"window.open('includes/pages/viewproductinv.php?id=";

@@ -468,7 +468,7 @@ function _PEAR_call_destructors()
     global $_PEAR_destructor_object_list;
     if (is_array($_PEAR_destructor_object_list) && sizeof($_PEAR_destructor_object_list)) {
         reset($_PEAR_destructor_object_list);
-        while (list($k, $objref) = each($_PEAR_destructor_object_list)) {
+        foreach ($_PEAR_destructor_object_list as $k => $objref) {
             $classname = get_class($objref);
             while ($classname) {
                 $destructor = "_" . $classname;

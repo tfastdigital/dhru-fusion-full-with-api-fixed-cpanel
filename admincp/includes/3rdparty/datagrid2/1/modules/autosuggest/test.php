@@ -14,7 +14,7 @@ $count = 0;
 if ($len) {
     $i = 0;
     while ($i < count($aUsers)) {
-        if (strtolower(substr(utf8_decode($aUsers[$i]), 0, $len)) == $input) {
+        if (strtolower(substr(mb_convert_encoding($aUsers[$i], "ISO-8859-1", "UTF-8"), 0, $len)) == $input) {
             $count++;
             $aResults[] = ["id" => $i + 1, "value" => htmlspecialchars($aUsers[$i]), "info" => htmlspecialchars($aInfo[$i])];
         }

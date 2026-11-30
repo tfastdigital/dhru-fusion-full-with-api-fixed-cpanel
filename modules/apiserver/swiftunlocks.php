@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["swiftunlocksname"] = "swiftunlocks";
 $APIMODULE["swiftunlocksvisiblename"] = "Swiftunlocks v2";
 $APIMODULE["swiftunlocksnotes"] = "swiftunlocks api v2";
@@ -26,7 +19,7 @@ function swiftunlocks_services($VAL)
         foreach ($request["out"]["tools"] as $Tools => $SERVICES) {
             $return["Group"][$Group]["Tool"][$Tools]["ID"] = $SERVICES["id"];
             $return["Group"][$Group]["Tool"][$Tools]["Name"] = $SERVICES["name"];
-            $return["Group"][$Group]["Tool"][$Tools]["Message"] = utf8_decode($SERVICES["description"]);
+            $return["Group"][$Group]["Tool"][$Tools]["Message"] = mb_convert_encoding($SERVICES["description"], "ISO-8859-1", "UTF-8");
             $return["Group"][$Group]["Tool"][$Tools]["Credits"] = $SERVICES["credits"];
             $return["Group"][$Group]["Tool"][$Tools]["Delivery.Unit"] = $SERVICES["delivery"];
             $return["Group"][$Group]["Tool"][$Tools]["Requires.Network"] = $SERVICES["network"] != "0" ? "Required" : "None";

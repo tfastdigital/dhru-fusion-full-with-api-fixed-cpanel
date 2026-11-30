@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 539;
 checkPagePermission($pageid);
 echo " \n<style>    \n    .banner-box {\n    border: 1px solid #cccccc;    \n    box-sizing: border-box;\n    float: left;\n    height: 210px;\n    margin: 17px;\n    padding: 0;\n    position: relative;\n    background: #eee;\n}\n    .dbanner{background-repeat: no-repeat;background-size: cover;}    \n    .tag-free {\n        bottom: 13px;\n        color: #008000;\n        font-size: 15px;\n        position: absolute;\n        right: 11px;\n        text-transform: uppercase;\n    }\n    .tag-install{background: black;color:white;padding:8px 10px;display:block}\n    .downloadb{background: black;color:white;padding:2px 10px;bottom:20px;left:40%;margin-top:5px}\n    \n \n    a.btn{margin-top:4px;}\n    .banner-box .in-button{display:none}\n    .banner-box:hover .in-button{display: block;}\n    \n.temp-tab {    \n    text-align: left;\n}\n.temp-tab li{display:inline-block;cursor: pointer;padding:5px;margin-right:10px;}\n.temp-tab li.active {\n    background: #ffffff none repeat scroll 0 0;\n    color: #d66061;\n    margin-bottom: -1px;\n    padding: 10px 15px;\n} \n    \n    \n</style>\n \n";

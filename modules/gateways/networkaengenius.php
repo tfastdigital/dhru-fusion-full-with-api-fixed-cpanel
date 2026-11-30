@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function networkaengenius_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Network.ae (ngenius-payments)"], "api_key" => ["Name" => "APi Key", "Type" => "text", "Size" => "50", "Info" => "Available in the N-Genius online Portal: Settings > Integrations > Service accounts"], "outlet_reference" => ["Name" => "Outlet ID/Reference", "Type" => "text", "Size" => "50"], "sendbox" => ["Name" => "Testing/SendBox", "Type" => "yesno", "Size" => "50"]];
@@ -39,7 +32,7 @@ function networkaengenius_link($params)
         $token = $access_token;
         $postData = [];
         $postData["action"] = "SALE";
-        $postData["amount"]["currencyCode"] = $params[currency];
+        $postData["amount"]["currencyCode"] = $params["currency"];
         $postData["amount"]["value"] = (int) $params["amount"] * 100;
         $postData["emailAddress"] = $params["clientdetails"]["email"];
         $postData["merchantOrderReference"] = str_replace("_", "", (string) $params["invoiceid"]);

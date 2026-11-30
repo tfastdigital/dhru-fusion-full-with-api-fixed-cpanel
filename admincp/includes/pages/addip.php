@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 151;
 checkPagePermission($pageid);
 echo "  \n\n<style>\n\n.form{margin-bottom: 4px !important;}\n\n</style>\n\n\n\n<div id=\"notification\"></div>\n\n<div id=\"content\" style=\"width: 100%;!important \">\n\n<div id=\"content_padded\" style=\"width: 100%;!important \">\n\n\n<form method=\"post\" id=\"frms\">\n<table id=\"main_tbl\" >\n<tbody> \n<tr>\n<td class=\"fieldlabel\">";

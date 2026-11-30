@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function coinbase_MetaData()
 {
     return ["DisplayName" => "Coinbase Commerce", "APIVersion" => "1.1", "DisableLocalCredtCardInput" => true, "TokenisedStorage" => false];

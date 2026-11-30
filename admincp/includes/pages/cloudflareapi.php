@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 461;
 checkPagePermission($pageid);
 echo "\r\n<div id=\"notification\"></div>\r\n\r\n<div id=\"content\" style=\"width: 100%;!important \">\r\n    <div id=\"content_padded\" style=\"width: 100%;!important \">\r\n\r\n\r\n        <div  class=\"groupstabes\" >\r\n            <form method=\"post\" id=\"frmsc\">\r\n                <table class=\"form\">\r\n                    <tbody>\r\n                    <tr>\r\n                        <td class=\"fieldlabel\">Zone ID</td>\r\n                        <td class=\"fieldarea\"><input type=\"text\" name=\"cloudflarezoneid\"\r\n                                                     value=\"";

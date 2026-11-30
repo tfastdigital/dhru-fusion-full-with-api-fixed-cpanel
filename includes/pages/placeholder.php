@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -66,7 +59,7 @@ if (isset($_REQUEST["chargeResponse"])) {
             echo "';\n            </script>\n            ";
         } else {
             if ($RES["paymentStatus"] == "UNPAID") {
-                $invoiceid = $RES[merchantRefNumber];
+                $invoiceid = $RES["merchantRefNumber"];
                 if ($RES["paymentMethod"] == "PAYATFAWRY") {
                     $_SESSION["fawry_" . $invoiceid] = $RES["referenceNumber"];
                 }
@@ -88,15 +81,15 @@ if (isset($_REQUEST["chargeResponse"])) {
             $SiteAddress = $config["config_ssl_allow"];
         }
         $IsWallet = false;
-        $LinktoCancel = $SiteAddress . _url("viewinvoice/id/" . md5($params[invoiceid]) . "/paymentfailed/true");
-        $LinktoSuccess = $SiteAddress . _url("viewinvoice/id/" . md5($params[invoiceid]) . "/rakbankpayprocesssuccess/true");
-        $walt = explode("_", $params[invoiceid]);
+        $LinktoCancel = $SiteAddress . _url("viewinvoice/id/" . md5($params["invoiceid"]) . "/paymentfailed/true");
+        $LinktoSuccess = $SiteAddress . _url("viewinvoice/id/" . md5($params["invoiceid"]) . "/rakbankpayprocesssuccess/true");
+        $walt = explode("_", $params["invoiceid"]);
         if ($walt[0] == "B") {
             $LinktoCancel = "./merchant/index.php?login=succes&paymentfailed=true";
             $LinktoSuccess = "./merchant/index.php?login=succes&rakbankpayprocesssuccess=true";
             $IsWallet = true;
         }
-        echo "<script src=\"https://rakbankpay.gateway.mastercard.com/checkout/version/55/checkout.js\"\n                data-error=\"errorCallback1111\"\n                data-cancel=\"cancelCallback111\"\n                data-complete=\"completeCallback111\"\n                ></script>\n<script type=\"text/javascript\">\n         \n            function errorCallback1111(error) {\n                console.log(\"Error...\");\n                  console.log(JSON.stringify(error));\n                  window.location.href =\"" . $LinktoCancel . "\";\n            }\n            function cancelCallback111() {\n                  console.log('Payment cancelled');\n                  window.location.href = \"" . $LinktoCancel . "\";\n            }\n            function completeCallback111(data) {\n                  window.location.href = \"" . $LinktoSuccess . "\";\n                  console.log(JSON.stringify(data));\n                  console.log('Payment Success');\n            }\n\n            Checkout.configure({\n                merchant: '" . $params[merchant_id] . "',\n                order: {\n                    amount: " . sprintf("%0.2f", round($params["amount"], 2)) . ",\n                    currency: '" . $params["currency"] . "',\n                    description: '" . $params["description"] . "',\n                    id: '" . $params["invoiceid"] . "'\n                },\n                session : {\n                    id : '" . $params["session_id"] . "'\n                    },\n                interaction: {\n                    operation: 'PURCHASE', // set this field to 'PURCHASE' for Hosted Checkout to perform a Pay Operation.\n                    merchant: {\n                        name: '" . $params["companyname"] . "'\n                    }\n                }\n            });\n            \n        </script>";
+        echo "<script src=\"https://rakbankpay.gateway.mastercard.com/checkout/version/55/checkout.js\"\n                data-error=\"errorCallback1111\"\n                data-cancel=\"cancelCallback111\"\n                data-complete=\"completeCallback111\"\n                ></script>\n<script type=\"text/javascript\">\n         \n            function errorCallback1111(error) {\n                console.log(\"Error...\");\n                  console.log(JSON.stringify(error));\n                  window.location.href =\"" . $LinktoCancel . "\";\n            }\n            function cancelCallback111() {\n                  console.log('Payment cancelled');\n                  window.location.href = \"" . $LinktoCancel . "\";\n            }\n            function completeCallback111(data) {\n                  window.location.href = \"" . $LinktoSuccess . "\";\n                  console.log(JSON.stringify(data));\n                  console.log('Payment Success');\n            }\n\n            Checkout.configure({\n                merchant: '" . $params["merchant_id"] . "',\n                order: {\n                    amount: " . sprintf("%0.2f", round($params["amount"], 2)) . ",\n                    currency: '" . $params["currency"] . "',\n                    description: '" . $params["description"] . "',\n                    id: '" . $params["invoiceid"] . "'\n                },\n                session : {\n                    id : '" . $params["session_id"] . "'\n                    },\n                interaction: {\n                    operation: 'PURCHASE', // set this field to 'PURCHASE' for Hosted Checkout to perform a Pay Operation.\n                    merchant: {\n                        name: '" . $params["companyname"] . "'\n                    }\n                }\n            });\n            \n        </script>";
         if (!$params["invoiceid"]) {
             exit("!Invoice ID");
         }

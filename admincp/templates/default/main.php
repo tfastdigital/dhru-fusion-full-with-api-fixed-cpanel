@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<!--<iframe id=\"content_\"  frameborder=\"0\" src=\"main2.php\"></iframe>-->\n\n <div class=\"header-group\">\n    <h1 style=\"width: 249px; position: absolute;\" title=\"";
 echo $shownewvermsg ? "New version available" : "";
 echo "\" class=\"logo\"><div style=\"float: left;width:60%\"><img src=\"templates/default/images/dhru-logo2.png\" style=\"max-width: 100%;\"/></div> <div style=\"float: left;font-weight:normal;font-size: 13px;font-weight:100;text-align:left;letter-spacing: 1px;padding: 8px;\"> Fusion <br /> <span class=\"version ";

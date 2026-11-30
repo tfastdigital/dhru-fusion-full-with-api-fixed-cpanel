@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("PEAR_ERROR_RETURN", 1);
 define("PEAR_ERROR_PRINT", 2);
 define("PEAR_ERROR_TRIGGER", 4);
@@ -460,7 +453,7 @@ function _PEAR_call_destructors()
     global $_PEAR_destructor_object_list;
     if (is_array($_PEAR_destructor_object_list) && sizeof($_PEAR_destructor_object_list)) {
         reset($_PEAR_destructor_object_list);
-        while (list($k, $objref) = each($_PEAR_destructor_object_list)) {
+        foreach ($_PEAR_destructor_object_list as $k => $objref) {
             $classname = get_class($objref);
             while ($classname) {
                 $destructor = "_" . $classname;

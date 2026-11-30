@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script type=\"text/javascript\" src=\"includes/js/highcharts.js\"></script>\n<!--[if IE]><script type=\"text/javascript\" src=\"includes/js/excanvas.compiled.js\"></script><![endif]-->\n<style>\n    #tabmenu{border-radius:0}\n</style>\n";
 if (!$s) {
     echo "<ul id=\"tabmenu\"> \n<li><a class='tabmenu_active' onclick=\"getContect('#tab2','main2.php?page=stock&s=ok','";

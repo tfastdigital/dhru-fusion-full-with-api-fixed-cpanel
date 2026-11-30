@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\n.form{margin-bottom: 4px !important;}\n</style>\n<script>\nfunction loopSelected()\n{\n  var txtSelectedValuesObj = document.getElementById('selcategory');\n  var selectedArray = new Array();\n  var selObj = document.getElementById('category');\n  var i;\n  var count = 0;\n  for (i=0; i<selObj.options.length; i++) {\n    if (selObj.options[i].selected) {\n      selectedArray[count] = selObj.options[i].value;\n      count++;\n    }\n  }\n  txtSelectedValuesObj.value = selectedArray;\n}\n</script>\n";
 $pageid = 180;
 checkPagePermission($pageid);

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<ul id=\"tabmenu\">\n    <li><a class=\"tabmenu_active\" href=\"#\">Sold Item Report</a></li>\n</ul>\n<style>\nth.dg_right {\n    font-size: 16px !important;   \n    font-weight:bold !important;\n    text-indent:0px; \n}\n</style>\n";
 if (!$wid) {
     $w = mysqli_fetch_assoc(dquery("select mywarehouse from tbl_admin \n    where id='" . $_SESSION["adminid"] . "'"));

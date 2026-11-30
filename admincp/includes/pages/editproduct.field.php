@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\n<script>\nfunction DeleteCustom(cid){\n    var answer = confirm('Are you sure to delete this item?');\n    if(answer)\n    {\n        DeleteItem (cid,'editimeiservice.delcustom','#frmedituser','#table_'+cid,'#notification','true','#main_loader');\n        \$(\"#\"+cid).hide();\n    }\n}\n\$(document).ready(function(){\n    \$('.fieldoptionimg').click(function(){\n        \$(this).children().toggleClass('open');\n       \$(this).next().toggleClass('childopen');\n    });\n});\n\nfunction showprice(val){\n    document.getElementById('show_'+val).style.display='';\n}\nfunction hideprice(val){\n    document.getElementById('show_'+val).style.display='none';\n}\nfunction showtab(ids){\n    \$(\"#show_\"+ids).toggle();\n}\n</script>\n\n<style>\n    .fieldoption{display: none;\n    background: none repeat scroll 0 0 #fafafa;\n    border: 1px solid #ccc;\n    border-radius: 3px;\n    display: none;\n    position: absolute;\n    }\n    .fieldoptionimg .close{background: url('templates/new/images/down_arr.png'); height:24px;width:30px;display: inline-block;}\n     .fieldoptionimg .open{background: url('templates/new/images/toparr.png'); height:24px;width:30px;display: inline-block;}\n     .childopen{display: block;}\n</style>\n\n\n";
 $pageid = 347;
 checkPagePermission($pageid);

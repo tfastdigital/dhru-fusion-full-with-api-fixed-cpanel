@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 namespace ns;
 
 define("DEFINE_MY_ACCESS", true);
@@ -28,9 +21,9 @@ $pagelimit = 1000;
 $parentid = 1006;
 $currentpage = "productsservices";
 $_nav = "<a href='" . _url("index") . "'>" . $lng_languag["home"] . " </a> / ";
-$_nav .= "<a href='" . _url("resellerpricing") . "' >" . html_entity_decode($lng_languag[resellerpricing]) . "</a> / ";
+$_nav .= "<a href='" . _url("resellerpricing") . "' >" . html_entity_decode($lng_languag["resellerpricing"]) . "</a> / ";
 $tempalte_ver["displayprice"] = $config["displayprice"];
-$pagetitle = html_entity_decode($lng_languag[resellerpricing]) . " / ";
+$pagetitle = html_entity_decode($lng_languag["resellerpricing"]) . " / ";
 if ($action == "remote") {
     require "includes/imeiservices.fun.php";
     $pagetitle .= $lng_languag["remote"] . " " . $lng_languag["services"];

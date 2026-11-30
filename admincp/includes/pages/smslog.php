@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\n    .default_dg_label h1{font-size:14px}\n</style> \n";
 $pageid = 480;
 checkPagePermission($pageid);

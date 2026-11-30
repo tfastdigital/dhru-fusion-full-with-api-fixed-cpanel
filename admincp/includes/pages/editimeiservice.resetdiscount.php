@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 403;
 checkPagePermission($pageid);
 include_once ROOTDIR . "/includes/imeiservices.fun.php";
@@ -77,7 +70,7 @@ while ($r = mysqli_fetch_assoc($result)) {
                     echo $services["credit"];
                     echo "</span>\n                                                ";
                     $userdisco = mysqli_fetch_assoc(dquery("select discount,price\n                    from tbl_discount_imei where user_id='" . $ru["id"] . "' and \n                    service_id='" . $id . "'"));
-                    $Price = getIMEIServicesNew("", md5($id), $ru[id], true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1);
+                    $Price = getIMEIServicesNew("", md5($id), $ru["id"], true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1);
                     $credit = $Price["credit"];
                     if (!$userdisco["discount"]) {
                         $userdisco["discount"] = $r["discount"];
@@ -92,7 +85,7 @@ while ($r = mysqli_fetch_assoc($result)) {
                     echo round($credit, 2);
                     echo "</span>\n                                                ";
                     $userdisco = mysqli_fetch_assoc(dquery("select discount,price\n            from tbl_discount_imei where user_id='" . $ru["id"] . "' and \n            service_id='" . $id . "'"));
-                    $Price = getIMEIServicesNew("", md5($id), $ru[id], true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1);
+                    $Price = getIMEIServicesNew("", md5($id), $ru["id"], true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1);
                     $credit = $Price["credit"];
                     if (!$userdisco["discount"]) {
                         $userdisco["discount"] = $r["discount"];

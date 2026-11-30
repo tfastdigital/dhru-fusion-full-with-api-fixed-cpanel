@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -177,7 +170,7 @@ if ($servicetype == "imei" || $servicetype == "server") {
                 }
                 if (addtocart("product")) {
                     if ($quick) {
-                        $bufs = " <a target='_parent' href='" . _url("cart/service/product/group/" . $serviceDetails[group_id] . "/item/" . $quick) . "'> Go to Product.</a>";
+                        $bufs = " <a target='_parent' href='" . _url("cart/service/product/group/" . $serviceDetails["group_id"] . "/item/" . $quick) . "'> Go to Product.</a>";
                     }
                     if ($skipviewcart) {
                         $ste_addr = str_replace("http://", "", $config["site_address"]);

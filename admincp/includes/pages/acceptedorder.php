@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 81;
 checkPagePermission($pageid);
 echo "<script>\nfunction copytoClipboard()\n{\n    var copyText = document.getElementById(\"copyfield\");\n    var el = document.createElement('textarea');\n    el.value = copyText.value;\n    el.setAttribute('readonly', '');\n    el.style = {position: 'absolute', left: '-9999px'};\n    document.body.appendChild(el);\n    el.select();\n    document.execCommand('copy');\n    document.body.removeChild(el);\n    alert(\"Copied the text: \" + copyText.value);\n}\n</script>\n";

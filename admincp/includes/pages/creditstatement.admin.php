@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\r\n<div title=\"userfinance\" id=\"tutid\"></div>\r\n<div id=\"notification\"></div>\r\n<div id=\"content\">\r\n<div id=\"content_padded\">\r\n\r\n<div  class=\"groupstabes\">\r\n    <div class=\"clear\"></div>\r\n    ";
 $cq = dquery("select * from tbl_currencies");
 while ($rcq = mysqli_fetch_assoc($cq)) {

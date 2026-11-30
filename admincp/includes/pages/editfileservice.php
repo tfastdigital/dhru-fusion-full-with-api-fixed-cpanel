@@ -1,13 +1,6 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<link rel=\"stylesheet\" media=\"screen\" type=\"text/css\" href=\"../includes/colorpicker/css/colorpicker.css\" />\n<script type=\"text/javascript\"\n        src=\"../includes/colorpicker/js/colorpicker.js\"></script>\n\n";
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 $row = mysqli_fetch_assoc(dquery("select service_name from tbl_services_file where id='" . $id . "'"));

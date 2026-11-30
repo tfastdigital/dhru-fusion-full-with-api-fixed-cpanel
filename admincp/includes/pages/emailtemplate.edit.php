@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 23;
 checkPagePermission($pageid);
 echo " \n<script>\nfunction showPreview(id,lang)\n{\n    \n    window.open('includes/pages/mailpreview.php?id='+id+\"&lang=\"+lang,\n\t  'windowname1', \n\t  'width=500, height=500'); \n\t \n}\nfunction showDefaultPreview(id,lang)\n{\n\n    window.open('includes/pages/mailpreview.php?id='+id+\"&default=1&lang=\"+lang,\n        'windowname1',\n        'width=500, height=500');\n\n}\nfunction translator(lang){\n     \$(\"#main_loader\").show();\n   \$.post(\"includes/pages/emailtemplate.lang.php\", {language: lang,id: ";

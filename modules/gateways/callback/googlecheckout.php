@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 include "../../../comm.php";
@@ -16,7 +9,7 @@ require_once ROOTDIR . "/includes/imeiservices.fun.php";
 include_once ROOTDIR . "/includes/mail.fun.php";
 $GATEWAY = loadGatewayModule("googlecheckout");
 $xml_response = isset($HTTP_RAW_POST_DATA) ? $HTTP_RAW_POST_DATA : file_get_contents("php://input");
-if (get_magic_quotes_gpc()) {
+if (function_exists("get_magic_quotes_gpc") && get_magic_quotes_gpc()) {
     $xml_response = stripslashes($xml_response);
 }
 $xmldata = XMLtoArray($xml_response);

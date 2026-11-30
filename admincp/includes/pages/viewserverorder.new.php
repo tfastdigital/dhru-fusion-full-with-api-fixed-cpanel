@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 234;
 checkPagePermission($pageid);
 $row = mysqli_fetch_assoc(dquery("select service_name from tbl_server_log where id='" . $id . "'"));

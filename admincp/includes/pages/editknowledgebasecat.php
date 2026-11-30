@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>    \n.form{margin-bottom: 4px !important;}\n</style> \n<ul id=\"tabmenu\"> \n     <li><a onclick=\"getContect('#tab','main2.php?page=knowledgebase','','','#tabcontent',true,'#main_loader');\" id=\"tab\" >";
 echo $LNG["listknowledgebase"];
 echo "</a></li> \n    <li><a onclick=\"getContect('#tab12','main2.php?page=addknowledgebase','','','#tabcontent',true,'#main_loader');\" id=\"tab12\" >";

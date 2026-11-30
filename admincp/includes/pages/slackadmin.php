@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $sql = mysqli_fetch_assoc(dquery("select * from tbl_settings where attribute='config'"));
 $config = unserialize($sql["value"]);
 if ((isset($_POST) || $removeslack) && $DEMOMODE) {
@@ -40,8 +33,8 @@ if (!$config["slacktoken"]) {
     $siteaddress = $config["config_ssl_allow"] ? $config["config_ssl_allow"] : $config["site_address"];
     $callbackurl = $siteaddress . "/" . $admindirpath . "/main.php?pageurl=" . base64_encode("slack&id=" . $invoiceid) . "&title=" . base64_encode("Slack Integration");
     $state = "";
-    $tmp[l] = str_replace("-", "", $licinfo["license_key"]);
-    $tmp[callback] = $callbackurl;
+    $tmp["l"] = str_replace("-", "", $licinfo["license_key"]);
+    $tmp["callback"] = $callbackurl;
     $state = urlencode(encrypt(json_encode($tmp)));
     echo "            <form method=\"post\" >\r\n                <table id=\"main_tbl\" style=\"width: 500px;\">\r\n                    <tr>\r\n                        <Td>\r\n                            <a target=\"_blank\" href=\"https://slack.com/oauth/authorize?client_id=321524302375.526105206615&scope=incoming-webhook,commands,chat:write:bot,channels:read,groups:read,im:read,mpim:read,usergroups:read,users:read&state=";
     echo $state;

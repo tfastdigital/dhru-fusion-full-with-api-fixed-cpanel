@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
 $pathreq = [];
 foreach (explode("/", $path) as $dir) {
@@ -14,7 +7,7 @@ foreach (explode("/", $path) as $dir) {
         if (isset($dir[1]) && $dir[1] === "php") {
         }
         if ($dir[0] != "index") {
-            $pathreq[] = filter_var(urldecode($dir[0]), FILTER_SANITIZE_STRING);
+            $pathreq[] = htmlspecialchars(strip_tags(urldecode($dir[0])), ENT_QUOTES, "UTF-8");
         }
     }
 }

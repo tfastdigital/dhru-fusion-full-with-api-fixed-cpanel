@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("IOS_API_PHP_VERSION_REQUIRED", "5.1.0");
 if (!function_exists("parse_ini_string")) {
     function parse_ini_string($str, $ProcessSections = false)
@@ -323,7 +316,7 @@ function XML_serialize($data, $level = 0, $prior_key = NULL)
 {
     if ($level == 0) {
         ob_start();
-        while (list($key, $value) = each($data)) {
+        foreach ($data as $key => $value) {
         }
         reset($data);
         if ($level == 0) {
@@ -341,7 +334,7 @@ function XML_serialize($data, $level = 0, $prior_key = NULL)
             echo "<";
             echo $tag;
             if (array_key_exists($key . " attr", $data)) {
-                while (list($attr_name, $attr_value) = each($data[$key . " attr"])) {
+                foreach ($data[$key . " attr"] as $attr_name => $attr_value) {
                     echo " ";
                     echo $attr_name;
                     echo "=\"";

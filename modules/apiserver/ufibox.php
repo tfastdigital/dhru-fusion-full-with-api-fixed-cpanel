@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["ufiboxname"] = "ufibox";
 $APIMODULE["ufiboxvisiblename"] = "ufibox.com";
 $APIMODULE["ufiboxnotes"] = "";
@@ -17,15 +10,15 @@ function ufibox_activate()
 function ufibox_services($VAL)
 {
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "ACCOUNTID";
-    $__CustomFields[description] = "Account ID";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "ACCOUNTID";
+    $__CustomFields["description"] = "Account ID";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $return["Group"][1]["ID"] = "ufibox";
     $return["Group"][1]["Name"] = "ufibox";
@@ -49,7 +42,7 @@ function ufibox_send($VAL)
     $username = $VAL["username"];
     $password = $VAL["password"];
     $credit = $VAL["QNT"];
-    $_ACCOUNTID = filter_var($customfields["ACCOUNTID"], FILTER_SANITIZE_STRING);
+    $_ACCOUNTID = htmlspecialchars(strip_tags((string) ($customfields["ACCOUNTID"] ?? "")), ENT_QUOTES, "UTF-8");
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, "https://account.ufibox.com/c/login.php");
     curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/76.0.3809.100 Safari/537.36");

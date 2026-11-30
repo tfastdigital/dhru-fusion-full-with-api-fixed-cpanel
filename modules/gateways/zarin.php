@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function zarin_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Zarin Pay"], "merchantid" => ["Name" => "Merchant ID", "Type" => "text", "Size" => "50"]];

@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<link rel=\"stylesheet\" media=\"screen\" type=\"text/css\" href=\"../includes/colorpicker/css/colorpicker.css\" />\n<script type=\"text/javascript\" src=\"../includes/colorpicker/js/colorpicker.js\"></script>\n<script type=\"text/javascript\" src=\"includes/3rdparty/sort/jquery.tablednd.js\"></script>\n<script>\n    \$(document).ready(function() {\n    \t\$('#main_tbl').tableDnD({\n    \t    onDrop: function(table, row) {\n    \t       var serialized= \$.tableDnD.serialize();\n    \t        \$.ajax({\n    \t\t\t\ttype: 'POST',\n    \t\t\t\turl: \"includes/pages/banner.order.save.php\",\n    \t\t\t\tdata: serialized,\n    \t\t\t\tsuccess: function(data) {\n    \t\t\t\t\t \$(\"#notification1\").addClass('successbox');\n    \t\t\t\t     \$(\"#notification1\").html(data).show();\n    \t\t\t\t}\n    \t\t\t});\n    \t    }\n    \t});\n    });\n</script>\n\n\n<div id=\"notification\"></div>\n<div id=\"content\" style=\"width: 100%;!important \">\n\n\n<div  class=\"groupstabes\" >\n<h2>\n<span class=\"groupstabesheadertext\">";

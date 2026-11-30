@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["emegsmname"] = "emegsm";
 $APIMODULE["emegsmvisiblename"] = "emegsm.com";
 $APIMODULE["emegsmnotes"] = "Connect emegsm.com ";
@@ -29,15 +22,15 @@ function emegsm_accoutinfo($VAL)
 function emegsm_services($VAL)
 {
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "UserID";
-    $__CustomFields[description] = "User ID";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "UserID";
+    $__CustomFields["description"] = "User ID";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $return["Group"][1]["ID"] = "emegsm";
     $return["Group"][1]["Name"] = "emegsm";

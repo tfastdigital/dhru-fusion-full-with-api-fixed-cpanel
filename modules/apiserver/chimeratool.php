@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["chimeratoolname"] = "chimeratool";
 $APIMODULE["chimeratoolvisiblename"] = "Chimera Tool";
 $APIMODULE["chimeratoolnotes"] = "Custom field required name=Username";
@@ -24,7 +17,7 @@ function chimeratool_accoutinfo($VAL)
         $return["Credits available"] = $request["creditBalance"];
         return $return;
     }
-    $return["ERROR"] = $request[message];
+    $return["ERROR"] = $request["message"];
     return $return;
 }
 function chimeratool_services($VAL)
@@ -36,16 +29,16 @@ function chimeratool_services($VAL)
         $__CustomFields = $CustomFields = [];
         $_CustomFields = ["Username"];
         foreach ($_CustomFields as $fildname) {
-            $__CustomFields[fieldtype] = "text";
-            $__CustomFields[fieldoptions] = "";
-            $__CustomFields[type] = "serviceimei";
-            $__CustomFields[fieldname] = $fildname;
-            $__CustomFields[description] = "";
-            $__CustomFields[regexpr] = "";
-            $__CustomFields[adminonly] = "";
-            $__CustomFields[required] = "on";
-            $__CustomFields[enc] = "";
-            $__CustomFields[lostfocus_action] = "checkChimeratoolUsername(this);";
+            $__CustomFields["fieldtype"] = "text";
+            $__CustomFields["fieldoptions"] = "";
+            $__CustomFields["type"] = "serviceimei";
+            $__CustomFields["fieldname"] = $fildname;
+            $__CustomFields["description"] = "";
+            $__CustomFields["regexpr"] = "";
+            $__CustomFields["adminonly"] = "";
+            $__CustomFields["required"] = "on";
+            $__CustomFields["enc"] = "";
+            $__CustomFields["lostfocus_action"] = "checkChimeratoolUsername(this);";
             $CustomFields[] = $__CustomFields;
         }
         $Group = 1;
@@ -68,7 +61,7 @@ function chimeratool_services($VAL)
         $return["Group"][$Group]["Tool"][3]["Credits"] = 1;
         $return["Group"][$Group]["Tool"][3]["Requires.Custom"] = $CustomFields;
     } else {
-        $return["ERROR"] = $request[message];
+        $return["ERROR"] = $request["message"];
     }
     return $return;
 }
@@ -81,22 +74,22 @@ function chimeratool_send($VAL)
     }
     include_once ROOTDIR . "/modules/apiserver/class/chimeratool.class.php";
     $chimera = new ChimeraApi(trim($VAL["username"]), trim($VAL["apikey"]));
-    $request = $chimera->checkUser($customfields[Username]);
-    if ($request[success]) {
-        $userid = $request[userId];
-        if ($VAL[API_ID] == "Credits") {
-            $request = $chimera->transferCredit($userid, $VAL[QNT]);
-            if ($request[success]) {
+    $request = $chimera->checkUser($customfields["Username"]);
+    if ($request["success"]) {
+        $userid = $request["userId"];
+        if ($VAL["API_ID"] == "Credits") {
+            $request = $chimera->transferCredit($userid, $VAL["QNT"]);
+            if ($request["success"]) {
                 $return["SUCCESS"] = true;
-                $return["CODES"] = $customfields[Username] . " Credited successfully";
+                $return["CODES"] = $customfields["Username"] . " Credited successfully";
                 $return["ID"] = "";
             } else {
                 $return["ERROR"] = "Not enough credits";
                 $return["MESSAGE"] = "Unknown error,please try again";
             }
         } else {
-            $request = $chimera->sellLicence($userid, "user", $VAL[API_ID]);
-            if ($request[success]) {
+            $request = $chimera->sellLicence($userid, "user", $VAL["API_ID"]);
+            if ($request["success"]) {
                 $return["SUCCESS"] = true;
                 $return["CODES"] = "Successfully";
                 $return["ID"] = "";

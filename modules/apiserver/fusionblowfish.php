@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["fusionblowfishname"] = "fusionblowfish";
 $APIMODULE["fusionblowfishvisiblename"] = "Blowfish Unlocks (#1 Direct Source)";
 $APIMODULE["fusionblowfishnotes"] = "\nPhone #: 714-459-5899<br/>\nEmail: blowfish06@gmail.com<br/>\nGtalk: blowfish06<br/>\nMSN: blowfish06@live.com<br/>\nSkype: blowfish06<br/>\n";
@@ -64,7 +57,7 @@ function fusionblowfish_services($VAL)
                 $return["Group"][$Group]["Tool"][$Tools]["QNT"] = $SERVICES["QNT"];
                 $return["Group"][$Group]["Tool"][$Tools]["SERVER"] = $SERVICES["SERVER"];
                 $return["Group"][$Group]["Tool"][$Tools]["Name"] = $SERVICES["SERVICENAME"];
-                $return["Group"][$Group]["Tool"][$Tools]["Message"] = utf8_decode($SERVICES["INFO"]);
+                $return["Group"][$Group]["Tool"][$Tools]["Message"] = mb_convert_encoding($SERVICES["INFO"], "ISO-8859-1", "UTF-8");
                 $return["Group"][$Group]["Tool"][$Tools]["Credits"] = $SERVICES["CREDIT"];
                 $return["Group"][$Group]["Tool"][$Tools]["Delivery.Unit"] = $SERVICES["TIME"];
                 $return["Group"][$Group]["Tool"][$Tools]["Requires.Network"] = $SERVICES["Requires.Network"];

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["mintroutename"] = "mintroute";
 $APIMODULE["mintroutevisiblename"] = "Mintroute (mintroute.com)";
 $APIMODULE["mintroutenotes"] = "Mintroute [mintroute.com]";
@@ -187,7 +180,7 @@ function mintroute_send($VAL)
     $response = json_decode(curl_exec($ch), true);
     curl_close($ch);
     $return = [];
-    if ($response[status]) {
+    if ($response["status"]) {
         $return["SUCCESS"] = true;
         $return["MESSAGE"] = htmlspecialchars($response["message"]);
         $return["ID"] = $response["orderId"];

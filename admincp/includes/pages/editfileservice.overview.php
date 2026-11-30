@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\n<script>\n    \$('.colortag').ColorPicker({\n        onSubmit: function(hsb, hex, rgb, el) {\n            \$(el).val(\"#\"+hex);\n            \$(el).ColorPickerHide();\n        },\n        onBeforeShow: function () {\n            \$(this).ColorPickerSetColor(this.value);\n        },\n        onShow: function (colpkr) {\n            \$(colpkr).fadeIn(500);\n            return false;\n        },\n        onHide: function (colpkr) {\n            \$(colpkr).fadeOut(500);\n            return false;\n        },\n        onChange: function (hsb, hex, rgb) {\n            \$('.colortag').css({'background-color':'#'+hex});\n        }\n    });\n\nfunction resetDiscount(){\n   var answer = confirm('";
 echo $LNG["areyousuretoresetdiscount"];
 echo "');\n    if(answer)\n    {\n        SubmitForm ('#btnreset','editfileservice.resetdiscount','#frm','#notification','true','#main_loader');\n    }\n}\nfunction getMyTempl(val){\n    \$.post('includes/pages/emailtempedit.php?action=imei&val='+val, function(data) {\n         \$('#editimail').html(data);\n    });\n}\nfunction getMyTempl2(val){\n    \$.post('includes/pages/emailtempedit.php?action=imei&val='+val, function(data) {\n         \$('#editimail2').html(data);\n    });\n}\n</script>\n\n<script language=\"JavaScript\">\nfunction newWindow(file,window)\n {msgWindow=open(file,window,'scrollbars=yes,resizable=no,width=550,height=400');\n    if (msgWindow.opener == null) msgWindow.opener = self;\n }\n</script>\n";

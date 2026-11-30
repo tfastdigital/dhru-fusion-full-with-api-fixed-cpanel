@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function ReadMap($enc)
 {
     $file = dirname(__FILE__) . "/" . strtolower($enc) . ".map";
@@ -291,7 +284,7 @@ function CheckTTF($file)
 }
 function MakeFont($fontfile, $afmfile, $enc = "cp1252", $patch = [], $type = "TrueType")
 {
-    set_magic_quotes_runtime(0);
+    // magic_quotes removed in PHP 8
     ini_set("auto_detect_line_endings", "1");
     if ($enc) {
         $map = readmap($enc);

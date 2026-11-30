@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction newWindow(file,window)\n{  msgWindow=open(file,window,'scrollbars=yes,resizable=no,width=550,height=400');\n    if (msgWindow.opener == null) msgWindow.opener = self;\n}\nvar flag=0;\nfunction checkRetail(val,credit){\n    if(val<credit && flag==0){\n        flag=1;\n        alert('Retail Price is lower than credit');\n        \$(\".retailp\").focus();\n    }else{\n        flag=0;\n    }\n}\n</script>\n";
 licince\reqaddon("E-commerce");
 $pageid = 60;

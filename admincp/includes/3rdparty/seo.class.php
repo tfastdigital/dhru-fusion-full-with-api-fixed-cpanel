@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 class xml_sitemap_generator_config
 {
     private $_domain = NULL;
@@ -259,7 +252,7 @@ class xml_sitemap_generator
     private function _buildLine($tagname, $content)
     {
         if (!$this->_is_utf8($content)) {
-            $content = trim(utf8_encode($content));
+            $content = trim(mb_convert_encoding($content, "UTF-8", "ISO-8859-1"));
         }
         return sprintf("\t<%s>%s</%s>\n", $tagname, $content, $tagname);
     }

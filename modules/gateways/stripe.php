@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function stripe_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Stripe"], "publisher_key" => ["Name" => "Publishable Key", "Type" => "text", "Size" => "50"], "secret_key" => ["Name" => "Secret Key", "Type" => "text", "Size" => "50"]];

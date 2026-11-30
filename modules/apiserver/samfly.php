@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["samflyname"] = "samfly";
 $APIMODULE["samflyvisiblename"] = "samfly";
 $APIMODULE["samflynotes"] = "";
@@ -23,15 +16,15 @@ function samfly_services($VAL)
     $return["Group"][0]["Name"] = "samfly";
     $return["Group"][0]["GroupType"] = "IMEI";
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "PC Name";
-    $__CustomFields[description] = "";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "PC Name";
+    $__CustomFields["description"] = "";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $tool_id = "SAMPD36";
     $return["Group"][0]["Tool"][$tool_id]["ID"] = $tool_id;

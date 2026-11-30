@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 350;
 checkPagePermission($pageid);
 echo "\n    <div id=\"content\">\n    <div id=\"content_padded\">\n<form method=\"post\">\n    <fieldset class=\"search-form mb-1\">\n        <legend>Filter by Date</legend>\n        <div class=\"row\" style=\"width: 450px;\">\n        <input type=\"text\"  class=\"txt col mr-1 datepicker\"   autocomplete=\"off\"  name=\"fromdate\" value=\"\" placeholder=\"yyyy-mm-dd\" id=\"from\" />\n\n        <input type=\"text\"  class=\"txt col  mr-1 datepicker\"  autocomplete=\"off\" name=\"todate\" value=\"\" placeholder=\"yyyy-mm-dd\" id=\"to\" />\n\n        <input type=\"submit\" class=\"btn btn-primary\" name=\"finder\" value=\"";

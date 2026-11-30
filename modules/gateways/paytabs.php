@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function paytabs_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "PayTab"], "profileserverkey" => ["Name" => "Profile Server Key", "Type" => "text", "Size" => "100"], "profile_id" => ["Name" => "Profile ID", "Type" => "text", "Size" => "50"], "website" => ["Name" => "Website name", "Type" => "text", "Size" => "20"]];

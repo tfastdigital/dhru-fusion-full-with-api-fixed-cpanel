@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 /**
  * A URI Template Parser which is used by the apiREST class to resolve the REST requests
  * Blogpost: http://lab.kevburnsjr.com/php-uri-template-parser

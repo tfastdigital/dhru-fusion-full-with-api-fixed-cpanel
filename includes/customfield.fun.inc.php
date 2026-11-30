@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 defined("DEFINE_MY_ACCESS") || exit("<h1 style=\"color: #C00; text-align: center;\"><strong>Restricted Access</strong></h1>");
 function getCustomFields($type, $relid, $relid2, $admin = "", $order = "", $ordervalues = "", $forshop = false, $currency = "")
 {
@@ -215,7 +208,7 @@ function saveCustomFields($relid, $customfields)
             $relid = preg_replace("/[^0-9]/", "", $relid);
             $result = select_query("tbl_customfieldsvalues", "", ["fieldid" => $id, "relid" => $relid]);
             $num_rows = mysqli_num_rows($result);
-            $value = filter_var($value, FILTER_SANITIZE_STRING);
+            $value = htmlspecialchars(strip_tags((string) $value), ENT_QUOTES, "UTF-8");
             $cfs = mysqli_fetch_assoc(dquery("select fieldname,fieldtype,enc,(select useasserver from tbl_services_imei\nwhere id=relid) as useasserver from tbl_customfields\n            where id='" . $id . "'"));
             if ($cfs["fieldtype"] == "encrypted") {
                 $value = enc($value, "9486");

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["furiousgoldname"] = "furiousgold";
 $APIMODULE["furiousgoldvisiblename"] = "Furious Gold";
 function furiousgold_activate()
@@ -16,9 +9,9 @@ function furiousgold_activate()
 }
 function furiousgold_accoutinfo($VAL)
 {
-    $post[API_USER] = $VAL["apiuser"];
-    $post[API_KEY] = $VAL["apikey"];
-    $post[METHOD] = "CHECK_MY_CREDITS";
+    $post["API_USER"] = $VAL["apiuser"];
+    $post["API_KEY"] = $VAL["apikey"];
+    $post["METHOD"] = "CHECK_MY_CREDITS";
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $VAL["apiurl"]);
     curl_setopt($ch, CURLOPT_USERAGENT, "FuriousGold API Client");
@@ -47,9 +40,9 @@ function furiousgold_accoutinfo($VAL)
 }
 function furiousgold_services($VAL)
 {
-    $post[API_USER] = $VAL["apiuser"];
-    $post[API_KEY] = $VAL["apikey"];
-    $post[METHOD] = "LIST_PRODUCT_CATEGORIES";
+    $post["API_USER"] = $VAL["apiuser"];
+    $post["API_KEY"] = $VAL["apikey"];
+    $post["METHOD"] = "LIST_PRODUCT_CATEGORIES";
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $VAL["apiurl"]);
     curl_setopt($ch, CURLOPT_USERAGENT, "FuriousGold API Client");
@@ -67,9 +60,9 @@ function furiousgold_services($VAL)
     $CATEGORY = $DATA["RESULT"];
     $PRODUCTS = [];
     if (count($CATEGORY)) {
-        $post[API_USER] = $VAL["apiuser"];
-        $post[API_KEY] = $VAL["apikey"];
-        $post[METHOD] = "LIST_PRODUCTS";
+        $post["API_USER"] = $VAL["apiuser"];
+        $post["API_KEY"] = $VAL["apikey"];
+        $post["METHOD"] = "LIST_PRODUCTS";
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $VAL["apiurl"]);
         curl_setopt($ch, CURLOPT_USERAGENT, "FuriousGold API Client");

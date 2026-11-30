@@ -1,16 +1,9 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 licince\reqaddon("Messenger Notification");
 error_reporting(0);
 $pageid = 551;
 checkPagePermission($pageid);
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "    <ul id=\"tabmenu\">\r\n    <li><a ";

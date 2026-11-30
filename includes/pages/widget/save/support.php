@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -31,7 +24,7 @@ if ($name != "" && $email != "" && $price != "") {
     $pro = mysqli_fetch_assoc(dquery("select service_name from tbl_products where id='" . $_serviceid . "'"));
     if (md5(strtoupper($captcha)) != $_SESSION["varify"] && !isset($_SESSION["uid"])) {
         $OUT["status"] = "error";
-        $OUT["message"] = $lng_languag[wrongverify];
+        $OUT["message"] = $lng_languag["wrongverify"];
         include_once ROOTDIR . "/includes/pages/widget/verificationimage.php";
         $NewsletterCaptcha = createVerification("support");
         $OUT["divid"] = "#inputcaptcha_support";
@@ -45,7 +38,7 @@ if ($name != "" && $email != "" && $price != "") {
                 $adminmessage = "Name : " . $name . " <br> Email: " . $email . " <br> Price: " . $price . " " . $cur . " <br> Comments: " . $comment;
                 sendNotification("system", "Suggested Price for " . $pro["service_name"], nl2br($adminmessage), "");
                 $OUT["status"] = "success";
-                $OUT["message"] = $lng_languag[senddetail];
+                $OUT["message"] = $lng_languag["senddetail"];
                 exit;
             }
         }
@@ -58,7 +51,7 @@ if ($department && $subject && $message) {
         if ($email && $name) {
             if (!preg_match("/^([a-zA-Z0-9])+([\\.a-zA-Z0-9+_-])*@([a-zA-Z0-9_-])+(\\.[a-zA-Z0-9_-]+)*\\.([a-zA-Z]{2,6})\$/", $email)) {
                 $OUT["status"] = "error";
-                $OUT["message"] = $lng_languag[clientareaerroremailinvalid];
+                $OUT["message"] = $lng_languag["clientareaerroremailinvalid"];
             } else {
                 global $captcha;
                 $captcha = md5(strtoupper($captcha));
@@ -68,7 +61,7 @@ if ($department && $subject && $message) {
                     $OUT["divid"] = "#inputcaptcha_support";
                     $OUT["divcontent"] = "<img alt='verification image, type it in the box' class='captchacom' id='captchaimgs4' align='absbottom' src='data:image/jpg;base64," . $NewsletterCaptcha . "' />";
                     $OUT["status"] = "error";
-                    $OUT["message"] = $lng_languag[wrongverify];
+                    $OUT["message"] = $lng_languag["wrongverify"];
                 } else {
                     $ticket["subject"] = $subject;
                     $ticket["message"] = $message;

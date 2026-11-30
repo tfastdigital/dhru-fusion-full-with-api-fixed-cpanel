@@ -1,0 +1,15 @@
+<?php
+defined("DEFINE_DHRU_FILE") || exit("Restricted Access");
+
+$config = [
+    "server"            => "localhost",
+    "user"              => "YOUR_DB_USER",
+    "pass"              => "YOUR_DB_PASSWORD",
+    "database"          => "YOUR_DB_NAME",
+    "site_address"      => "https://YOUR_DOMAIN.com",
+    "admin_directory"   => "admincp",
+    "config_template_c" => "templates_c",
+    "cron_password"     => "CHANGE_THIS_TO_A_STRONG_RANDOM_SECRET",
+];
+
+$cc_encryption_hash = "CHANGE_THIS_TO_A_RANDOM_32_CHAR_HEX_STRING";

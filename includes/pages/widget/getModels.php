@@ -1,67 +1,50 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
 define("SSLON", true);
+
 require "./comm.php";
 require ROOTDIR . "/includes/fun.inc.php";
 require ROOTDIR . "/includes/client.area.inc.php";
 require ROOTDIR . "/includes/clients.fun.inc.php";
-$serviceid = preg_replace("/[^0-9\\-a-zA-Z]/i", "", $serviceid);
-$image = preg_replace("/[^0-9\\-a-zA-Z]/i", "", $image);
-$mid = preg_replace("/[^0-9]/i", "", $mid);
-$bid = preg_replace("/[^0-9]/i", "", $bid);
-if ($image) {
-    $data = mysqli_fetch_assoc(dquery("SELECT `image_link` FROM `tbl_mobile` WHERE ID='" . $bid . "'"));
-    if ($data["image_link"]) {
-        list($width, $height, $type, $attr) = getimagesize("../" . $data["image_link"]);
-        if (100 < $width || 130 < $height) {
-            echo "<img height='130' width='100' src='" . $data[image_link] . "' />";
-        } else {
-            echo "<img src='" . $data[image_link] . "' />";
+
+$serviceid = preg_replace("/[^0-9a-zA-Z\\-]/i", "", (string) ($serviceid ?? ($_REQUEST["serviceid"] ?? "")));
+$bid = preg_replace("/[^0-9]/i", "", (string) ($bid ?? ($_REQUEST["bid"] ?? "")));
+
+$where = "";
+$listing = "";
+if ($serviceid !== "") {
+    $data = mysqli_fetch_assoc(dquery("SELECT `assigned_model`, `listing` FROM `tbl_services_imei` WHERE md5(id)='" . descape($serviceid) . "'"));
+    if ($data) {
+        $listing = (string) ($data["listing"] ?? "");
+        if (!empty($data["assigned_model"])) {
+            $ids = implode(",", array_filter(array_map("intval", explode(",", (string) $data["assigned_model"]))));
+            if ($ids !== "") {
+                $where = " AND `ID` IN (" . $ids . ")";
+            }
         }
-    } else {
-        echo "<div style='width:100px;height:130px;background-color:#EEEEEE; line-height:60px; border:1px solid #ccc; color: #999999;' align='center' >No Image Found</div>";
     }
-} else {
-    echo "<script type=\"text/javascript\">\n        jQuery(document).ready(function(){\n        \tjQuery(\".chosen\").data(\"placeholder\",\"Select Service...\").chosen();        \n        });\n    </script>\n";
-    $data = mysqli_fetch_assoc(dquery("SELECT `assigned_model`,`listing` \n    FROM `tbl_services_imei` WHERE md5(id)='" . $serviceid . "'"));
-    if ($data["assigned_model"]) {
-        $WHERE = " AND `ID` IN (" . $data["assigned_model"] . ")";
-    }
-    if ($serviceid) {
-        $result = dquery("SELECT `ID`,`Name` FROM `tbl_mobile` WHERE `B_ID`='" . $bid . "' AND `api`='" . $data["listing"] . "' " . $WHERE);
-    } else {
-        $result = dquery("SELECT `ID`,`Name` FROM `tbl_mobile` WHERE `B_ID`='" . $bid . "'");
-    }
-    $models = "<select name=\"model_id\" class=\"form-control\" \n\tonchange=\"getModelImage(this.value,'" . $serviceid . "','#modelsimage',true,'#loader');\" ><option value=\"\">" . $lng_languag["select"] . "</option>";
-    $Models = [];
-    while ($data = mysqli_fetch_assoc($result)) {
-        $Models[$data["ID"]] = $data["Name"];
-    }
-    foreach ($Models as $ID) {
-        $data["Name"] = $easytoyou_error_decompile;
-        if ($mid == $ID) {
-            $sel = " selected='selected'";
-        } else {
-            $sel = " ";
-        }
-        if (isset($_SESSION["wmodel"]) && $_SESSION["wmodel"] == $ID) {
-            $select = "selected='selected'";
-        } else {
-            $select = "";
-        }
-        $models .= "<option value=\"" . $ID . "\" " . $sel . " >" . $data["Name"] . "</option>";
-    }
-    $models .= "</select>";
-    echo $models;
 }
 
-?>
+if ($serviceid !== "" && $listing !== "") {
+    $result = dquery("SELECT `ID`, `Name` FROM `tbl_mobile` WHERE `B_ID`='" . descape($bid) . "' AND `api`='" . descape($listing) . "'" . $where . " ORDER BY `Name` ASC");
+} else {
+    $result = dquery("SELECT `ID`, `Name` FROM `tbl_mobile` WHERE `B_ID`='" . descape($bid) . "'" . $where . " ORDER BY `Name` ASC");
+}
+
+echo "<script type=\"text/javascript\">\n    jQuery(document).ready(function(){\n        jQuery(\".chosen\").data(\"placeholder\",\"Select Service...\").chosen();\n    });\n</script>\n";
+$selectLabel = htmlspecialchars((string) ($lng_languag["select"] ?? "Select"), ENT_QUOTES, "UTF-8");
+$models = "<select name=\"model_id\" class=\"form-control\">\n    <option value=\"\">" . $selectLabel . "</option>";
+
+if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $select = (isset($_SESSION["wmodel"]) && (string) $_SESSION["wmodel"] === (string) $row["ID"]) ? "selected='selected'" : "";
+        $idAttr = htmlspecialchars((string) $row["ID"], ENT_QUOTES, "UTF-8");
+        $nameText = htmlspecialchars((string) $row["Name"], ENT_QUOTES, "UTF-8");
+        $models .= "<option " . $select . " value=\"" . $idAttr . "\">" . $nameText . "</option>";
+    }
+}
+
+$models .= "</select>";
+echo $models;

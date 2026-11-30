@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function ccavenue_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "ccAvenue"], "merchantid" => ["Type" => "text", "Name" => "Merchant ID", "Size" => "20", "Description" => "Enter your User ID for CCAvenue here"], "workingkey" => ["Type" => "text", "Name" => "Working Key", "Size" => "40", "Description" => "Enter the Working Key here"]];

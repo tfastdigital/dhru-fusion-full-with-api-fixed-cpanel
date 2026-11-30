@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function gourlio_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "gourl.io (bitcoin)"], "public_key" => ["Type" => "text", "Name" => "Public key", "Size" => "40", "Description" => ""], "private_key" => ["Type" => "text", "Name" => "Private key", "Size" => "40", "Description" => ""]];

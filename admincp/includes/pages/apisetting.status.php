@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<div id=\"tabcontent\">\n    <ul id=\"tabmenu\">\n        <li class=\"tabmenu-header\"><span>Submenu</span></li>\n        <li><a  onclick=\"getContect('#tab1','main2.php?page=apisetting.edit','";
@@ -64,7 +57,7 @@ while ($r = mysqli_fetch_assoc($q)) {
         echo "                                        IMEI\n                                        ";
     }
     echo "</strong>\n\n\n                            </th>\n                            <th></th>\n                        </tr>\n                        ";
-    $s = dquery("select * from tbl_apiserversservices where\n    (\n   \n       `group`='" . str_replace("\\\"", "\\\"", html_entity_decode($r["id"])) . "'\n         or `group`='" . $r["id"] . "'\n           or `group`='" . str_replace("\\\"", "\\\"", html_entity_decode($r[name])) . "'\n         or guiid=" . $r[apiserverid] . "\n\n    ) and gateway='" . $id . "' and\n    type='Tool' and servicetype!='file'");
+    $s = dquery("select * from tbl_apiserversservices where\n    (\n   \n       `group`='" . str_replace("\\\"", "\\\"", html_entity_decode($r["id"])) . "'\n         or `group`='" . $r["id"] . "'\n           or `group`='" . str_replace("\\\"", "\\\"", html_entity_decode($r["name"])) . "'\n         or guiid=" . $r["apiserverid"] . "\n\n    ) and gateway='" . $id . "' and\n    type='Tool' and servicetype!='file'");
     while ($rs = mysqli_fetch_assoc($s)) {
         $sc = dquery("select id,service_name,credit,autoapi from tbl_services_imei\n          where API_ID='" . $rs["id"] . "' and API='" . $rs["gateway"] . "'");
         if (mysqli_num_rows($sc)) {

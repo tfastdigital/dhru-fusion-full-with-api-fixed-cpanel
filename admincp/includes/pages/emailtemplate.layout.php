@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction redirect(){\n    if(document.getElementById('layout').value){\n        javascript:redirectedit('emaillayout.edit','&newlayoutd='+document.getElementById('layout').value);\n    }else{\n        alert('Page Name Required');\n    }\n}\n</script>\n<div id=\"notification\"></div>\n<div id=\"content\">\n<div id=\"content_padded\" >\n";
 $pageid = 541;
 checkPagePermission($pageid);

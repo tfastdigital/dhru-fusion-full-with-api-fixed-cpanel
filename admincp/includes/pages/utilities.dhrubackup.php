@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<style>\n.form{margin-bottom: 4px !important;}\n</style>\n<div id=\"notification\"></div>\n<div id=\"content\">\n<div id=\"content_padded\">\n<script>\nfunction makekey()\n{\n    var text = \"\";\n    var possible = \"ABCDEFGHIJKLMNPQRSTUVWXYZ123456789STUVWXYZ1234567STUVWXYZ1234567STUVWXYZ1234567STUVWXYZ1234567STUVWXYZ1234567\";\n\n    for( var i=0; i < 265; i++ )\n        text += possible.charAt(Math.floor(Math.random() * possible.length));\n\n    return text;\n}\nfunction resetKey()\n{\n     var nk=makekey();\n    \$(\"#dhrubackupkey\").html(nk);\n}\nfunction showOption(ob)\n{\n\n    if(ob.checked){\n        \$('#backupo').show();\n        var key=\$(\"#dhrubackupkey\").html();\n\n       if(!key){\n            var nk=makekey();\n            \$(\"#dhrubackupkey\").html(nk);\n       }\n    }else{\n        \$('#backupo').hide();\n    }\n}\n</script>\n<form id=\"frm\" name=\"\" method=\"post\">\n<input type=\"hidden\" name=\"reset\" id=\"reset\" value=\"0\" />\n";

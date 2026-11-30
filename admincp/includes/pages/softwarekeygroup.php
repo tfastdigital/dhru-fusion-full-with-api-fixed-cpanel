@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 469;
 checkPagePermission($pageid);
 echo "    <style>\n        .codetable{\n            display: none;\n        }\n    </style>\n    <script type=\"text/javascript\" src=\"includes/3rdparty/sort/jquery.tablednd.js\"></script>\n    <script>\n        \$('#main_tbl').tableDnD({\n            onDrop: function(table, row) {\n                var serialized= \$.tableDnD.serialize();\n                \$.ajax({\n                    type: 'POST',\n                    url: \"includes/pages/key.order.save.php\",\n                    data: serialized,\n                    success: function(data) {\n                        \$(\"#notification1\").addClass('successbox');\n                        \$(\"#notification1\").html(data).show();\n                    }\n                });\n            }\n        });\n    </script>\n    <script type=\"text/javascript\">\n        function submitKeyGroup(formId){\n            \$.post('includes/pages/editshipping.php?keygroup=true',\$(formId).serialize() , function (data, textStatus) {\n            });\n        }\n        function setGroupType(gvalue){\n\n            if(gvalue==2){\n                \$(\".codetable\").show();\n            }else{\n                \$(\".codetable\").hide();\n            }\n        }\n    </script>\n";

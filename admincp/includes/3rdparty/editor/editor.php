@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 unset($_SESSION["fromail"]);
 if (is_file("includes/3rdparty/editor/tinymce.min.js")) {
     echo "    <script type=\"text/javascript\" src=\"includes/3rdparty/editor/tinymce.min.js\"></script>\n";

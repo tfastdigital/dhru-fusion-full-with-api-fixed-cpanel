@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 include "../../../comm.php";
@@ -14,7 +7,7 @@ include ROOTDIR . "/includes/gateway.fun.php";
 include ROOTDIR . "/includes/invoice.fun.php";
 $GATEWAY = loadGatewayModule("paytabs");
 $ReturnBody = file_get_contents("php://input");
-logTransaction("paytabs", $ReturnBody, "Received", "", "", $_POST[custom]);
+logTransaction("paytabs", $ReturnBody, "Received", "", "", $_POST["custom"]);
 $serverKey = $GATEWAY["profileserverkey"];
 $Return = (array) json_decode($ReturnBody, true);
 if (trim($Return["payment_result"]["response_message"]) == "Authorised") {

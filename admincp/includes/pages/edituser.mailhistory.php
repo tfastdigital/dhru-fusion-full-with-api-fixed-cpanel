@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction openNewWin(id){\n    window.open('includes/pages/viewmail.php?id='+id,'name','location=no,toolbar=no,menubar=no,scrollbars=yes,status=no,width=500,height=500');\n}\n</script>\n";
 if ($_ff_onSUBMIT_FILTER == "Search" || $mode == "delete" || $p) {
     include "edituser.head.php";

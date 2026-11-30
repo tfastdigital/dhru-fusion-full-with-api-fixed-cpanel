@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 defined("DEFINE_MY_ACCESS") or exit("<h1 style=\"color: #C00; text-align: center;\"><strong>Restricted Access</strong></h1>");
 if (version_compare(PHP_VERSION, "5.0.0", "<")) {
     exit("Sorry, this version of PHPMailer will only run on PHP version 5 or greater!\n");
@@ -1034,13 +1027,13 @@ class PHPMailer
                 }
             }
             if (PHP_VERSION < 6) {
-                $magic_quotes = get_magic_quotes_runtime();
-                set_magic_quotes_runtime(0);
+                $magic_quotes = function_exists("get_magic_quotes_runtime") && get_magic_quotes_runtime();
+                // magic_quotes removed in PHP 8
             }
             $file_buffer = file_get_contents($path);
             $file_buffer = $this->EncodeString($file_buffer, $encoding);
             if (PHP_VERSION < 6) {
-                set_magic_quotes_runtime($magic_quotes);
+                // magic_quotes removed in PHP 8
             }
             return $file_buffer;
         } catch (Exception $e) {

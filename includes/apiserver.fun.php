@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 defined("DHRUSOFT") || exit("<h1 style=\"color: #C00; text-align: center;\"><strong>Restricted Access</strong></h1>");
 function updateAPiServer($gateway, $setting, $value)
 {
@@ -286,16 +279,16 @@ function setupMyServerTool($Data1, $GroupID, $apiid)
     if ($Data1["requires_custom"] != "") {
         $_requires_custom = json_decode($Data1["requires_custom"], true);
         foreach ($_requires_custom as $v) {
-            $_add_custom[relid] = $ServiceID;
-            $_add_custom[type] = $v[type];
-            $_add_custom[fieldname] = $v[fieldname];
-            $_add_custom[fieldtype] = $v[fieldtype];
-            $_add_custom[description] = $v[description];
-            $_add_custom[fieldoptions] = $v[fieldoptions];
-            $_add_custom[regexpr] = $v[regexpr];
-            $_add_custom[adminonly] = $v[adminonly];
-            $_add_custom[required] = $v[required];
-            $_add_custom[enc] = $v[enc];
+            $_add_custom["relid"] = $ServiceID;
+            $_add_custom["type"] = $v["type"];
+            $_add_custom["fieldname"] = $v["fieldname"];
+            $_add_custom["fieldtype"] = $v["fieldtype"];
+            $_add_custom["description"] = $v["description"];
+            $_add_custom["fieldoptions"] = $v["fieldoptions"];
+            $_add_custom["regexpr"] = $v["regexpr"];
+            $_add_custom["adminonly"] = $v["adminonly"];
+            $_add_custom["required"] = $v["required"];
+            $_add_custom["enc"] = $v["enc"];
             insert_query("tbl_customfields", $_add_custom);
             unset($_add_custom);
         }
@@ -613,7 +606,7 @@ function saveApiServices($serviceArr, $apiid, $displyOutput = true, $apisaveddet
                 $ApiToolIDArray[] = $Tool["ID"];
                 $UPDATEFIELD = [];
                 if ($apisaveddetails["apiservicename"]) {
-                    $UPDATEFIELD["service_name"] = $Tool[Name];
+                    $UPDATEFIELD["service_name"] = $Tool["Name"];
                 }
                 if ($apisaveddetails["currency"]) {
                     if ($apisaveddetails["baseprice"] != "") {
@@ -771,7 +764,7 @@ function saveApiServices($serviceArr, $apiid, $displyOutput = true, $apisaveddet
                     if ($displyOutput) {
                         displyOutput($_t . " Tool :: " . html_entity_decode(htmlspecialchars($Tool["Name"])) . " - " . $Tool["Credits"]);
                     }
-                    $Tool["Message"] = utf8_encode($Tool["Message"]);
+                    $Tool["Message"] = mb_convert_encoding($Tool["Message"], "UTF-8", "ISO-8859-1");
                     $SaveAsFile[$fCnt]["service"][] = $Tool;
                 }
                 $fCnt++;
@@ -998,7 +991,7 @@ function apiServicesDropdown($gateway = "", $selected = "", $fieldname = "API_ID
         if ($service_type) {
             $result = dquery("select gateway,apiserverid,type_id,name,id,credits,(select `value` from \n        tbl_apiservers where tbl_apiservers.gateway=tbl_apiserversservices.gateway and tbl_apiservers.setting='currency') as curency\n        from \n        tbl_apiserversservices \n        where `type`=\"Tool\" and gateway=\"" . $gateway . "\" and servicetype=\"" . $service_type . "\"\n        and `group`=\"" . html_entity_decode($rg["id"]) . "\"\n        and useasserver=\"" . $useasserver . "\" order by `name` asc");
         } else {
-            $result = dquery("select gateway,guiid,apiserverid,type_id,name,id,credits,(select `value` from \n        tbl_apiservers where tbl_apiservers.gateway=tbl_apiserversservices.gateway and tbl_apiservers.setting='currency') as curency\n        from \n        tbl_apiserversservices \n        where `type`=\"Tool\" and gateway=\"" . $gateway . "\" and servicetype=\"\"         and (`group`=\"" . str_replace("\"", "\\\"", html_entity_decode($rg["id"])) . "\"\n        or `group`=\"" . $rg["id"] . "\" \n        or `group`=\"" . str_replace("\"", "\\\"", html_entity_decode($rg["name"])) . "\"\n        or `group`=\"" . $rg["name"] . "\" \n        or guiid=\"" . $rg[apiserverid] . "\")\n        and useasserver=\"" . $useasserver . "\" order by `name` asc");
+            $result = dquery("select gateway,guiid,apiserverid,type_id,name,id,credits,(select `value` from \n        tbl_apiservers where tbl_apiservers.gateway=tbl_apiserversservices.gateway and tbl_apiservers.setting='currency') as curency\n        from \n        tbl_apiserversservices \n        where `type`=\"Tool\" and gateway=\"" . $gateway . "\" and servicetype=\"\"         and (`group`=\"" . str_replace("\"", "\\\"", html_entity_decode($rg["id"])) . "\"\n        or `group`=\"" . $rg["id"] . "\" \n        or `group`=\"" . str_replace("\"", "\\\"", html_entity_decode($rg["name"])) . "\"\n        or `group`=\"" . $rg["name"] . "\" \n        or guiid=\"" . $rg["apiserverid"] . "\")\n        and useasserver=\"" . $useasserver . "\" order by `name` asc");
         }
         $guiid = false;
         while ($data = mysqli_fetch_assoc($result)) {

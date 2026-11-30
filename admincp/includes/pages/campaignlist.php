@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"notification\"></div>\r\n<div id=\"content\">\r\n    <div id=\"content_padded\">\r\n<script>\r\n    function removeSelecteds()\r\n    {\r\n        \$('input.chk[type=checkbox]').each(function () {\r\n            if(this.checked){\r\n                \$(\".remover\"+\$(this).val()).hide();\r\n                \$.post( \"includes/pages/campaignremove.php?remove=\"+\$(this).val(), function( data ) {\r\n\r\n                });\r\n            }\r\n        });\r\n    }\r\n</script>\r\n        <form id=\"frm\" name=\"\" method=\"post\">\r\n            ";
 echo generate_token("form");
 echo "\r\n            <div  class=\"groupstabes\" >\r\n\r\n                <div class=\"groupstabescontant\">\r\n\r\n\r\n";

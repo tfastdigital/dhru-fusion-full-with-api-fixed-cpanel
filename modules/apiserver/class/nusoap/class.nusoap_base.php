@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $GLOBALS["_transient"]["static"]["nusoap_base"]["globalDebugLevel"] = 9;
 /**
 *
@@ -556,7 +549,7 @@ class nusoap_base
             $sec = time();
             $usec = 0;
         }
-        return strftime("%Y-%m-%d %H:%M:%S", $sec) . "." . sprintf("%06d", $usec);
+        return date("Y-m-d H:i:s", $sec) . "." . sprintf("%06d", $usec);
     }
     public function varDump($data)
     {

@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<table id=\"main_tbl\" style=\"display: table;\">\n\n    <script>\n        function getorder(days){\n            location.href='main2.php?page=salesbyproduct&defaultloadpage=salesbyfile.php&ordersfrom='+days;\n        }\n    </script>\n    Orders From :\n    <select name=\"ordersfrom\" onchange=\"getorder(this.value);\">\n        <option ";

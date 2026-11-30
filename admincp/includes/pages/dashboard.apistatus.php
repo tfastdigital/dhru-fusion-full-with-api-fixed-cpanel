@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<table cellspacing=\"0\" cellpadding=\"4\" id=\"main_tbl\">\n<thead>\n<tr>\n<th align=\"left\"><strong>APi ";
 echo $LNG["server"];
 echo " ";

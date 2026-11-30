@@ -289,7 +289,7 @@ function CheckTTF($file)
 }
 function MakeFont($fontfile, $afmfile, $enc = "cp1252", $patch = [], $type = "TrueType")
 {
-    set_magic_quotes_runtime(0);
+    // magic_quotes removed in PHP 8
     ini_set("auto_detect_line_endings", "1");
     if ($enc) {
         $map = readmap($enc);

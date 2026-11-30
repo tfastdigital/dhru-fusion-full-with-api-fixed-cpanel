@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function rave_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Rave"], "publickey" => ["Name" => "Public Key", "Type" => "text", "Size" => "50"], "secretkey" => ["Name" => "Secret Key", "Type" => "text", "Size" => "50"]];

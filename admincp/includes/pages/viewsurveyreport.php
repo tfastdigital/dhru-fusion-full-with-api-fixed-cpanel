@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<style>\n    .progressbar{height: 5px;width: 80%;background: #f4f4f4;text-align: left;float: left;margin-top:7px}\n    .percent{background: green;height: 5px;}\n</style>\n\n";

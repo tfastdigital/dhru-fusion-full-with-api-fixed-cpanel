@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script type=\"text/javascript\" src=\"includes/js/highcharts.js\"></script>\n<!--[if IE]><script type=\"text/javascript\" src=\"includes/js/excanvas.compiled.js\"></script><![endif]-->\n<script src=\"includes/js/jquery.columnhover.js\" type=\"text/javascript\"></script>\n<script src=\"includes/js/chili.js\" type=\"text/javascript\"></script>\n<script>\n\$(document).ready(function() {\n   \$('#deshbordsub').columnHover({eachCell:true, hoverClass:'betterhover'});\n});\n</script>\n<style>\n.leftarrow,.rightarrow{height: 35px;width: 15px;display: block;margin-top: -4px;}\n.leftarrow{background: url('images/leftar.png') left center;}\n.rightarrow{background: url('images/rightar.png') right center;}\n.leftarrow:hover{background: url('images/leftar.png') right center;}\n.rightarrow:hover{background: url('images/rightar.png') left center;}\n</style>\n<div style=\"min-width: 980px;\">\n";
 $pageid = 298;
 checkPagePermission($pageid);

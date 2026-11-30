@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction ajaxRequest(){\n var activexmodes=[\"Msxml2.XMLHTTP\", \"Microsoft.XMLHTTP\"] ;\n if (window.ActiveXObject){ \n  for (var i=0; i<activexmodes.length; i++){\n   try{\n    return new ActiveXObject(activexmodes[i])\n   }\n   catch(e){    \n   }\n  }\n }\n else if (window.XMLHttpRequest) \n  return new XMLHttpRequest()\n else\n  return false\n}\nfunction getdata(val){\n    if(val!=\"\"){\n        var mypostrequest=new ajaxRequest();\n        mypostrequest.onreadystatechange=function(){\n         if (mypostrequest.readyState==4){\n          if (mypostrequest.status==200 || window.location.href.indexOf(\"http\")==-1){\n               var data=mypostrequest.responseText;\n               if(data!=''){\n                    var arr=data.split(\"|\");\n                    for(var i=0;i<arr.length;i++){\n                      var data=arr[i].split(\"=\");\n                      document.getElementById(data[0]).innerHTML=data[1];\n                    }\n               }\n          }\n          else{\n            alert(\"An error has occured making the request\");\n          }\n         }\n        }\n        var typ=document.getElementById('servicetype').value;\n        var parameters=\"id=\"+val+\"&st=\"+typ;\n        mypostrequest.open(\"POST\", \"includes/pages/getPrice.php\", true);\n        mypostrequest.setRequestHeader(\"Content-type\", \"application/x-www-form-urlencoded\");\n        mypostrequest.send(parameters);\n    }\n}\nfunction setType(val){\n    \$.post('includes/pages/getPrice.php?type='+val, function(data) {\n         \$('#service').html(data);\n    });\n}\n</script> \n";
 $pageid = 427;
 checkPagePermission($pageid);

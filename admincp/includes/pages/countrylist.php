@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 if ($p || $_GET["_ff_onSUBMIT_FILTER"] == "Search") {
     echo "<ul id=\"tabmenu\"> \n<li><a class='tabmenu_active' onclick=\"getContect('#tab','main2.php?page=countrylist','','','#tabcontent',true,'#main_loader');\" id=\"tab\" >";
     echo $LNG["countrylist"];

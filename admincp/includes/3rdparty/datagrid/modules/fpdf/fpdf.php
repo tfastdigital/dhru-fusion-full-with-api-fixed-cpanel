@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 if (!class_exists("FPDF")) {
     define("FPDF_VERSION", "1.53");
     class FPDF
@@ -814,9 +807,9 @@ if (!class_exists("FPDF")) {
                     $type = substr($file, $pos + 1);
                 }
                 $type = strtolower($type);
-                $mqr = get_magic_quotes_runtime();
+                $mqr = 0;
                 if (version_compare(phpversion(), "5.3.0", "<")) {
-                    set_magic_quotes_runtime(0);
+                    // magic_quotes removed in PHP 8
                 }
                 if ($type == "jpg" || $type == "jpeg") {
                     $info = $this->_parsejpg($file);
@@ -832,7 +825,7 @@ if (!class_exists("FPDF")) {
                     }
                 }
                 if (version_compare(phpversion(), "5.3.0", "<")) {
-                    set_magic_quotes_runtime($mqr);
+                    // magic_quotes removed in PHP 8
                 }
                 $info["i"] = count($this->images) + 1;
                 $this->images[$file] = $info;
@@ -1049,9 +1042,9 @@ if (!class_exists("FPDF")) {
                 $this->_out("<</Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [" . $diff . "]>>");
                 $this->_out("endobj");
             }
-            $mqr = get_magic_quotes_runtime();
+            $mqr = 0;
             if (version_compare(phpversion(), "5.3.0", "<")) {
-                set_magic_quotes_runtime(0);
+                // magic_quotes removed in PHP 8
             }
             foreach ($this->FontFiles as $file => $info) {
                 $this->_newobj();
@@ -1088,7 +1081,7 @@ if (!class_exists("FPDF")) {
                 $font .= fread($f, 8192);
             }
             if (version_compare(phpversion(), "5.3.0", "<")) {
-                set_magic_quotes_runtime($mqr);
+                // magic_quotes removed in PHP 8
             }
             foreach ($this->fonts as $k => $font) {
                 $this->fonts[$k]["n"] = $this->n + 1;
@@ -1155,7 +1148,7 @@ if (!class_exists("FPDF")) {
         {
             $filter = $this->compress ? "/Filter /FlateDecode " : "";
             reset($this->images);
-            while (list($file, $info) = each($this->images)) {
+            foreach ($this->images as $file => $info) {
                 $this->_newobj();
                 $this->images[$file]["n"] = $this->n;
                 $this->_out("<</Type /XObject");

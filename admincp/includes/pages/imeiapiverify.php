@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\n    .boxes{\n        width: 10px;\n        height: 10px;\n        float:left;\n        margin-top: 4px;\n        margin-right: 4px;\n    }\n</style>\n<script>\n    function setValuetoSession(val){\n        \$.post(\"includes/pages/checkorder.php?setreason=\"+val, function(data, status){\n        });\n    }\nfunction setCookies(val){\n  var c_name='AdmAuto';\n  var value=val;\n  var exdays=365;\n  if(val){\nvar exdate=new Date();\nexdate.setDate(exdate.getDate() + exdays);\nvar c_value=escape(value) + ((exdays==null) ? \"\" : \"; expires=\"+exdate.toUTCString());\ndocument.cookie=c_name + \"=\" + c_value;\n    }else{\nvar exdays=-1;\nvar exdate=new Date();\nexdate.setDate(exdate.getDate() + exdays);\nvar c_value=escape(value) + ((exdays==null) ? \"\" : \"; expires=\"+exdate.toUTCString());\ndocument.cookie=c_name + \"=\" + c_value;\n    }\n}\nfunction getCookie(c_name) {\n    var i,x,y,ARRcookies=document.cookie.split(\";\");\n    for (i=0;i<ARRcookies.length;i++)\n    {\n      x=ARRcookies[i].substr(0,ARRcookies[i].indexOf(\"=\"));\n      y=ARRcookies[i].substr(ARRcookies[i].indexOf(\"=\")+1);\n      x=x.replace(/^\\s+|\\s+\$/g,\"\");\n        if (x==c_name)\n        {\n            return unescape(y);\n        }\n     }\n}\n\$(document).ready(function() {\n    var co=getCookie(\"AdmAuto\");\n    \$(\"#autorefresh\").val( co ).attr('selected',true);\n    if(co){\n        setTimeout(function() {  \n           redirectedit(\"imeiorder&laoddefaultpage=imeiapiverify.php\");\n        }, 60000*co);\n    }\n});\n</script>\n\n";
 include ROOTDIR . "/includes/clients.fun.inc.php";
 include_once ROOTDIR . "/includes/imeiservices.fun.php";

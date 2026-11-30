@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["bruteforcemarketname"] = "bruteforcemarket";
 $APIMODULE["bruteforcemarketvisiblename"] = "Bruteforcemarket.com [File Service]";
 $APIMODULE["bruteforcemarketnotes"] = "";
@@ -19,7 +12,7 @@ function bruteforcemarket_activate()
 function bruteforcemarket_accoutinfo($VAL)
 {
     $cmd = "getinfo";
-    $result = initCurl($VAL["apiurl"] . "?cmd=" . $cmd . "&bfm_user=" . urlencode($VAL[Username]) . "&bfm_key=" . urlencode($VAL["Apikey"]));
+    $result = initCurl($VAL["apiurl"] . "?cmd=" . $cmd . "&bfm_user=" . urlencode($VAL["Username"]) . "&bfm_key=" . urlencode($VAL["Apikey"]));
     $result = json_decode($result, true);
     if ($result["success"]) {
         $return["status"] = htmlspecialchars("waiting time : " . $result["waiting_time"]);
@@ -43,7 +36,7 @@ function bruteforcemarket_services($VAL)
 function bruteforcemarket_sendfile($VAL)
 {
     $cmd = "uploadfile";
-    $result = initCurl($VAL["apiurl"] . "?cmd=" . $cmd . "&bfm_user=" . urlencode($VAL[Username]) . "&bfm_key=" . urlencode($VAL["Apikey"]) . "&filename=" . urlencode(trim($VAL["FILENAME"])) . "&content=" . urlencode($VAL["FILEDATA"]));
+    $result = initCurl($VAL["apiurl"] . "?cmd=" . $cmd . "&bfm_user=" . urlencode($VAL["Username"]) . "&bfm_key=" . urlencode($VAL["Apikey"]) . "&filename=" . urlencode(trim($VAL["FILENAME"])) . "&content=" . urlencode($VAL["FILEDATA"]));
     $result = json_decode($result, true);
     if ($result["success"]) {
         $return["SUCCESS"] = true;
@@ -60,7 +53,7 @@ function bruteforcemarket_sendfile($VAL)
 function bruteforcemarket_getfile($VAL)
 {
     $cmd = "job";
-    $result = initCurl($VAL["apiurl"] . "?cmd=" . $cmd . "&bfm_user=" . urlencode($VAL[Username]) . "&bfm_key=" . urlencode($VAL["Apikey"]) . "&imei=" . $VAL["API_ORDER_ID"]);
+    $result = initCurl($VAL["apiurl"] . "?cmd=" . $cmd . "&bfm_user=" . urlencode($VAL["Username"]) . "&bfm_key=" . urlencode($VAL["Apikey"]) . "&imei=" . $VAL["API_ORDER_ID"]);
     $result = json_decode($result, true);
     if ($result["success"]) {
         if ($result["status"] == "FINISHED" || $result["status"] == "ARCHIVE") {

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $starttime = microtime(true);
 error_reporting(1);
 define("DHRUSOFT", true);
@@ -14,7 +7,7 @@ define("DHRUAPIACCESS", true);
 define("ROOTDIR", dirname(__FILE__));
 require "../../../configs/config.php";
 require ROOTDIR . "/functions/api.fun.php";
-$_requrl = explode("/api/", filter_var($_SERVER["REQUEST_URI"], FILTER_SANITIZE_STRING));
+$_requrl = explode("/api/", strip_tags((string) ($_SERVER["REQUEST_URI"] ?? "")));
 $_requrl = explode("/", $_requrl[1]);
 global $conn;
 global $passenc;
@@ -60,7 +53,7 @@ if ($removecatch) {
 $BODY = file_get_contents("php://input");
 if ($BODY) {
     if (function_exists("iconv")) {
-        $BODY = iconv("UTF-8", "UTF-8//IGNORE", utf8_encode($BODY));
+        $BODY = iconv("UTF-8", "UTF-8//IGNORE", mb_convert_encoding($BODY, "UTF-8", "ISO-8859-1"));
     }
     $BODY = json_decode($BODY, true);
     
@@ -252,7 +245,7 @@ function utf8izenewtmp($d)
                 $d = utf8izenewtmp($v);
             
         } else {
-            return utf8_encode($d);
+            return mb_convert_encoding($d, "UTF-8", "ISO-8859-1");
         }
     }
     return $d;

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 namespace ns;
 
 define("DEFINE_MY_ACCESS", true);
@@ -35,7 +28,7 @@ if ($artical) {
     $_artical = mysqli_fetch_assoc(dquery("SELECT * FROM\n     tbl_knowledgebase where id='" . $artical . "'"));
     $catname = mysqli_fetch_assoc(dquery("SELECT category FROM\n     tbl_knowledgebasecat where id='" . $_artical["group_id"] . "'"));
     $pagetitle = $_artical["title"];
-    $_nav .= " / <a href=\"" . _url("knowledgebase/" . $_artical[group_id] . "/" . preg_replace("/[^a-zA-Z0-9_]/", "-", $catname["category"])) . "\">" . $catname["category"] . "</a>";
+    $_nav .= " / <a href=\"" . _url("knowledgebase/" . $_artical["group_id"] . "/" . preg_replace("/[^a-zA-Z0-9_]/", "-", $catname["category"])) . "\">" . $catname["category"] . "</a>";
     $_nav .= " / <a href=\"" . _url("knowledgebase/artical/" . $_artical["id"] . "/" . preg_replace("/[^a-zA-Z0-9_]/", "-", $_artical["title"])) . "\">" . $_artical["title"] . "</a>";
 }
 $fileverioncheck = "6.1.0";

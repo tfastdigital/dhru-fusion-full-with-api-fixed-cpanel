@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"tabcontent\">\n    ";
 $WHERES = " and userid='" . $uid . "'";
 echo "\n\n    <div id=\"content\">\n        <div id=\"content_padded\">\n\n            <form id=\"newimeiorder\" name=\"\" method=\"post\">\n                <table id=\"main_tbl\" >\n                    <thead>\n                    <tr>\n                        <th>";

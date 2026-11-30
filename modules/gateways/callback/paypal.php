@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 include "../../../comm.php";
@@ -19,7 +12,7 @@ foreach ($_POST as $key => $value) {
     $orgipn .= "" . $key . " => " . $value . " ";
     $postipn .= "&" . $key . "=" . urlencode(stripslashes($value));
 }
-logTransaction("paypal", $postipn, "Received", "", "", $_POST[custom]);
+logTransaction("paypal", $postipn, "Received", "", "", $_POST["custom"]);
 if (stripos($postipn, "sandbox") !== false) {
     logTransaction("paypal ebay", $orgipn, "Sandbox Not Allowed");
     exit;

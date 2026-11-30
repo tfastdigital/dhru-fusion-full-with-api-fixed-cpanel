@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 if ($_ACCESS) {
     $q = dquery("SELECT tblUsers.id,first_name,last_name,email,country,credit_left,credit_used,code FROM tblUsers,tbl_currencies WHERE (tblUsers.default_currency=tbl_currencies.id)");
     while ($e = mysqli_fetch_assoc($q)) {

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function quickpay_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Quickpay"], "merchant" => ["Name" => "Merchant ID", "Type" => "text", "Size" => "30"], "agreementid" => ["Name" => "Agreement ID", "Type" => "text", "Size" => "30"], "apiwindowkey" => ["Name" => "APi window private key", "Type" => "text", "Size" => "60"], "protocol" => ["Name" => "Protocol", "Type" => "dropdown", "Value" => "7", "Options" => "7"], "msgtype" => ["Name" => "Msg type", "Type" => "text", "Value" => "authorize", "Size" => "60"], "language" => ["Name" => "Language", "Type" => "dropdown", "Options" => "da,de,en,es,fi,fr,fo,kl,it,no,nl,pl,sv,ru"], "instructions" => ["Name" => "Payment Instructions", "Type" => "textarea", "Rows" => "5", "Description" => "Write special instructions to customer here"]];

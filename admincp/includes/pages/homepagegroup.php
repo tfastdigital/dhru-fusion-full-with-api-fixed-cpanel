@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 495;
 checkPagePermission($pageid);
 echo "<div id=\"notification\"></div>\n<div id=\"notification1\"> </div>\n<div id=\"content\">\n<div id=\"content_padded\">\n<script type=\"text/javascript\" src=\"includes/3rdparty/sort/jquery.tablednd.js\"></script>\n<script>\nfunction setDeleted(dos){\n    if(confirm(\"Are you sure want to remove\")){\n          redirectedit('catlog',dos+'&delete='+dos+'&defaultloadpage=homepagegroup.php');\n    }\n}\n\$(document).ready(function() {\n\t\$('#main_tbl').tableDnD({\n\t    onDrop: function(table, row) {\n\t       var serialized= \$.tableDnD.serialize();\n\t        \$.ajax({\n\t\t\t\ttype: 'POST',\n\t\t\t\turl: \"includes/pages/homepage.order.save.php\",\n\t\t\t\tdata: serialized,\n\t\t\t\tsuccess: function(data) {\n\t\t\t\t\t \$(\"#notification1\").addClass('successbox');\n\t\t\t\t     \$(\"#notification1\").html(data).show();\n\t\t\t\t}\n\t\t\t});\n\t    }\n\t});\n});\n</script>\n";

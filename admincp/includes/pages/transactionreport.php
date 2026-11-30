@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 437;
 checkPagePermission($pageid);
 echo "    <div id=\"content\" style=\"width: 100%;!important \">\n        <div id=\"content_padded\" style=\"width: 100%;!important \">\n            <form method=\"post\" id=\"frms\">\n                <div style=\"font-size: 12px; float: left;width:49%;\">\n                    ";

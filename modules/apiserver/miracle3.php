@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["miracle3name"] = "miracle3";
 $APIMODULE["miracle3visiblename"] = "miracle3 (miraclesserver.com)";
 $APIMODULE["miracle3notes"] = "miracle [miraclesserver.com]";
@@ -16,18 +9,18 @@ function miracle3_activate()
 }
 function miracle3_accoutinfo($VAL)
 {
-    $post[auth][username] = $VAL["username"];
-    $post[auth][password] = $VAL["password"];
-    $post[auth][actiontype] = "Login";
+    $post["auth"][username] = $VAL["username"];
+    $post["auth"][password] = $VAL["password"];
+    $post["auth"][actiontype] = "Login";
     $request = json_decode(initCurl("https://miraclesserver.com/mat/wbsrvc.php", "", "", "", $post), true)["result"];
-    if ($request[statusid] == 0) {
-        $return["ERROR"] = $request[info];
+    if ($request["statusid"] == 0) {
+        $return["ERROR"] = $request["info"];
     } else {
-        if ($request[statusid] == 1) {
-            $return["Credits available"] = $request[info][AvailableCredit];
-            $return["Account email"] = $request[info][TotalCredit];
-            $return["Permision"] = implode(",", $request[info][permision_details][permision_list]);
-            $return["Packs"] = implode(",", $request[info][allowed_packs][pack_list]);
+        if ($request["statusid"] == 1) {
+            $return["Credits available"] = $request["info"][AvailableCredit];
+            $return["Account email"] = $request["info"][TotalCredit];
+            $return["Permision"] = implode(",", $request["info"][permision_details][permision_list]);
+            $return["Packs"] = implode(",", $request["info"][allowed_packs][pack_list]);
         } else {
             $return["ERROR"] = "Could not communicate with the api";
         }
@@ -37,28 +30,28 @@ function miracle3_accoutinfo($VAL)
 function miracle3_services($VAL)
 {
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "Serial No";
-    $__CustomFields[description] = "LicenseKey/Serial to Renew";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "Serial No";
+    $__CustomFields["description"] = "LicenseKey/Serial to Renew";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
-    $post[auth][username] = $VAL["username"];
-    $post[auth][password] = $VAL["password"];
-    $post[auth][actiontype] = "Login";
+    $post["auth"][username] = $VAL["username"];
+    $post["auth"][password] = $VAL["password"];
+    $post["auth"][actiontype] = "Login";
     $request = json_decode(initCurl("https://miraclesserver.com/mat/wbsrvc.php", "", "", "", $post), true)["result"];
-    if ($request[statusid] == 0) {
-        $return["ERROR"] = $request[info];
+    if ($request["statusid"] == 0) {
+        $return["ERROR"] = $request["info"];
     } else {
-        if ($request[statusid] == 1) {
+        if ($request["statusid"] == 1) {
             $return["Group"][0]["ID"] = "Add/Renew Pack To SerialNumber";
             $return["Group"][0]["Name"] = "Add/Renew Pack To SerialNumber";
             $return["Group"][0]["GroupType"] = "SERVER";
-            foreach ($request[info][allowed_packs][pack_list] as $k => $v) {
+            foreach ($request["info"][allowed_packs][pack_list] as $k => $v) {
                 $toolID = $v;
                 $return["Group"][0]["Tool"][$toolID]["ID"] = $toolID;
                 $return["Group"][0]["Tool"][$toolID]["ToolType"] = "SERVER";
@@ -89,13 +82,13 @@ function miracle3_send($VAL)
             $customfields[$customfield["name"]] = $customfield["value"];
         }
     }
-    $post[auth][username] = $VAL["username"];
-    $post[auth][password] = $VAL["password"];
+    $post["auth"][username] = $VAL["username"];
+    $post["auth"][password] = $VAL["password"];
     if ($VAL["API_ID"] == "Renew SerialNumber License") {
-        $post[auth][actiontype] = "Renew SerialNumber License";
-        $post[auth][actiondata][0] = ["serialnumber" => trim($customfields["Serial No"])];
+        $post["auth"][actiontype] = "Renew SerialNumber License";
+        $post["auth"][actiondata][0] = ["serialnumber" => trim($customfields["Serial No"])];
     } else {
-        $post[auth][actiontype] = "Add/Renew Pack To SerialNumber";
+        $post["auth"][actiontype] = "Add/Renew Pack To SerialNumber";
         if ($VAL["API_ID"] == "FRP Tool 4 in 1") {
             $_packlist = ["FRP Tool 4 in 1"];
         } else {
@@ -103,18 +96,18 @@ function miracle3_send($VAL)
                 $_packlist = ["1" => "Huawei 4 in 1"];
             }
         }
-        $post[auth][actiondata][0] = ["allowed_packs" => ["pack_list" => $_packlist], "serialnumber" => trim($customfields["Serial No"])];
+        $post["auth"][actiondata][0] = ["allowed_packs" => ["pack_list" => $_packlist], "serialnumber" => trim($customfields["Serial No"])];
     }
     $request = json_decode(initCurl("https://miraclesserver.com/mat/wbsrvc.php", "", "", "", $post), true)["result"];
     $return = [];
-    if ($request[statusid] == 0) {
+    if ($request["statusid"] == 0) {
         $return["ERROR"] = json_encode($request) . json_encode($_packlist);
-        $return["MESSAGE"] = nl2br($request[info]);
+        $return["MESSAGE"] = nl2br($request["info"]);
     } else {
-        if ($request[statusid] == 1) {
+        if ($request["statusid"] == 1) {
             $return["SUCCESS"] = true;
-            $return["MESSAGE"] = $request[info];
-            $return["CODES"] = $request[info];
+            $return["MESSAGE"] = $request["info"];
+            $return["CODES"] = $request["info"];
         }
     }
     unset($send);

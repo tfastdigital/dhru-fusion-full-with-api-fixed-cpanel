@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["fusionfile1name"] = "fusionfile1";
 $APIMODULE["fusionfile1visiblename"] = "Other Fusion 1 [File Service]";
 $APIMODULE["fusionfile1notes"] = "Connect to Other Fusion site with file service api (Reply type text only supported )";
@@ -65,7 +58,7 @@ function fusionfile1_services($VAL)
                 $return["Group"][$Group]["Tool"][$Tools]["ID"] = $SERVICES["SERVICEID"];
                 $return["Group"][$Group]["Tool"][$Tools]["ToolType"] = $SERVICES["SERVICETYPE"];
                 $return["Group"][$Group]["Tool"][$Tools]["Name"] = $SERVICES["SERVICENAME"];
-                $return["Group"][$Group]["Tool"][$Tools]["Message"] = utf8_decode($SERVICES["INFO"]);
+                $return["Group"][$Group]["Tool"][$Tools]["Message"] = mb_convert_encoding($SERVICES["INFO"], "ISO-8859-1", "UTF-8");
                 $return["Group"][$Group]["Tool"][$Tools]["Credits"] = $SERVICES["CREDIT"];
                 $return["Group"][$Group]["Tool"][$Tools]["Delivery.Unit"] = $SERVICES["TIME"];
                 $return["Group"][$Group]["Tool"][$Tools]["servicetype"] = "file";

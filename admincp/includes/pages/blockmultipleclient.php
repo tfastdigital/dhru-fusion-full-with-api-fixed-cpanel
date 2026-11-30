@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"tabcontent\">\r\n";
 include "client.head.php";
 echo "<div id=\"notification\"></div>\r\n    <div>\r\n            <div id=\"content\" class=\"mt-1\">\r\n                <div id=\"content_padded\">\r\n                    <div  class=\"groupstabes\" >\r\n\r\n                        <form style=\"float: left;\" method=\"post\" id=\"frmsparam2\"  action=\"main2.php?page=blockmultipleclient\">\r\n<table class=\"form\" border=\"0\" cellpadding=\"3\" cellspacing=\"2\" width=\"100%\">\r\n<tbody>\r\n    <tr>\r\n    <td class=\"fieldarea\">\r\nNot login from : <input type=\"text\" id=\"date\" name=\"lastlogin\" value=\"";

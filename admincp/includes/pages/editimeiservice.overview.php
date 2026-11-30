@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<link rel=\"stylesheet\" type=\"text/css\" href=\"includes/css/amsify.suggestags.css\">\n<script type=\"text/javascript\" src=\"includes/js/jquery.amsify.suggestags.js\"></script>\n";
 $pageid = 315;
 checkPagePermission($pageid);

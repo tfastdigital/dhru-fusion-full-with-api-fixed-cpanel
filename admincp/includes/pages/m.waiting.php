@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<script>\n\$(document).ready(function() {\n        MgetWaiting('#userlistw','false','');\n});\nfunction getActivate(){\n    var buffer=\"\";\n    \$(\"input:checkbox[name=ids]:checked\").each(function()\n    {\n         buffer =buffer+\$(this).val()+\"-\";\n    });\n    buffer = buffer.slice(0, -1);\n    \$('#uids').val(buffer);\n    SubmitForm ('#btnedituserpass','edituser.profile','#frmedituser','#notificationw','false','');\n     MgetWaiting('#userlistw','false','');\n}\nfunction getRemove(){\n    var buffer=\"\";\n    \$(\"input:checkbox[name=ids]:checked\").each(function()\n    {\n         buffer =buffer+\$(this).val()+\"-\";\n    });\n    buffer = buffer.slice(0, -1);\n    \$('#uids').val(buffer);\n    \$('#remove').val('1');\n    SubmitForm ('#btnedituserpass','edituser.profile','#frmedituser','#notificationw','false','');\n     MgetWaiting('#userlistw','false','');\n}\nfunction setcheck(ids){\n    if(document.getElementById(ids).checked){\n        document.getElementById(ids).checked=false;\n    }else{\n        document.getElementById(ids).checked=true;\n    }\n}\n</script>\n    <div  id=\"notificationw\"></div>\n\n<form id=\"frmedituser\" method=\"post\">\n";

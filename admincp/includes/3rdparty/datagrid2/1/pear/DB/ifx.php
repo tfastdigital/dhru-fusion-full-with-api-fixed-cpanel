@@ -244,7 +244,7 @@ class DB_ifx extends DB_common
     }
     public function errorCode($nativecode)
     {
-        if (ereg("SQLCODE=(.*)]", $nativecode, $match)) {
+        if (preg_match("/SQLCODE=(.*)\]/", $nativecode, $match)) {
             $code = $match[1];
             if (isset($this->errorcode_map[$code])) {
                 return $this->errorcode_map[$code];

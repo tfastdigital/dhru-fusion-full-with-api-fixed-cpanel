@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function dwolla_config()
 {
     $config = ["name" => ["Type" => "System", "Value" => "Dwolla"], "consumerkey" => ["Name" => "Consumer key", "Type" => "text", "Size" => "30"], "dwollakey" => ["Name" => "Dwolla key", "Type" => "text", "Size" => "30"], "consumersecret" => ["Name" => "Consumer secret", "Type" => "text", "Size" => "30"]];

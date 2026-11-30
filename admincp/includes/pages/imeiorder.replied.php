@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 137;
 checkPagePermission($pageid);
 include_once ROOTDIR . "/includes/clients.fun.inc.php";
@@ -189,7 +182,7 @@ while ($r = mysqli_fetch_assoc($q)) {
         echo "                   <div class=\"tooltiptext\">\n               ";
         $custom = getCustomFields("serviceimei", $r["service_id"], $r["order_id"]);
         foreach ($custom as $c => $v) {
-            if ($v[value]) {
+            if ($v["value"]) {
                 echo $v["name"] . " : " . $v["value"] . "<br />";
             }
         }

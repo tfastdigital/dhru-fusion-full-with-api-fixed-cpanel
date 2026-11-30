@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["ftpname"] = "ftp";
 $APIMODULE["ftpvisiblename"] = "FTP Dongle ";
 $APIMODULE["ftpnotes"] = "ftp Dongle [ftp-dongle.easy-firmware.com]";
@@ -17,15 +10,15 @@ function ftp_activate()
 function ftp_services($VAL)
 {
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "Serial No";
-    $__CustomFields[description] = "LicenseKey/Serial to Renew";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "Serial No";
+    $__CustomFields["description"] = "LicenseKey/Serial to Renew";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $return["Group"][0]["ID"] = "ftp Dongle";
     $return["Group"][0]["Name"] = "ftp Dongle";

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\n<script>\nfunction loopSelected()\n{\n  var txtSelectedValuesObj = document.getElementById('selcategory');\n  var selectedArray = new Array();\n  var selObj = document.getElementById('category');\n  var i;\n  var count = 0;\n  for (i=0; i<selObj.options.length; i++) {\n    if (selObj.options[i].selected) {\n      selectedArray[count] = selObj.options[i].value;\n      count++;\n    }\n  }\n  txtSelectedValuesObj.value = selectedArray;\n}\nfunction showBlog(ob){\n\n    if(ob.value==0){\n        \$(\"#startdate\").hide();\n        \$(\"#enddate\").hide();\n        \$(\"#daterange\").hide();\n    }\n\n    if(ob.value==2){\n        \$(\"#startdate\").show();\n        \$(\"#enddate\").hide();\n        \$(\"#daterange\").hide();\n    }\n\n    if(ob.value==3){\n        \$(\"#startdate\").hide();\n        \$(\"#enddate\").show();\n        \$(\"#daterange\").hide();\n    }\n\n    if(ob.value==4){\n        \$(\"#startdate\").hide();\n        \$(\"#enddate\").hide();\n        \$(\"#daterange\").show();\n    }\n}\n</script>\n";
 $pageid = 187;
 checkPagePermission($pageid);

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 defined("DEFINE_MY_ACCESS") || exit("<h1 style=\"color: #C00; text-align: center;\"><strong>Restricted Access</strong></h1>");
 function generateInvoice($userid = "", $sendemail = true, $posdiscount = "", $flagpaid = false, $notes = "", $retail = false)
 {
@@ -318,7 +311,7 @@ function processInvoicetoPaid($invoiceid, $sendemail = true, $date = "", $payere
         if ($userdtl["fraud_protection"] && !$adminAddPayment || !$AllowedEmail && !$adminAddPayment) {
             dquery("update tbl_invoices set onhold=1 where id='" . $invoiceid . "'");
             $adminmessage = "Client #ID " . $userid . " (" . $userdtl["username"] . ")\n            <br><Br> Paid invoice#I/" . $invoiceid . " . \n              <br><Br>  This client enable fraud protection so please review payment and Pay invoice Manualy .";
-            $sitelink = $config["config_ssl_allow"] ? $config["config_ssl_allow"] : $config[site_address];
+            $sitelink = $config["config_ssl_allow"] ? $config["config_ssl_allow"] : $config["site_address"];
             $here = "<a href='" . $sitelink . "/" . $admindirpath . "/main.php?pageurl=" . base64_encode("edituser.editinvoice&id=" . $invoiceid) . "&title=" . base64_encode("Edit Invoice #" . $invoiceid) . "'>here</a>";
             $adminmessage .= "<br /> <br />\n            You can view invoice from " . $here . "\n            ";
             sendNotification("account", "Fraud protection [Manually process invoice #" . $invoiceid . "]" . (!$AllowedEmail ? ". Payer email mismatch." : ""), $adminmessage, "");

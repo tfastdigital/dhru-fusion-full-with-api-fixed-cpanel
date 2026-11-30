@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\n.form{margin-bottom: 4px !important;}\n</style>\n<script src=\"includes/js/jquery.ui.min.js\"></script>\n<link href=\"includes/css/ui/style.css\" rel=\"stylesheet\"/>\n<style>\n  .list{\n     background-color: #F9F9F9;\n     width: 350px;\n  }\n  .list:hover{\n     background-color: #EEEEEE;\n  }\n  #productsear, #client {\n    background: none repeat scroll 0 0 #222222;\n    position: absolute;\n}\n#productsear li, #client li {\n    border-bottom: 1px solid #666666;\n    color: #ffffff !important;\n    list-style: outside none none;\n    padding: 5px;\n    background: transparent;\n}\n#productsear li a, #client li a{\n    color:white\n}\n.selected,.selectedc{background-color: orange;}\n</style>\n<script>\n\$(document).ready(function() {\n    \$('#import').keyup(function() {\n        var vls=\$(this).val();\n                 \$.post(\"includes/pages/search.product.php\", { val: vls},function(data) {\n                 \$('#productsear').show();\n                 \$('#productsear').html(data);\n          });\n    });\n});\nfunction setVLL(val){\n    var spl;\n    spl=val.split(\"--\");\n    \$('#import').val(spl[1]);\n    \$('#hidd').val(spl[0]);\n    \$('#setthis').html('New Product Name');\n    \$('#productsear').hide();\n}\n</script>\n<script>\nfunction setthis(val){\n\tif(val!=\"\"){\n\t\tdocument.getElementById('setthis').innerHTML=\"New Product Name\";\n\t}\n}\n</script>\n";
 $pageid = 361;
 checkPagePermission($pageid);

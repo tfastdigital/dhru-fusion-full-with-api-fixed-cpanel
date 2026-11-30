@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 531;
 checkPagePermission($pageid);
 echo "<script>\nfunction loadFiles(template){\n    if(\$.trim(\$('#'+template).html()))\n    {\n        \$('#'+template).html('');\n    }else{\n        \$('#main_loader').fadeIn();\n        \$.post('includes/pages/loadtemplatefiles.php', {template:template},function (data,  textStatus) {\n\n                \$('#'+template).html(data);\n                \$('#main_loader').fadeOut();\n                \$('.subsub').click(function(){\n                    \$(this).toggleClass('open');\n                    \$(this).parent().next().toggleClass('open');                    \n                });\n        });\n    }\n    \$('.main-tmp').toggleClass('open');    \n    \n}\nfunction showTemplate(templ){\n \n    var list=\$('.'+templ).length;\n    var obj=\$('.'+templ);\n    for(var i=0;i<list;i++){\n       \n        if(obj[i].style.display=='none'){\n            obj[i].style.display='';        \n        }else{\n            obj[i].style.display='none';\n        }\n    }\n}\n</script>\n<form method=\"post\">\n<table class=\"form\" >\n \n  <tr>\n        \n        <td>\n        \n        ";

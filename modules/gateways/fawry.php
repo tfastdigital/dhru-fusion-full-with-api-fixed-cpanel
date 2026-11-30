@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function fawry_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Fawry Pay"], "merchantcode" => ["Name" => "Merchant Code", "Type" => "text", "Size" => "50"], "securekey" => ["Name" => "Secure key", "Type" => "text", "Size" => "50"], "sandbox" => ["Name" => "Sandbox/Testing", "Type" => "yesno"]];

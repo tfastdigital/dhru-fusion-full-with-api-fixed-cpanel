@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["z3xname"] = "z3x";
 $APIMODULE["z3xvisiblename"] = "z3x-team.com";
 $APIMODULE["z3xnotes"] = "z3x-team.com v1.3";
@@ -22,12 +15,12 @@ function z3x_accoutinfo($VAL)
     $request = json_decode($request, true);
     printJson($request);
     if (!$request["ErrorCode"]) {
-        $return = $request[Data];
-        $_SESSION[z3x] = $request[Data];
-        $return["Credits available"] = $request[Data]["sams_crd"];
+        $return = $request["Data"];
+        $_SESSION["z3x"] = $request["Data"];
+        $return["Credits available"] = $request["Data"]["sams_crd"];
         return $return;
     }
-    $return["ERROR"] = $request[ErrorTxt];
+    $return["ERROR"] = $request["ErrorTxt"];
     return $return;
 }
 function z3x_services($VAL)
@@ -40,46 +33,46 @@ function z3x_services($VAL)
         $return["Group"][$Group]["Name"] = "z3x";
         $return["Group"][$Group]["ID"] = $Group;
         $return["Group"][$Group]["GroupType"] = "SERVER";
-        $__CustomFields1[fieldtype] = "text";
-        $__CustomFields1[fieldoptions] = "";
-        $__CustomFields1[type] = "serviceimei";
-        $__CustomFields1[fieldname] = "SERIAL_NUMBER";
-        $__CustomFields1[description] = "";
-        $__CustomFields1[regexpr] = "";
-        $__CustomFields1[adminonly] = "";
-        $__CustomFields1[required] = "on";
-        $__CustomFields1[enc] = "";
-        $__CustomFields1[lostfocus_action] = "";
-        $__CustomFields2[fieldtype] = "text";
-        $__CustomFields2[fieldoptions] = "";
-        $__CustomFields2[type] = "serviceimei";
-        $__CustomFields2[fieldname] = "REFILL_LOGIN";
-        $__CustomFields2[description] = "";
-        $__CustomFields2[regexpr] = "";
-        $__CustomFields2[adminonly] = "";
-        $__CustomFields2[required] = "on";
-        $__CustomFields2[enc] = "";
-        $__CustomFields2[lostfocus_action] = "";
-        $__CustomFields[fieldtype] = "dropdown";
-        $__CustomFields[fieldoptions] = "china,jtag,jtag_plus,jtag_upd,lg,sams_pro,sams_upd";
-        $__CustomFields[type] = "serviceimei";
-        $__CustomFields[fieldname] = "Activate";
-        $__CustomFields[description] = "";
-        $__CustomFields[regexpr] = "";
-        $__CustomFields[adminonly] = "";
-        $__CustomFields[required] = "on";
-        $__CustomFields[enc] = "";
-        $__CustomFields[lostfocus_action] = "";
-        $__CustomFields3[fieldtype] = "dropdown";
-        $__CustomFields3[fieldoptions] = "Samsung Tool";
-        $__CustomFields3[type] = "serviceimei";
-        $__CustomFields3[fieldname] = "Type";
-        $__CustomFields3[description] = "";
-        $__CustomFields3[regexpr] = "";
-        $__CustomFields3[adminonly] = "";
-        $__CustomFields3[required] = "on";
-        $__CustomFields3[enc] = "";
-        $__CustomFields3[lostfocus_action] = "";
+        $__CustomFields1["fieldtype"] = "text";
+        $__CustomFields1["fieldoptions"] = "";
+        $__CustomFields1["type"] = "serviceimei";
+        $__CustomFields1["fieldname"] = "SERIAL_NUMBER";
+        $__CustomFields1["description"] = "";
+        $__CustomFields1["regexpr"] = "";
+        $__CustomFields1["adminonly"] = "";
+        $__CustomFields1["required"] = "on";
+        $__CustomFields1["enc"] = "";
+        $__CustomFields1["lostfocus_action"] = "";
+        $__CustomFields2["fieldtype"] = "text";
+        $__CustomFields2["fieldoptions"] = "";
+        $__CustomFields2["type"] = "serviceimei";
+        $__CustomFields2["fieldname"] = "REFILL_LOGIN";
+        $__CustomFields2["description"] = "";
+        $__CustomFields2["regexpr"] = "";
+        $__CustomFields2["adminonly"] = "";
+        $__CustomFields2["required"] = "on";
+        $__CustomFields2["enc"] = "";
+        $__CustomFields2["lostfocus_action"] = "";
+        $__CustomFields["fieldtype"] = "dropdown";
+        $__CustomFields["fieldoptions"] = "china,jtag,jtag_plus,jtag_upd,lg,sams_pro,sams_upd";
+        $__CustomFields["type"] = "serviceimei";
+        $__CustomFields["fieldname"] = "Activate";
+        $__CustomFields["description"] = "";
+        $__CustomFields["regexpr"] = "";
+        $__CustomFields["adminonly"] = "";
+        $__CustomFields["required"] = "on";
+        $__CustomFields["enc"] = "";
+        $__CustomFields["lostfocus_action"] = "";
+        $__CustomFields3["fieldtype"] = "dropdown";
+        $__CustomFields3["fieldoptions"] = "Samsung Tool";
+        $__CustomFields3["type"] = "serviceimei";
+        $__CustomFields3["fieldname"] = "Type";
+        $__CustomFields3["description"] = "";
+        $__CustomFields3["regexpr"] = "";
+        $__CustomFields3["adminonly"] = "";
+        $__CustomFields3["required"] = "on";
+        $__CustomFields3["enc"] = "";
+        $__CustomFields3["lostfocus_action"] = "";
         $CustomFields[] = $__CustomFields;
         $CustomFields[] = $__CustomFields1;
         $CustomFieldsNewAccount[] = $__CustomFields3;
@@ -162,12 +155,12 @@ function z3x_send($VAL)
     $request = json_decode($request, true);
     if (!$request["ErrorCode"]) {
         $_code = "Activated Successfully";
-        $_login = $request[Data][login];
-        if ($request[Data][action] == "create") {
-            $_code = "Login : " . $_login . " <br /> Password : " . $request[Data][password] . " <br /> ";
+        $_login = $request["Data"][login];
+        if ($request["Data"][action] == "create") {
+            $_code = "Login : " . $_login . " <br /> Password : " . $request["Data"][password] . " <br /> ";
         }
-        if ($request[Data][action] == "refill") {
-            $_code = "Credits " . $request[Data][count] . " refilled with login " . $request[Data][login];
+        if ($request["Data"][action] == "refill") {
+            $_code = "Credits " . $request["Data"][count] . " refilled with login " . $request["Data"][login];
         }
         $return["SUCCESS"] = true;
         $return["CODES"] = $_code;

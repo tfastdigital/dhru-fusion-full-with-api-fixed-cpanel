@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 include_once DATAGRID_DIR . "comm.php";
 include_once "includes/comm.inc.php";
 $sql = "SELECT\nMIN(d.id) as id,\nCONCAT('<span style=\"background-color:',(select color from tbl_support_priority where id=d.pid),';\">&nbsp;&nbsp;&nbsp;&nbsp;</span>') as color,  \nd.date,\nd.message,\n(SELECT department from tbl_support_department where id=d.did) as department,\nCONCAT('<a class=\"default_dg_a2\" href=\"javascript:redirectedit(\\'support.open\\',\\'',MIN(d.id),'\\')\"><STRONG>[#',d.tid,'] ',(SELECT subject from tbl_support_tickets as f where f.id=MIN(d.id)),'</STRONG></a>') as subject,\nFROM_UNIXTIME(d.lastreply) as lastreply,\nIF(d.uid=0,d.name,CONCAT((select first_name from tblUsers where id=d.uid),' ',(select last_name from tblUsers where id=d.uid))) as user\nFROM tbl_support_tickets as d where d.sid='2'\nGROUP BY d.tid\n";

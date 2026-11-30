@@ -1,15 +1,8 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 defined("DEFINE_MY_ACCESS") || exit("<h1 style=\"color: #C00; text-align: center;\"><strong>Restricted Access</strong></h1>");
 class Database
 {
-    public $debug = true;
+    public $debug = false;
     private static $instance = NULL;
     private $server = "";
     private $user = "";
@@ -42,6 +35,7 @@ class Database
         if (mysqli_connect_errno()) {
             $this->oops("Could not open database: <b>" . $this->database . "</b>.");
         }
+        mysqli_set_charset($this->link_id, "utf8mb4");
         $this->server = "";
         $this->user = "";
         $this->pass = "";
@@ -55,14 +49,10 @@ class Database
     }
     public function escape($string)
     {
-        if (function_exists("get_magic_quotes_runtime") && get_magic_quotes_runtime()) {
-            $string = stripslashes($string);
-        }
-        return mysqli_real_escape_string($this->link_id, $string);
+        return mysqli_real_escape_string($this->link_id, (string) $string);
     }
     public function query($sql)
     {
-        mysqli_set_charset($this->link_id, "utf8");
         $this->query_id = mysqli_query($this->link_id, $sql);
         if (!$this->query_id) {
             $this->oops("<b>MySQL Query fail:</b> " . $sql);

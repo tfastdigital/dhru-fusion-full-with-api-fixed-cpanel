@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function IContactLogin($account_id, $key, $user, $pass, &$client_folder_id)
 {
     $headers = ["Accept: text/xml", "Content-Type: text/xml", "Api-Version: 2.0", "Api-AppId: " . $key, "Api-Username: " . $user, "Api-Password: " . $pass];

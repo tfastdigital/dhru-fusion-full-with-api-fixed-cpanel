@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $info = mysqli_fetch_assoc(dquery("select howtoinfo from tbl_services_imei where id='" . $id . "'"));
 echo "<form id=\"frmbrand\" name=\"\" method=\"post\" class=\"full-editor\">\n    <div id=\"notification\"></div>\n    <input type=\"hidden\" value=\"";
 echo $id;

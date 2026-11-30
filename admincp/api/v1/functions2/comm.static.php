@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function itemTypesKeys()
 {
     return array_keys(itemTypes());
@@ -275,7 +268,7 @@ function utf8izenew($d)
                 $d->{$d} = utf8izenew($v);
             }
         } else {
-            return utf8_encode($d);
+            return mb_convert_encoding($d, "UTF-8", "ISO-8859-1");
         }
     }
     return $d;
@@ -336,7 +329,7 @@ function randkey($length, $integer = false)
 }
 function formatCurrency($amount, $currency = "")
 {
-    $amount = money_format("%!i", $amount);
+    $amount = number_format((float) $amount, 2, ".", "");
     $currencies = getCurrency(true);
     if (!$currencies[$currency][0]) {
         $currencies[$currency][0] = $currency;

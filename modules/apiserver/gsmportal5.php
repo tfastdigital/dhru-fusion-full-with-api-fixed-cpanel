@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["gsmportal5name"] = "gsmportal5";
 $APIMODULE["gsmportal5visiblename"] = "Other GSM-Portal 5";
 $APIMODULE["gsmportal5notes"] = "Connect Other GSM-Portal based site (Version 5.2.3 or above is required)";

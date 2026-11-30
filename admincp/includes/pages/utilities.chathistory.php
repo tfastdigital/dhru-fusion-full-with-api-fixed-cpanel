@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\n<style>\n.chathistory{border: 1px solid #DDD;  margin: auto; margin-bottom: 2px;}\n.header{padding: 5px;}\n.adminblue{color: #143d55;}\n.userorange{color: #f99d39;}\n</style>\n";
 licince\reqaddon("Live Chat");
 $pageid = 396;

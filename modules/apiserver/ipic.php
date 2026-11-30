@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["ipicname"] = "ipic";
 $APIMODULE["ipicvisiblename"] = "iPic (iPhone info)";
 $APIMODULE["ipicnotes"] = "iPic api  <br/> ** setup separate cron jobs by each api server and add this \"&sendlimitperround=15\" after this api cron command . <br/> **who have hosting on bluehost need to ask them to unblock PORT : 128 for out going connection . ";

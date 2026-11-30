@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"notification\"></div>\n<div id=\"content\">\n<div id=\"content_padded\" class=\"groupstabescontant\">\n\n<form id=\"frmd\" name=\"frmd\" method=\"post\">\n";
 echo generate_token("form");
 echo "<table class=\"form\" border=\"0\" cellpadding=\"3\" cellspacing=\"2\" width=\"100%\">\n<tbody>\n\n\n<tr>\n    <td  class=\"fieldlabel\">Dhru GCM APi Key</td>\n    <td class=\"fieldarea\">\n    \n<input class=\"txt large\" type=\"text\" name=\"googlegcm\" \nvalue=\"";

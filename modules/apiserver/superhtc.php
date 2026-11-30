@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["superhtcname"] = "superhtc";
 $APIMODULE["superhtcvisiblename"] = "superhtc.net (Super HTC) ";
 $APIMODULE["superhtcnotes"] = "This superhtc.net api";

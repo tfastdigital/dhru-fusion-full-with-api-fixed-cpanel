@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo " ";
 include_once ROOTDIR . "/includes/features.fun.php";
 echo " \n<div id=\"notification\"></div> \n<div id=\"content\">\n<div id=\"content_padded\">\n<form method=\"post\">\n<input type=\"hidden\" value=\"productfeaturelist.php\" name=\"defaultpageload\"/>\n<select name=\"mastergroup\">\n        ";

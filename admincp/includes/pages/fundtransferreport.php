@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\n";
 if ($id && ($_REQUEST["_ff_onSUBMIT_FILTER"] == "Search" || $cur)) {
     include "edituser.head.php";

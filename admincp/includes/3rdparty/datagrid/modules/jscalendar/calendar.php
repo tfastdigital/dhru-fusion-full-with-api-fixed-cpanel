@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("NEWLINE", "\n");
 /**
  *  File: calendar.php | (c) dynarch.com 2004
@@ -85,7 +78,7 @@ class DHTML_Calendar
     {
         $jstr = "";
         reset($array);
-        while (list($key, $val) = each($array)) {
+        foreach ($array as $key => $val) {
             if (is_bool($val)) {
                 $val = $val ? "true" : "false";
             } else {
@@ -104,7 +97,7 @@ class DHTML_Calendar
     {
         $attrstr = "";
         reset($array);
-        while (list($key, $val) = each($array)) {
+        foreach ($array as $key => $val) {
             $attrstr .= $key . "=\"" . $val . "\" ";
         }
         return $attrstr;

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\r\n    .default_dg_table thead tr th:last-child, #main_tbl thead tr th:last-child{\r\n        width:auto !important\r\n    }\r\n    .dg_right{\r\n        text-align: left !important;\r\n    }\r\n</style>\r\n";
 error_reporting(0);
 if ($_ff_onSUBMIT_FILTER == "Search" || $p) {

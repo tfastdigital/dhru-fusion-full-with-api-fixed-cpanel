@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function paytm_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "PayTm"], "merchant_id" => ["Name" => "Merchant ID", "Type" => "text", "Size" => "20"], "merchant_key" => ["Name" => "Merchant Key", "Type" => "text", "Size" => "16"], "environment" => ["Name" => "Environment", "Type" => "dropdown", "Options" => "TEST,LIVE", "Description" => "TEST or LIVE"], "website" => ["Name" => "Website name", "Type" => "text", "Size" => "20"], "industry_type" => ["Name" => "Industry Name", "Type" => "text", "Size" => "20"]];

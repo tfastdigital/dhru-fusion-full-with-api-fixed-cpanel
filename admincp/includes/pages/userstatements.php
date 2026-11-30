@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<ul id=\"tabmenu\">\n    <li><a class=\"tabmenu_active\" href=\"javascript:void(0)\">User Statement</a></li>\n</ul>\n\n<select name=\"currency\" onchange=\"javascript: location.href='main2.php?page=userstatements&cur='+this.value\">\n    ";
 $s = dquery("select id,code from tbl_currencies order by `default` desc");
 while ($r = mysqli_fetch_assoc($s)) {

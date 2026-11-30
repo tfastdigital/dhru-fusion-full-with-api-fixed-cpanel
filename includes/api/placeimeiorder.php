@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 defined("DEFINE_MY_ACCESS") || exit("<h1 style=\"color: #C00; text-align: center;\"><strong>Restricted Access</strong></h1>");
 $checkParameter[] = "ID";
 if (!$parameters["SERVER"]) {
@@ -23,7 +16,7 @@ if (!$apiresults["ERROR"]) {
     $result = dquery("SELECT `order_id` FROM `tbl_order_imei` WHERE `imei` = '" . $parameters["IMEI"] . "' AND `service_id`='" . $sid . "' AND `user_id`='" . $UserDetails["id"] . "' AND (`user_can_c`='0' OR `user_can_c`='1')  ");
     $isimeiavalable = mysqli_fetch_assoc($result);
     if ($isimeiavalable["order_id"] != "" && 2 <= $reqversion && !$parameters["SERVER"]) {
-        $apiresults["SUCCESS"][] = ["MESSAGE" => "Duplicate Order Found", "REFERENCEID" => $isimeiavalable[order_id]];
+        $apiresults["SUCCESS"][] = ["MESSAGE" => "Duplicate Order Found", "REFERENCEID" => $isimeiavalable["order_id"]];
     } else {
         require ROOTDIR . "/includes/imeiservices.fun.php";
         if (!$parameters["SERVER"]) {
@@ -54,10 +47,10 @@ if (!$apiresults["ERROR"]) {
             $parameters["CUSTOMFIELD"] = json_decode(base64_decode($parameters["CUSTOMFIELD"]), true);
         } else {
             if (isset($parameters2["SERIAL_NUMBER"])) {
-                $parameters2["Serial No"] = $parameters2[SERIAL_NUMBER];
+                $parameters2["Serial No"] = $parameters2["SERIAL_NUMBER"];
             }
             if (isset($parameters2["USERTYPE"])) {
-                $parameters2["User Type"] = $parameters2[USERTYPE];
+                $parameters2["User Type"] = $parameters2["USERTYPE"];
             }
             $parameters["CUSTOMFIELD"] = $parameters2;
         }

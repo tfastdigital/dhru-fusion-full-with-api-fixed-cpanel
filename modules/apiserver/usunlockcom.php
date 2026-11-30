@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["usunlockcomname"] = "usunlockcom";
 $APIMODULE["usunlockcomvisiblename"] = "us-unlock.com";
 $APIMODULE["usunlockcomnotes"] = "This us-unlock.com api";

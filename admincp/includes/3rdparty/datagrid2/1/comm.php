@@ -4,9 +4,20 @@ require_once DATAGRID_DIR . "datagrid.class.php";
 require_once PEAR_DIR . "PEAR.php";
 require_once PEAR_DIR . "DB.php";
 $dbc = new DB();
-echo "hataburada3";
 $db_conn = $dbc->factory("mysqli");
-$result_conn = $db_conn->connect($dbc->parseDSN("mysql://"appunbsx_dhrutest":"appunbsx_dhrutest"@"localhost"/"appunbsx_dhrutest));
+$config = [];
+$configFile = dirname(__DIR__, 5) . "/configs/config.php";
+if (file_exists($configFile)) {
+    include $configFile;
+}
+$dsn = sprintf(
+    "mysql://%s:%s@%s/%s",
+    rawurlencode((string) ($config["user"] ?? "")),
+    rawurlencode((string) ($config["pass"] ?? "")),
+    (string) ($config["server"] ?? "localhost"),
+    (string) ($config["database"] ?? "")
+);
+$result_conn = $db_conn->connect($dbc->parseDSN($dsn));
 if ($dbc->isError($result_conn)) {
     exit($result_conn->getDebugInfo());
 }

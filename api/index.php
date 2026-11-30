@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 namespace ns;
 
 error_reporting(0);
@@ -73,12 +66,12 @@ if ($allowed) {
     } else {
         if ($data["api_ip"] == "") {
             $db->update("tblUsers", ["api_ip" => $remote_ip], "id=" . $data["id"]);
-            if (!function_exists(sendMail)) {
+            if (!function_exists("sendMail")) {
                 require_once ROOTDIR . "/includes/mail.fun.php";
             }
             $mailmerge["api"] = "APi";
             $mailmerge["ip"] = $remote_ip;
-            sendMail("88", $data[id], "", $mailmerge, true);
+            sendMail("88", $data["id"], "", $mailmerge, true);
             if ($data["messengerid"]) {
                 $sendmessage = "Your APi assigned new ip " . $remote_ip;
                 sendTelegramMessage(urlencode($sendmessage), $data["messengerid"]);

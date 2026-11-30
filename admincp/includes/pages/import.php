@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\n    function changeFormat(){\n\n\n        var str=\"Username\";\n        var str1=\"username\";\n        var str2=\"myusername\";\n\n\n        var sep=\$(\"#seperator\").val();\n        if(sep==''){\n            sep=' ';\n        }\n        if(\$('#pss').is(':checked')){\n            str=str+sep+\"Password\";\n            str1=str1+sep+\"password\";\n            str2=str2+sep+\"mypass\";\n        }\n        if(\$('#fnm').is(':checked')){\n            str=str+sep+\"FirstName\";\n            str1=str1+sep+\"John\";\n            str2=str2+sep+\"Ken\";\n        }\n        if(\$('#lnm').is(':checked')){\n            str=str+sep+\"LastName\";\n            str1=str1+sep+\"Tailor\";\n            str2=str2+sep+\"Mistro\";\n        }\n\n\n        str=str+sep+\"Email\";\n        str1=str1+sep+\"john@umail.com\";\n        str2=str2+sep+\"ken@pmail.com\";\n\n        if(\$('#cnm').is(':checked')){\n            str=str+sep+\"Currency\";\n            str1=str1+sep+\"USD\";\n            str2=str2+sep+\"USD\";\n        }\n        \$(\"#fnd\").html(str);\n\n        \$(\"#exm\").html(str1+'\\n'+str2);\n        //\$(\"#exm\").html();\n\n\n    }\n</script>\n";
 $pageid = 339;
 checkPagePermission($pageid);

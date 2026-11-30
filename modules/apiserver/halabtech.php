@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["halabtechname"] = "halabtech";
 $APIMODULE["halabtechvisiblename"] = "halabtech.com";
 $APIMODULE["halabtechnotes"] = "halabtech.com";
@@ -19,15 +12,15 @@ function halabtech_activate()
 function halabtech_services($VAL)
 {
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "eMail";
-    $__CustomFields[description] = "Your registered eMail";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "eMail";
+    $__CustomFields["description"] = "Your registered eMail";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $return["Group"][0]["ID"] = "halabtech";
     $return["Group"][0]["Name"] = "halabtech ";

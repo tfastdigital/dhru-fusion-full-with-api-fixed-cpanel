@@ -1,14 +1,7 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 if ($index) {
     $Index = file_get_contents(ROOTDIR . "/actions/optimize/optimize.json");
-    $Index = utf8_decode(json_decode($Index, true));
+    $Index = mb_convert_encoding(json_decode($Index, true), "ISO-8859-1", "UTF-8");
     $SQLarr = [];
     foreach ($Index as $table => $keydetail) {
         foreach ($keydetail as $keyname => $fields) {

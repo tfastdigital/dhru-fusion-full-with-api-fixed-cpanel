@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<ul id=\"tabmenu\">\n    <li><a class=\"tabmenu_active\" href=\"javascript:void(0)\">Promotion Usage</a></li>\n</ul>\n<table id=\"main_tbl\" style=\"display: table;\">\n<thead><tr>\n<th>";
 echo $LNG["coupon"];
 echo " ";

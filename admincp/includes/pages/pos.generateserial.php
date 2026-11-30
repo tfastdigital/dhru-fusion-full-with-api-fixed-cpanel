@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<script>\nfunction printdiv(printpage)\n{\n    var headstr = \"<html><head><title></title></head><body>\";\n    var footstr = \"</body>\";\n    var newstr = document.getElementById(printpage).innerHTML;\n    var oldstr = document.body.innerHTML;\n    document.body.innerHTML = headstr+newstr+footstr;\n    window.print();\n    document.body.innerHTML = oldstr;\n    return false;\n}\n\n</script>";

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $sql = mysqli_fetch_assoc(dquery("select * from tbl_settings where attribute='config'"));
 $config = unserialize($sql["value"]);
 if ((isset($_POST) || $removeslack) && $DEMOMODE) {
@@ -42,8 +35,8 @@ if (!$config["slacktokenuser"]) {
     $siteaddress = $config["config_ssl_allow"] ? $config["config_ssl_allow"] : $config["site_address"];
     $callbackurl = $siteaddress . "/" . $admindirpath . "/main.php?pageurl=" . base64_encode("slack&id=" . $invoiceid) . "&title=" . base64_encode("Slack Integration");
     $state = "";
-    $tmp[l] = str_replace("-", "", $licinfo["license_key"]);
-    $tmp[callback] = $callbackurl;
+    $tmp["l"] = str_replace("-", "", $licinfo["license_key"]);
+    $tmp["callback"] = $callbackurl;
     $state = urlencode(encrypt(json_encode($tmp)));
     echo "    <form method=\"post\" action=\"main2.php?page=slack&loaddefault=slackuser.php\">\r\n        <table id=\"main_tbl\" style=\"width: 500px;\">\r\n            <tr>\r\n\r\n                <td>\r\n                    Telegram Bot Token : <input type=\"text\" name=\"telegramtoken\"/>\r\n                    <button class=\"btn\" name=\"savetele\" value=\"savetele\">Save</button>\r\n                    <br/>\r\n\r\n                    <a href=\"https://support.dhru.com/Dhru-Fusion/article/Telegram/?aid=45&cid=7&pid=1\" target=\"_blank\">\r\n                        <i class=\"flaticon-info-1\"></i>\r\n                        <small>Create you own Bot, Just talk to @BotFather to get Token</small>\r\n                    </a>\r\n                </td>\r\n            </tr>\r\n        </table>\r\n    </form>\r\n    ";
 } else {

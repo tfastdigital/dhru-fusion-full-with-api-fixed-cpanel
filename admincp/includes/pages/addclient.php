@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"tabcontent\">\n";
 include "client.head.php";
 echo "<style>\n.form{margin-bottom: 4px !important;}\n</style>\n<script>\n\$( document ).ready(function() {\n    \$(\".email\").focus();\n});\nfunction setParent()\n{\n    if(\$(\"#fastclient\").val()==\"\"){\n\n\n    \$.post(\"includes/pages/pos.sales.product.php?getlast=true\",function(data) {\n      parent.setVLL1(data);\n      closePopup();\n    });\n\n    }\n}\n</script>\n";

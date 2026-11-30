@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $html = mysqli_fetch_assoc(dquery("select * from tbl_settings where attribute='htmlcode'"));
 $sql = mysqli_fetch_assoc(dquery("select * from tbl_settings where attribute='config'"));
 $config = unserialize($sql["value"]);

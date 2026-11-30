@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["firmwaregemflashname"] = "firmwaregemflash";
 $APIMODULE["firmwaregemflashvisiblename"] = "firmware.gem-flash.com";
 $APIMODULE["firmwaregemflashnotes"] = "firmware.gem-flash.com";
@@ -19,15 +12,15 @@ function firmwaregemflash_activate()
 function firmwaregemflash_services($VAL)
 {
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "Username";
-    $__CustomFields[description] = "You Username Or eMail";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "Username";
+    $__CustomFields["description"] = "You Username Or eMail";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $return["Group"][0]["ID"] = "firmwaregemflash";
     $return["Group"][0]["Name"] = "firmwaregemflash ";

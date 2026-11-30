@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["octoplusboxname"] = "octoplusbox";
 $APIMODULE["octoplusboxvisiblename"] = "octoplusbox.com";
 $APIMODULE["octoplusboxnotes"] = "";
@@ -17,15 +10,15 @@ function octoplusbox_activate()
 function octoplusbox_services($VAL)
 {
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "USERNAME";
-    $__CustomFields[description] = "";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "USERNAME";
+    $__CustomFields["description"] = "";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $return["Group"][1]["ID"] = "octoplusbox";
     $return["Group"][1]["Name"] = "octoplusbox";
@@ -55,7 +48,7 @@ function octoplusbox_send($VAL)
     $username = $VAL["username"];
     $password = $VAL["password"];
     $credit = $VAL["QNT"];
-    $_username = filter_var($customfields["USERNAME"], FILTER_SANITIZE_STRING);
+    $_username = htmlspecialchars(strip_tags((string) ($customfields["USERNAME"] ?? "")), ENT_QUOTES, "UTF-8");
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, "http://support.octoplusbox.com:81/control/login.php");
     curl_setopt($ch, CURLOPT_USERAGENT, "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8");

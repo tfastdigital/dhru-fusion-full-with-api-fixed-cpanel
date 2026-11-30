@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\r\n.form td a{text-decoration:none; display: block;}\r\n.form td a:hover{text-decoration:underline;}\r\n.fieldarea{text-align: center;}\r\ntable tr td{text-align: left;}\r\ntable tr:hover td{background: #f4f4f4;}\r\n.default_dg_table tr td, #main_tbl tr td{width:  auto !important;min-width: 30px;}\r\n</style>\r\n";
 $pageid = 411;
 checkPagePermission($pageid);

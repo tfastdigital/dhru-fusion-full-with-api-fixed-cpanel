@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -29,7 +22,7 @@ if ($data = mysqli_fetch_assoc(dquery("SELECT `info`,acceptterms,knowledgebase,k
             $article = mysqli_fetch_assoc(dquery("select title,content from tbl_knowledgebase\r\nwhere id='" . $data["faq_id"] . "'"));
             $buff = "";
             if (!$data["knowledgebaseas"]) {
-                $buff .= "<a href='" . _url("knowledgebase/article/" . $data[faq_id] . "/" . str_replace(" ", "-", $article["title"])) . ".html' target='_blank'>" . $article["title"] . "</a>";
+                $buff .= "<a href='" . _url("knowledgebase/article/" . $data["faq_id"] . "/" . str_replace(" ", "-", $article["title"])) . ".html' target='_blank'>" . $article["title"] . "</a>";
             } else {
                 $buff .= $article["title"] . " <hr />";
                 $buff .= html_entity_decode($article["content"]);

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\n    .badger{\n        width: 16px;\n        height: 16px;\n        background-color:red;\n        color:white;\n        float: left;\n        text-align: center;\n        border-radius: 5px 5px;\n        font-size: 12px;\n    }\n</style>\n<style>\n    .tooltipcolor{\n        color:orange;\n        position:relative\n    }\n    .tooltip {\n        position: relative;\n        display: inline-block;\n    }\n    .tooltip .tooltiptext {\n        visibility: hidden;\n        width: 420px;\n        background-color: black;\n        color: #fff;\n        text-align: center;\n        border-radius: 6px;\n        padding: 5px 0;\n        position: absolute;\n        z-index: 1;\n    }\n    .tooltip:hover .tooltiptext {\n        visibility: visible;\n    }\n</style>\n<ul id=\"tabmenu\">\n";
 if (!$mobilebrowser) {
     echo "<li><a id=\"tab34\" ";

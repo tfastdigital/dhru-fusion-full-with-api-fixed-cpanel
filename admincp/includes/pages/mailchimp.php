@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction synchronizeIcontact(){\n    \$(\"#main_loader\").show();\n    \$.post(\"includes/pages/icontactsynch.php?mailchimp=true\", function(data) {\n        \$(\"#synchreport\").html(data);\n        \$(\"#main_loader\").hide();\n    });\n}\n</script>\n<script src=\"includes/js/iframe.js\" type=\"text/javascript\"></script>\n<script src=\"includes/js/progressbar.js\" type=\"text/javascript\"></script>\n<script>\nfunction sync_load_page(pagename) {\n    var newsl;\n    var confr;\n    var synclicent;\n    if(document.getElementById('fl').checked==true){ newsl=true; } else { newsl=false; }\n    if(document.getElementById('fl').checked==true){ confr=true; } else { confr=false; }\n    synclicent=document.getElementById('syncgroup').value;\n\n\n    \$(\"#sync_status\").show();\n\t\$(\"#sync_iframe\").show();\n\t\$(\"#sync_button\").hide();\n    \$(\"#sync_iframe\").src(pagename+'?newsletter='+newsl+'&unscr='+confr +'&syncgroup='+synclicent, function(duration){\n\t\t\t\$(\"#sync_status\").hide();\n\t\t\tdisablescroll();\n\t\t\t\$(\"#sync_button\").show();\n      \t}\n    );\n}\n</script>\n";
 $pageid = 544;
 checkPagePermission($pageid);

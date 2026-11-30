@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 namespace ns;
 
 define("DEFINE_MY_ACCESS", true);
@@ -48,14 +41,14 @@ if ($mrseo == "on") {
     if ($_SESSION["createdfile"] && $_SESSION["createdfile"] == $page) {
         $tmpo = $_SESSION["createdfile"];
         header("Location: " . $tmpo . ".html");
-        unset($_SESSION[createdfile]);
+        unset($_SESSION["createdfile"]);
         exit;
     }
 } else {
     if ($_SESSION["createdfile"] && $_SESSION["createdfile"] == $page) {
         $tmpo = $_SESSION["createdfile"];
         header("Location: cms.php?page=" . $tmpo);
-        unset($_SESSION[createdfile]);
+        unset($_SESSION["createdfile"]);
         exit;
     }
 }

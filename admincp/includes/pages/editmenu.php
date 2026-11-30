@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo " \n<script>\nfunction setLangValue(val,vals){\n    \$(\"#languagevar\").val(val);\n    \$('#finded').html(val);\n    \$(\"#search\").hide();\n    \$(\"#find\").val(vals);\n}\n\t\$(document).ready(function(){\n\t \t\$(\"#find\").keyup(function(){\n\t        \n            if(\$(this).val().length>2){\n                \$(\"#search\").show();\n    \t\t    \$.post( \"includes/pages/searchlang.php\",{val: \$(this).val()}, function( data ) {\n                    \$(\"#search\").html( data );\n                });\n            }else{\n                \$(\"#search\").html('');\n                \$(\"#search\").hide();\n            }\n            \n\t\t});  \n    });\n</script>\n<link href=\"../includes/icons/menu-icon.css\" rel=\"stylesheet\" />\n";
 $pageid = 381;
 checkPagePermission($pageid);

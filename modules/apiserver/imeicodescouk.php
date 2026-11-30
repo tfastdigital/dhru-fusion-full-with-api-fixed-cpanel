@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["imeicodescoukname"] = "imeicodescouk";
 $APIMODULE["imeicodescoukvisiblename"] = "imeicodes.co.uk";
 $APIMODULE["imeicodescouknotes"] = "Phone #: +44 8718724557 <br />\nEmail: sales@fonefunshop.co.uk<br />\nGtalk: mick@fonefun.net<br />\nMSN: sales@fonefunshop.co.uk<br />\nSkype: fonefunshop<br />";

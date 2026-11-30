@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["fusionunlockempirename"] = "fusionunlockempire";
 $APIMODULE["fusionunlockempirevisiblename"] = "Unlockempire.com (Always Low Price)";
 $APIMODULE["fusionunlockempirenotes"] = "\nPhone #: 510-776-8295 | 707-208-5370<br/>\nEmail: unlockempire@yahoo.com<br/>\nSkype: unlock.empire<br/>\n";

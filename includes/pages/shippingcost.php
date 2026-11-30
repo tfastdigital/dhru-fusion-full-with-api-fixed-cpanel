@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -116,8 +109,8 @@ if ($_serviceid) {
                                             $countreis = explode(",", $data["country"]);
                                             if (in_array($login_country_code, $countreis)) {
                                             }
-                                            $Shipping[$data["id"]] = $data[value] . " " . ($data[deliverytime] ? "(" . $data[deliverytime] . ")" : "");
-                                            $select .= " <option " . $checked . "  value='" . $data["id"] . "'  > " . $data["value"] . " " . ($data[deliverytime] ? "(" . $data[deliverytime] . ")" : "") . "</option>";
+                                            $Shipping[$data["id"]] = $data["value"] . " " . ($data["deliverytime"] ? "(" . $data["deliverytime"] . ")" : "");
+                                            $select .= " <option " . $checked . "  value='" . $data["id"] . "'  > " . $data["value"] . " " . ($data["deliverytime"] ? "(" . $data["deliverytime"] . ")" : "") . "</option>";
                                         }
                                     }
                                 }
@@ -151,7 +144,7 @@ if ($_serviceid) {
                                         $countreis = explode(",", $data["country"]);
                                         if (in_array($login_country_code, $countreis)) {
                                         }
-                                        $Shipping[$data["id"]] = $data[value] . " " . ($data[deliverytime] ? "(" . $data[deliverytime] . ")" : "");
+                                        $Shipping[$data["id"]] = $data["value"] . " " . ($data["deliverytime"] ? "(" . $data["deliverytime"] . ")" : "");
                                         $select .= " <option " . $checked . "  value='" . $data["id"] . "' >" . $data["value"] . "</option>";
                                     }
                                 }
@@ -171,7 +164,7 @@ if ($_serviceid) {
                 $countreis = explode(",", $data["country"]);
                 if (in_array($login_country_code, $countreis)) {
                 }
-                $Shipping[$data["id"]] = $data[value] . " " . ($data[deliverytime] ? "(" . $data[deliverytime] . ")" : "");
+                $Shipping[$data["id"]] = $data["value"] . " " . ($data["deliverytime"] ? "(" . $data["deliverytime"] . ")" : "");
                 $select .= " <option  " . $checked . "  value='" . $data["id"] . "' >" . $data["value"] . "</option>";
             }
         }

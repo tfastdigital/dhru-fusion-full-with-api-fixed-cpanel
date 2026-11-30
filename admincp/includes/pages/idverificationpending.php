@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 84;
 include DATAGRID_DIR . "comm.php";
 $sql = "select *,DATE_FORMAT(FROM_UNIXTIME(lastupdate),'%e-%m-%Y %h:%i %p') as date\r\n,(select username from tblUsers where id=uid) \r\nas `user`,IF(status=0,'Pending',IF(status=1,'Completed','Rejected')) as statuss\r\n ,\r\n CONCAT('<a class=\\'default_dg_a2 editdata\\' href=\"javascript:load_fromsubpage(\\'document.detail&id=',id,'\\',\\'KYC/',(select username from tblUsers where id=uid) ,'\\')\">" . $LNG["edit"] . "</a>') as action_links\r\n from tbl_document where status=0";

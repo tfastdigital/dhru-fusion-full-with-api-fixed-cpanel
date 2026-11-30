@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("GsmAdmin_API_DEBUG", false);
 define("GsmAdmin_VARIABLE_ERROR", "_GsmAdminError");
 define("GsmAdmin_VARIABLE_ARRAY", "_GsmAdminArray");

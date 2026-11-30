@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 254;
 checkPagePermission($pageid);
 echo "<script>\n\$(function () {\n    SelectChildren = function (element) {\n       if(\$(\"#\"+element).is(':checked')){\n            \$(\".\"+element).attr('checked',true);\n       }else{\n            \$(\".\"+element).attr('checked',false);\n       }      \n    }\n});\n</script>\n<div id=\"notification\"></div>\n<div id=\"content\">\n<div id=\"content_padded\"> \n<form method=\"post\" name=\"frmaddrolegroup\" id=\"frmaddrolegroup\">\n";

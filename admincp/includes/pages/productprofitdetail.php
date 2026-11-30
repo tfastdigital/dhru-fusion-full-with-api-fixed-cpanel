@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 include "profit.head.php";
 echo "\t<div id=\"tabcontent\">\n      <style>\nth.dg_right {\n    font-size: 13px !important;   \n    font-weight:bold !important; \n}\n</style>\n";
 $code = mysqli_fetch_assoc(dquery("select code from tbl_currencies where id='" . $cur . "'"));

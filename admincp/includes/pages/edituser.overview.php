@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<link href=\"../includes/icons/flags/flags.css\" rel=\"stylesheet\" />\n<script src=\"templates/";
 echo $_SESSION["admin_template"];
 echo "/js/highcharts.js\"></script>\n<script>\nfunction DeleteUser(uid){\n    var answer = confirm('Are you sure to delete this user?');\n    if(answer)\n    {\n        DeleteItem (uid,'edituser.deluser','#frmedituser','#table_'+uid,'#notification','true','#main_loader');\n    }\n}\nfunction genpass(){\n    var answer = confirm('";
@@ -99,7 +92,7 @@ echo "                        <br />\n                        <span style=\"disp
 if ($clientDetails["phonenumber"]) {
     echo $clientDetails["phonenumber"];
     if ($clientDetails["verified"] == 0) {
-        echo " &nbsp;&nbsp;<span onclick=\"changePhoneStat(" . $clientDetails[id] . ");\" class=\"unverified textred\">Unverified</span> ";
+        echo " &nbsp;&nbsp;<span onclick=\"changePhoneStat(" . $clientDetails["id"] . ");\" class=\"unverified textred\">Unverified</span> ";
     }
 }
 echo "                        </span>\n                        <span>User Since\n                      ";

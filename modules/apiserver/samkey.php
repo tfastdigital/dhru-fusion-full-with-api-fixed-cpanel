@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["samkeyname"] = "samkey";
 $APIMODULE["samkeyvisiblename"] = "samkey.org";
 $APIMODULE["samkeynotes"] = "";
@@ -49,15 +42,15 @@ function samkey_services($VAL)
     $return["Group"][0]["Tool"][$tool_id]["QNT"] = 1;
     $return["Group"][0]["Tool"][$tool_id]["Credits"] = "1";
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "USERNAME";
-    $__CustomFields[description] = "";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "USERNAME";
+    $__CustomFields["description"] = "";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $tool_id = 2;
     $return["Group"][0]["Tool"][$tool_id]["ID"] = $tool_id;
@@ -67,15 +60,15 @@ function samkey_services($VAL)
     $return["Group"][0]["Tool"][$tool_id]["Credits"] = "1";
     $return["Group"][0]["Tool"][$tool_id]["Requires.Custom"] = $CustomFields;
     $CustomFields = $__CustomFields = [];
-    $__CustomFields[fieldtype] = "text";
-    $__CustomFields[fieldoptions] = "";
-    $__CustomFields[type] = "serviceimei";
-    $__CustomFields[fieldname] = "FingerPrint";
-    $__CustomFields[description] = "";
-    $__CustomFields[regexpr] = "";
-    $__CustomFields[adminonly] = "";
-    $__CustomFields[required] = "on";
-    $__CustomFields[enc] = "";
+    $__CustomFields["fieldtype"] = "text";
+    $__CustomFields["fieldoptions"] = "";
+    $__CustomFields["type"] = "serviceimei";
+    $__CustomFields["fieldname"] = "FingerPrint";
+    $__CustomFields["description"] = "";
+    $__CustomFields["regexpr"] = "";
+    $__CustomFields["adminonly"] = "";
+    $__CustomFields["required"] = "on";
+    $__CustomFields["enc"] = "";
     $CustomFields[] = $__CustomFields;
     $tool_id = 3;
     $return["Group"][0]["Tool"][$tool_id]["ID"] = $tool_id;
@@ -97,8 +90,8 @@ function samkey_send($VAL)
     $objSAMKEYAPI = new SAMKEYAPI();
     $objSAMKEYAPI->API_KEY = $VAL["apikey"];
     $objSAMKEYAPI->USER_NAME = $VAL["username"];
-    $refNo = $VAL[ORDERID];
-    $quantity = $VAL[QNT];
+    $refNo = $VAL["ORDERID"];
+    $quantity = $VAL["QNT"];
     if ($VAL["API_ID"] == 3 || $VAL["API_ID"] == 1) {
         $fingerPrint = $customfields["FingerPrint"];
         if ($VAL["API_ID"] == 1) {

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function baokim_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "baokim"], "business" => ["Type" => "text", "Name" => "Business", "Size" => "60", "Description" => "email tai BK"], "merchantid" => ["Type" => "text", "Name" => "Merchant id", "Description" => "duoc cung cap boi bao kim"], "securepass" => ["Type" => "text", "Name" => "Secure pass", "Description" => "duoc cung cap boi bao kim"], "tickbox" => ["Type" => "yesno", "Name" => "SandBox"]];

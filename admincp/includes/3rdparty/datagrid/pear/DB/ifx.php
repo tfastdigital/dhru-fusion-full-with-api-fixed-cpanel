@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 require_once PEAR_DIR . "DB/common.php";
 /**
  * The methods PEAR DB uses to interact with PHP's ifx extension
@@ -246,7 +239,7 @@ class DB_ifx extends DB_common
     }
     public function errorCode($nativecode)
     {
-        if (ereg("SQLCODE=(.*)]", $nativecode, $match)) {
+        if (preg_match("/SQLCODE=(.*)\]/", $nativecode, $match)) {
             $code = $match[1];
             if (isset($this->errorcode_map[$code])) {
                 return $this->errorcode_map[$code];

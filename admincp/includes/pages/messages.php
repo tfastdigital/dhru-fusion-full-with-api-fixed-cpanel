@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<ul id=\"tabmenu\">\n    <li><a class=\"tabmenu_active\" href=\"#\">Notes</a></li>\n<div class=\"clear\"></div></ul>\n<style>\n#tab1_active{display: none;}\n#itemstable{\n    background: #efefef;\n}\n#itemstable td{\n    border:2px solid #efefef;\n    padding: 5px;\n}\n</style>\n<a class=\"btn\" onclick=\"load_subpage('includes/pages/composemessage.php','";
 echo $LNG["compose"];
 echo " ";

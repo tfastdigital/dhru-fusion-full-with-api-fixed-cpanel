@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 ob_start();
 echo "<script language=\"javascript\" type=\"text/javascript\" src=\"../3rdparty/editor/tinymce.min.js\"></script>\n";
 define("DEFINE_MY_ACCESS", true);

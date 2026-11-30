@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<ul id=\"tabmenu\">\n    <li><a href=\"javascript:void(0)\" class=\"tabmenu_active\">";
 echo $LNG["security"];
 echo "</a></li>\n\n<div style=\"clear: both;\"></div>\n</ul>\n\n<script>\nfunction resetEncKey()\n{\n    \$.post(\"includes/pages/checkKeyUser.php\", function( data ) {\n            if(data>0){\n                if(confirm('Some user has still old encrypted password if you continue these user will lost their password and have to reset it.'))\n                {\n                  SubmitForm ('#btnaddgroup','changekeyconfig','#frmchangekey','#notification','true','#main_loader');\n                }\n            }else{\n                SubmitForm ('#btnaddgroup','changekeyconfig','#frmchangekey','#notification','true','#main_loader');\n            }\n\n            \$('#keyc').hide(); \$('#changekey').show();\n             \$('#frmchangekey').reset();\n    });\n}\n</script>\n";

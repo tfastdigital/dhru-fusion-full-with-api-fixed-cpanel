@@ -1,94 +1,52 @@
-# Dhru Fusion Full with API and cPanel Support
+# Dhru Fusion (PHP 8.x & cPanel Ready)
 
-This repository contains a full Dhru Fusion deployment package with API gateway support, cPanel-friendly cron automation, admin control panel features, supplier portal functions, and installation utilities.
+Deployment-ready Dhru Fusion package with API gateway support, cPanel cron automation, admin control panel, supplier portal, and hardened Apache configuration — with all IonCube dependencies removed.
 
-## Project Overview
+## Directory Structure
 
-Dhru Fusion is a PHP-based business automation and reseller platform for mobile service providers, digital retailers, and API-driven order processing systems.
-
-This package includes:
-
-- Full admin control panel in `admincp/`
-- Client and supplier portals
-- API entry points and modules in `api/`, `includes/api/`, `includes/apiclient/`, and `includes/apipos/`
-- Server and service integration modules in `modules/apiserver/`
-- Cron automation setup pages and cPanel guidance
-- Installer support in `installer/` and legacy installer compatibility in `installer_/`
-- Database schema dumps in `tfastdigital_dhru_s_db.sql` and `tfastdigital_Dhru10.sql`
-
-## Key Features
-
-### API and Integration
-
-- Central dispatcher at `api/index.php`
-- API authentication with username, API key, optional IP whitelist, and rate limiting
-- JSON and XML response formats with versioning
-- Built-in API actions for account info, service lists, orders, IMEI lookups, provider searches, and vouchers
-- API module support for file services, mobile services, terminal registration, reward statements, and more
-- API sync and order automation in `includes/apiserver.fun.php`, `includes/cron.php`, and `includes/cron2.php`
-- API helper logic in `includes/api.fun.php`
-
-### Admin Control Panel
-
-- Comprehensive admin interface under `admincp/`
-- Support ticket management, user and supplier administration, reports, and settings
-- API settings, sync history, and cron configuration pages
-- White-label, login security, and Google Authenticator support
-- Built-in help links and wiki integration for Dhru Fusion setup
-
-### Supplier and Client Management
-
-- Supplier portal in `SupplierPanel/`
-- Service provider integrations and gateway configuration
-- Automated supplier pricing sync and order submission
-- Support for IMEI and file service workflows
-
-### Installer and Deployment
-
-- Web installer available in `installer/`
-- Legacy installer compatibility in `installer_/`
-- SQL import assist scripts and installation helpers
-- Secure deployment recommendations in `comm.php`
-
-### cPanel and Cron Automation
-
-- Built-in cron setup guidance in `admincp/includes/pages/cronsetting.php`
-- Automation instructions for cPanel and remote scheduler services
-- Commands for reminders, price changes, invoices, security checks, supplier sync, and general automation
-- POP import support via `includes/pop.php`
-
-## Installation Notes
-
-1. Upload the project files to your web server.
-2. Create a MySQL database and user.
-3. Configure `configs/config.php` with your database credentials and site settings.
-4. Run the installer from `installer/` and complete admin setup.
-5. Remove the `installer/` directory after installation for security.
-6. Configure cron jobs via the admin automation pages or cPanel.
-
-## Recommended Cron Commands
-
-Use commands similar to the following examples:
-
-```bash
-/usr/bin/wget -O - -q -t 1 https://YOUR_DOMAIN/includes/cron2.php
-/usr/bin/wget -O - -q -t 1 https://YOUR_DOMAIN/includes/cron2.php?action=pricechange
-/usr/bin/wget -O - -q -t 1 https://YOUR_DOMAIN/includes/cron2.php?action=invoice
-/usr/bin/wget -O - -q -t 1 https://YOUR_DOMAIN/includes/cron2.php?action=security
-/usr/bin/wget -O - -q -t 1 https://YOUR_DOMAIN/includes/cron2.php?action=newservice
+```text
+├── admincp/          # Admin Control Panel
+├── api/              # REST / XML / JSON API Gateway (+ rate_limits/)
+├── configs/          # App config (copy config.php.example -> config.php)
+├── database/         # SQL schema dumps (blocked from HTTP via .htaccess)
+├── datatables/       # Frontend DataTables assets
+├── download/         # Downloadable assets
+├── images/           # Public media assets
+├── includes/         # Core libraries, pages, widgets, cron scripts
+├── installer/        # Web installer (remove after setup)
+├── language/         # Localization files
+├── modules/          # Gateway & API server modules
+├── SupplierPanel/    # Supplier portal
+├── templates/        # Smarty frontend/admin templates
+├── templates_c/      # Smarty compiled templates cache (writable, HTTP-blocked)
+├── .htaccess         # Apache 2.4/2.2 security, HTTPS redirect & routing rules
+├── comm.php          # Shared bootstrap & session/DB initialization
+└── index.php         # Frontend router
 ```
 
-## Security Notes
+## cPanel Deployment Steps
 
-- Sensitive files such as `configs/config.php` are excluded via `.gitignore`.
-- Remove `installer/` after setup.
-- Review `admincp/index.php` and `comm.php` for deployment and security warnings.
+1. **Upload & Extract** the project into your cPanel document root (`public_html/`).
+2. **Create MySQL Database & User** in cPanel -> *MySQL Databases* (grant all privileges).
+3. **Import Database Schema** from `database/tfastdigital_Dhru10.sql` (or `database/tfastdigital_dhru_s_db.sql`) via phpMyAdmin or CLI.
+4. **Configure `configs/config.php`**:
+   * Copy `configs/config.php.example` to `configs/config.php` and fill in your DB credentials, `site_address`, `cron_password`, and `$cc_encryption_hash` — **or** run `/installer/` once in your browser to generate `configs/config.php`.
+5. **Set Permissions**:
+   * Ensure `templates_c/`, `api/rate_limits/`, and `download/` are writable (`0755` or `0775`).
+6. **Delete `/installer/`** immediately after installation completes.
+7. **Configure Cron Jobs** in cPanel -> *Cron Jobs* (replace `YOUR_DOMAIN` and `YOUR_CRON_PASSWORD`):
 
-## Excluded Files
+```bash
+/usr/bin/curl -fsS "https://YOUR_DOMAIN/includes/cron2.php?autho=YOUR_CRON_PASSWORD" >/dev/null 2>&1
+/usr/bin/curl -fsS "https://YOUR_DOMAIN/includes/cron2.php?action=pricechange&autho=YOUR_CRON_PASSWORD" >/dev/null 2>&1
+/usr/bin/curl -fsS "https://YOUR_DOMAIN/includes/cron2.php?action=invoice&autho=YOUR_CRON_PASSWORD" >/dev/null 2>&1
+/usr/bin/curl -fsS "https://YOUR_DOMAIN/includes/cron2.php?action=security&autho=YOUR_CRON_PASSWORD" >/dev/null 2>&1
+/usr/bin/curl -fsS "https://YOUR_DOMAIN/includes/cron2.php?action=newservice&autho=YOUR_CRON_PASSWORD" >/dev/null 2>&1
+```
 
-The repository ignores local configuration files, logs, compiled templates, and SQL dumps to avoid accidental exposure of credentials or private data.
+## Security Checklist
 
-## License
-
-The original Dhru Fusion codebase is proprietary. This repository contains the provided package and README documentation for deployment.
-
+* `configs/config.php`, `database/*.sql`, `templates_c/`, and `api/rate_limits/` are excluded from Git and blocked from HTTP access via `.htaccess`.
+* `Options -Indexes` and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) are enabled in `.htaccess`.
+* Remove `installer/` after setup.
+* Always set a strong `cron_password` in `configs/config.php` before enabling cron jobs.

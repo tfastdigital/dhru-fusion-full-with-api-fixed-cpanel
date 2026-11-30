@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo " \n<script>\nfunction synchronizeIcontact(){\n    \$(\"#main_loader\").show();\n    \$.post(\"includes/pages/icontactsynch.php?mailchimp=true\", function(data) { \n        \$(\"#synchreport\").html(data);\n        \$(\"#main_loader\").hide(); \n    });\n}\n</script>\n<script src=\"includes/js/iframe.js\" type=\"text/javascript\"></script>\t\n<script src=\"includes/js/progressbar.js\" type=\"text/javascript\"></script>\n<script>\nfunction sync_load_page(pagename) {\n    var newsl;\n    var confr;\n    if(document.getElementById('fl').checked==true){ newsl=true; } else { newsl=false; }\n    if(document.getElementById('fl').checked==true){ confr=true; } else { confr=false; }\n    \n    var sg=\$(\"#syncgroup\").val();\n    \$(\"#sync_status\").show();\n\t\$(\"#sync_iframe\").show();\n\t\$(\"#sync_button\").hide();\n    \$(\"#sync_iframe\").src(pagename+'?newsletter='+newsl+'&unscr='+confr+'&syncgroup='+sg , function(duration){\n\t\t\t\$(\"#sync_status\").hide();\n\t\t\tdisablescroll();\n\t\t\t\$(\"#sync_button\").show();\n      \t}\n    );\n}\n</script>\n\n<style>\n/* progress bar container */\n#progressbar{\n        border:1px solid black;\n        width:200px;\n        height:20px;\n        position:relative;\n        color:black; \n}\n/* color bar */\n#progressbar div.progress{\n        position:absolute;\n        width:0;\n        height:100%;\n        overflow:hidden;\n        background-color:#369;\n}\n/* text on bar */\n#progressbar div.progress .text{\n        position:absolute;\n        text-align:center;\n        color:white;\n}\n/* text off bar */\n#progressbar div.text{\n        position:absolute;\n        width:100%;\n        height:100%;\n        text-align:center;\n}\n</style>\n";
 $pageid = 545;
 checkPagePermission($pageid);

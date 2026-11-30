@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("API", true);
@@ -17,8 +10,8 @@ if (!$autho && $a) {
 if (strpos($action, "fusionfile") !== false) {
     $service = "file";
 }
-if ($config["cron_password"] && $config["cron_password"] != $autho) {
-    echo "Authentication failed <br/>" . $remote_ip;
+if (!empty($config["cron_password"]) && !hash_equals((string) $config["cron_password"], (string) ($autho ?? ""))) {
+    echo "Authentication failed <br/>" . htmlspecialchars((string) $remote_ip, ENT_QUOTES, "UTF-8");
     exit;
 }
 if ($config["seperatecron"]) {
@@ -32,8 +25,8 @@ if ($config["seperatecron"]) {
         exit;
     }
 }
-$action = preg_replace("[^A-Za-z0-9_]", "", $action);
-$apiserver = preg_replace("[^A-Za-z0-9_]", "", $apiserver);
+$action = preg_replace("/[^A-Za-z0-9_]/", "", (string) ($action ?? ""));
+$apiserver = preg_replace("/[^A-Za-z0-9_]/", "", (string) ($apiserver ?? ""));
 $pid = new FusionCronProcess(ROOTDIR . "/" . $config["admin_directory"] . "/tmp/", $action);
 if ($pid->already_running) {
     exit;
@@ -41,8 +34,8 @@ if ($pid->already_running) {
 require_once ROOTDIR . "/includes/fun.inc.php";
 require_once ROOTDIR . "/includes/apiserver.fun.php";
 require_once ROOTDIR . "/includes/customfield.fun.inc.php";
-$sendlimitperround = preg_replace("[^0-9]", "", $sendlimitperround);
-$getlimitperround = preg_replace("[^0-9]", "", $getlimitperround);
+$sendlimitperround = preg_replace("/[^0-9]/", "", (string) ($sendlimitperround ?? ""));
+$getlimitperround = preg_replace("/[^0-9]/", "", (string) ($getlimitperround ?? ""));
 $add_query_file = "";
 $testsendorder = 0;
 $testgetorder = 0;
@@ -182,7 +175,7 @@ if (isset($action_sendget) && $action_sendget == "send" || $action_sendget == ""
                             if (!$SEND["SUCCESS"]) {
                                 $newapi = getNextAPi($Data["ORDERAPI"], $Data["ORDERAPI_ID"], $Data["service_id"], $Data["ORDERAPI_TYPEID"]);
                                 if ($newapi["api_server"]) {
-                                    apiLog($FUNVAR["API"], $SEND, "SUCCESS 2", $newapi[api_server_id], true, $Data["service_id"]);
+                                    apiLog($FUNVAR["API"], $SEND, "SUCCESS 2", $newapi["api_server_id"], true, $Data["service_id"]);
                                     dquery("update tbl_order_imei set user_can_c=0,ORDERAPI='" . $newapi["api_server"] . "',ORDERAPI_ID='" . $newapi["api_server_id"] . "',ORDERAPI_TYPEID='" . $newapi["api_server_typeid"] . "' where order_id='" . $Data["order_id"] . "'");
                                 }
                             }

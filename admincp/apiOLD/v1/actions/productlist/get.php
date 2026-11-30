@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $_include = "init,qntrange,products";
 include_once "_autoload.php";
 if ($clientid) {
@@ -279,7 +272,7 @@ function getProductList($productgroupid, $clientid = "", $server = 0, $filter)
                 $r["usercustomprice"] = "";
             }
             $CLIENTGROUP = $Cur["client_group"];
-            if ($Cur[client_group] == 0) {
+            if ($Cur["client_group"] == 0) {
                 $CLIENTGROUP = "base";
             }
             $sta = $conn->query("select status from tbl_service_status where \r\n                groupid='" . $CLIENTGROUP . "' and serviceid='" . $r["id"] . "'");

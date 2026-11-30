@@ -1,14 +1,16 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
  
 defined("DEFINE_DHRU_FILE") || exit("<h2 style=\"color: #C00; text-align: center;\"><strong>Restricteds Access</strong></h2>");
+$isHttps = (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off") || (($_SERVER["SERVER_PORT"] ?? 0) == 443);
 session_name("DHRUFUSION");
-session_set_cookie_params(0, "/", NULL, false, true);
+session_set_cookie_params([
+    "lifetime" => 0,
+    "path" => "/",
+    "domain" => "",
+    "secure" => $isHttps,
+    "httponly" => true,
+    "samesite" => "Lax",
+]);
 session_start();
 if (isset($_REQUEST["debug"]) && isset($_SESSION["adminid"])) {
     $display_errors = $debug_output = $mysqli_errors = true;
@@ -115,9 +117,10 @@ if (!defined("COMMSTART")) {
             }
         }
     }
+    $blockedKeys = ["GLOBALS", "_SERVER", "_COOKIE", "_SESSION", "_ENV", "_FILES", "config", "db", "db_conn2", "storeowner", "adminid", "remote_ip"];
     foreach ($_REQUEST as $reg_globals_key => $reg_globals_value) {
-        if ($reg_globals_key == "_SERVER" || $reg_globals_key == "_COOKIE" || $reg_globals_key == "_SESSION") {
-            exit;
+        if (in_array($reg_globals_key, $blockedKeys, true)) {
+            continue;
         }
         ${$reg_globals_key} = $reg_globals_value;
     }
@@ -154,12 +157,7 @@ if (!defined("COMMSTART")) {
         // dquery("SELECT @@sql_mode");
         // dquery("SET sql_mode = ''");
         // @mysqli_query($db_conn2, "SET SESSION sql_mode = ''");
-        dquery("set character_set_client='utf8'");
-        dquery("set character_set_results='utf8'");
-        dquery("set collation_connection='utf8_general_ci'");
-        mysqli_set_charset($db_conn2, "utf8");
-        $DB_USER = "admin_test";
-        $DB_PASS = "admin_test";
+        mysqli_set_charset($db_conn2, "utf8mb4");
         $DB_HOST = "localhost";
         $DB_NAME = "admin_test";
         $remote_ip = determineIP();

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo " ";
 licince\chklite();
 echo "<script>\n\n    function saveConfig(){\n        alert('dr');\n        var status='0';\n        if(\$('#em').is(\":checked\")){\n            status='1';\n        }\n\n        \$.post('includes/config.save.php?keyboard_shortcuts='+status, function (data, textStatus) {});\n    }\n</script>\n<ul id=\"tabmenu\">\n    <li><a href=\"javascript:void(0)\" class=\"tabmenu_active\">Shortcuts</a></li>\n</ul>\n<div id=\"notification\"></div>\n\n\n<div  class=\"groupstabes\" >\n  <h2>\n    <img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAAXNSR0IArs4c6QAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9oIGRQbOY8MjgMAAAA8SURBVBjTY2BAAzdv3vwPBAzImAGbInSFWBU9f/4cRSFWRb9+/UJRiFMRTOGNGzf+k28SUW4iynfo4QQAj22WmutXxVsAAAAASUVORK5CYII=\">\n    <span class=\"groupstabesheadertext\">Keyboard Shortcuts</span>&nbsp;<font class=\"backline\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font>\n  </h2>\n  <div class=\"groupstabescontant\">\n    <div id=\"content\">\n    <div id=\"content_padded\">\n\n  <form id=\"frm\" name=\"\" method=\"post\">\n  <input type=\"hidden\" name=\"keyboard\" value=\"1\" />\n";

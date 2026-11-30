@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<style>\n    #deshbordsub td,#deshbordsub th {border-bottom: solid #edeced 1px  ;padding: 5px;}\n</style>\n<div class=\"contentbox\">     \n";

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction genpass(){\n    var answer = confirm('";
 echo $LNG["areyousuretoresetpassword"];
 echo "');\n    if(answer)\n    {\n        SubmitForm ('#btnedituserpass','edituser.sendpasswordmail','#frmedituser','#notification','true','#main_loader');\n    }\n}\nfunction checkAll()\n{\n     \$('.gateways').prop('checked', true);\n}\nfunction uncheckAll()\n{\n      \$('.gateways').prop('checked', false);\n}\nfunction showPaypal(ob){\n    if(ob.checked){\n       \$(\"#paypalacc\").show();\n    }else{\n       \$(\"#paypalacc\").hide();\n    }\n}\n\$( document ).ready(function() {\n\n    \$( \"#grs\" ).click(function() {\n      if(\$(\"#usecustomgateway\").is(\":checked\")){\n         \$(\"#paymentgat\").show();\n      }else{\n         \$(\"#paymentgat\").hide();\n      }\n    });\n});\n\nfunction paymentGat(ob)\n{\n    if(ob.checked)\n    {\n        \$(\"#paymentgat\").show();\n    }else{\n        \$(\"#paymentgat\").hide();\n    }\n}\nfunction changeGroupPrice(val){\n    \$(\".clientgroupmsg\").html(\"If you change group client discount reset for all services\");\n    if(val==0){\n        \$(\"#cprice\").html('');\n        \$(\"#otherdet\").hide();\n    }else{\n          \$.post(\"includes/pages/getclientgroupprice.php?client=";

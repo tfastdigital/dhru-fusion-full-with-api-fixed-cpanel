@@ -83,7 +83,7 @@ class DHTML_Calendar
     {
         $jstr = "";
         reset($array);
-        while (list($key, $val) = each($array)) {
+        foreach ($array as $key => $val) {
             if (is_bool($val)) {
                 $val = $val ? "true" : "false";
             } else {
@@ -102,7 +102,7 @@ class DHTML_Calendar
     {
         $attrstr = "";
         reset($array);
-        while (list($key, $val) = each($array)) {
+        foreach ($array as $key => $val) {
             $attrstr .= $key . "=\"" . $val . "\" ";
         }
         return $attrstr;

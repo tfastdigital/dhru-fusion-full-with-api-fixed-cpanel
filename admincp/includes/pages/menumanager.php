@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<script>\nfunction getDrag(){\n\t\n\$('#main_tbl').tableDnD({\n    onDrop: function(table, row) {\n       var serialized= \$.tableDnD.serialize();\n        \$.ajax({\n\t\t\ttype: 'POST',\n\t\t\turl: \"includes/pages/menu.order.save.php\",\n\t\t\tdata: serialized,\n\t\t\tsuccess: function(data) {\n\t\t\t\t \$(\"#notification1\").addClass('successbox');\n\t\t\t     \$(\"#notification1\").html(data).show();\n\t\t\t}\n\t\t});\n    }\n});\n\n}\n</script>\n<ul id=\"tabmenu\"> \n    <li><a  ";

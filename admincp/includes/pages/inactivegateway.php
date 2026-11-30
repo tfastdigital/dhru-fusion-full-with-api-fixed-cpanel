@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"tabcontent\">\n\n<ul id=\"tabmenu\">\n    <li><a onclick=\"getContect('#tab2','main2.php?page=paymentgateway','','','#tabcontent',true,'#main_loader');\" id=\"tab2\">Payment Gateways</a></li>\n    <li><a class=\"tabmenu_active\" onclick=\"getContect('#tab22','main2.php?page=inactivegateway','','','#tabcontent',true,'#main_loader');\"\n           id=\"tab22\">+Add Gateways</a></li>\n\n    <div style=\"clear: both;\"></div>\n</ul>\n";
 $pageid = 63;
 checkPagePermission($pageid);

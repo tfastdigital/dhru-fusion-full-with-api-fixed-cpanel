@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 /**
  * Mustache Compiler class.
  *
@@ -31,7 +24,7 @@ class Mustache_Compiler
     const BLOCK_ARG = "%s => array(\$this, 'block%s'),";
     const BLOCK_FUNCTION = "\n        public function block%s(\$context)\n        {\n            \$indent = \$buffer = '';%s\n\n            return \$buffer;\n        }\n    ";
     const SECTION_CALL = "\n        // %s section\n        \$value = \$context->%s(%s);%s\n        \$buffer .= \$this->section%s(\$context, \$indent, \$value);\n    ";
-    const SECTION = "\n        private function section%s(Mustache_Context \$context, \$indent, \$value)\n        {\n            \$buffer = '';\n\n            if (%s) {\n                \$source = %s;\n                \$result = call_user_func(\$value, \$source, %s);\n                if (strpos(\$result, '{{') === false) {\n                    \$buffer .= \$result;\n                } else {\n                    \$buffer .= \$this->mustache\n                        {$this->loadLambda}((string) \$result%s)\n                        {$this->renderInternal}(\$context);\n                }\n            } elseif (!empty(\$value)) {\n                \$values = \$this->isIterable(\$value) ? \$value : array(\$value);\n                foreach (\$values as \$value) {\n                    \$context->push(\$value);\n                    %s\n                    \$context->pop();\n                }\n            }\n\n            return \$buffer;\n        }\n    ";
+    const SECTION = "\n        private function section%s(Mustache_Context \$context, \$indent, \$value)\n        {\n            \$buffer = '';\n\n            if (%s) {\n                \$source = %s;\n                \$result = call_user_func(\$value, \$source, %s);\n                if (strpos(\$result, '{{') === false) {\n                    \$buffer .= \$result;\n                } else {\n                    \$buffer .= \$this->mustache\n                        ->loadLambda((string) \$result%s)\n                        ->renderInternal(\$context);\n                }\n            } elseif (!empty(\$value)) {\n                \$values = \$this->isIterable(\$value) ? \$value : array(\$value);\n                foreach (\$values as \$value) {\n                    \$context->push(\$value);\n                    %s\n                    \$context->pop();\n                }\n            }\n\n            return \$buffer;\n        }\n    ";
     const INVERTED_SECTION = "\n        // %s inverted section\n        \$value = \$context->%s(%s);%s\n        if (empty(\$value)) {\n            %s\n        }\n    ";
     const PARTIAL_INDENT = ", \$indent . %s";
     const PARTIAL = "\n        if (\$partial = \$this->mustache->loadPartial(%s)) {\n            \$buffer .= \$partial->renderInternal(\$context%s);\n        }\n    ";
@@ -157,7 +150,7 @@ class Mustache_Compiler
         }
         $key = ucfirst(md5($delims . "\n" . $source));
         if (!isset($this->sections[$key])) {
-            $this->sections[$key] = sprintf($this->prepare("\n        private function section%s(Mustache_Context \$context, \$indent, \$value)\n        {\n            \$buffer = '';\n\n            if (%s) {\n                \$source = %s;\n                \$result = call_user_func(\$value, \$source, %s);\n                if (strpos(\$result, '{{') === false) {\n                    \$buffer .= \$result;\n                } else {\n                    \$buffer .= \$this->mustache\n                        {$this->loadLambda}((string) \$result%s)\n                        {$this->renderInternal}(\$context);\n                }\n            } elseif (!empty(\$value)) {\n                \$values = \$this->isIterable(\$value) ? \$value : array(\$value);\n                foreach (\$values as \$value) {\n                    \$context->push(\$value);\n                    %s\n                    \$context->pop();\n                }\n            }\n\n            return \$buffer;\n        }\n    "), $key, $callable, $source, $helper, $delims, $this->walk($nodes, 2));
+            $this->sections[$key] = sprintf($this->prepare("\n        private function section%s(Mustache_Context \$context, \$indent, \$value)\n        {\n            \$buffer = '';\n\n            if (%s) {\n                \$source = %s;\n                \$result = call_user_func(\$value, \$source, %s);\n                if (strpos(\$result, '{{') === false) {\n                    \$buffer .= \$result;\n                } else {\n                    \$buffer .= \$this->mustache\n                        ->loadLambda((string) \$result%s)\n                        ->renderInternal(\$context);\n                }\n            } elseif (!empty(\$value)) {\n                \$values = \$this->isIterable(\$value) ? \$value : array(\$value);\n                foreach (\$values as \$value) {\n                    \$context->push(\$value);\n                    %s\n                    \$context->pop();\n                }\n            }\n\n            return \$buffer;\n        }\n    "), $key, $callable, $source, $helper, $delims, $this->walk($nodes, 2));
         }
         $method = $this->getFindMethod($id);
         $id = var_export($id, true);

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction blank(id){\n  bl = document.getElementById(id);\n  bl.value = '';\n}\n\n\$(document).ready(function(){\n   \$('#mtype input[type=\"checkbox\"]').click(function(){\n        \$('#mtype input[type=\"checkbox\"]').prop('checked', false);\n        \$('.pc').removeClass('active');\n        \$(this).prop('checked', true);\n        \$('#'+\$(this).val()).addClass('active');\n   });\n});\nfunction getCustomVal(days){\n\n    if(days==99)\n    {\n        \$(\"#duedate\").show();\n    }else{\n        \$(\"#duedate\").hide();\n    }\n\n}\nfunction calcFees(gateway){\n\n    var credit=\$(\"#creditleft\").val();\n\n    \$.post(\"includes/pages/calfees.php\", {credit: credit,payment:gateway}, function(result){\n        \$(\"#fees\").val(result);\n    });\n}\nfunction setPaidIn(ob){\n    if(\$(\"#paid\").is(\":checked\"))\n    {\n        \$(\".dueselect\").hide();\n    }else{\n        \$(\".dueselect\").show();\n    }\n}\nfunction showpyament(obj){\n    if(obj.checked){\n        \$(\".payments\").show();\n    }else{\n        \$(\".payments\").hide();\n    }\n}\n</script>\n<style>\n    .pc{display: none;}\n    .pc.active{display: block;}\n</style>\n";
 $pageid = 213;
 checkPagePermission($pageid);

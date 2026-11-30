@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>    \n.form{margin-bottom: 4px !important;}\n</style> \n\n<style>\n  .list{\n     background-color: #F9F9F9;\n     width: 350px;\n  }\n  .list:hover{\n     background-color: #EEEEEE;\n  }\n</style>\n<script>\n\n\$(document).ready(function() {\n    \$('#import').keyup(function() {\n         var vls=\$(this).val();\n         \$.post(\"includes/pages/search.product.php\", { val: vls},function(data) {\n                 \$('#productsear').show();\n                 \$('#productsear').html(data);\n          });\n    });\n});\nfunction setVLL(val){\n    var spl;\n    spl=val.split(\"--\");    \n    \$('#import').val(spl[1]);\n    \$('#hidd').val(spl[0]);\n    \$('#setthis').html('New Product Name');\n    \$('#productsear').hide();\n}\n</script>\n<script>\nfunction setthis(val){\n\tif(val!=\"\"){\n\t\tdocument.getElementById('setthis').innerHTML=\"New Product Name\";\n\t}\n}\n</script>\n";
 $pageid = 361;
 checkPagePermission($pageid);

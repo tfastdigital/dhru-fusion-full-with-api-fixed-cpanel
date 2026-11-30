@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -163,7 +156,7 @@ if ($_SESSION["uid"]) {
         }
         $tmp = "";
         foreach ($tempalte_ver["fileorderslist"] as $k => $v) {
-            $tmp .= "[" . strip_tags($v[order_id]) . ",'" . $v["service"] . "','" . strip_tags($v[status]) . "','" . addslashes($v[action]) . "'," . ($v["credit"] - $v["discount"]) . ",'" . $v["date"] . "','" . addslashes($v[reply]) . "'],";
+            $tmp .= "[" . strip_tags($v["order_id"]) . ",'" . $v["service"] . "','" . strip_tags($v["status"]) . "','" . addslashes($v["action"]) . "'," . ($v["credit"] - $v["discount"]) . ",'" . $v["date"] . "','" . addslashes($v["reply"]) . "'],";
         }
         $tempalte_ver["autorefreshlink"] = _url("orders/action/file/status/" . $status);
         $tempalte_ver["exportlink"] = _url("export/service/1");

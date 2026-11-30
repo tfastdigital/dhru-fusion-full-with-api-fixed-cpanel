@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["x1unlocknetname"] = "x1unlocknet";
 $APIMODULE["x1unlocknetvisiblename"] = "x1unlock.net (HTC NEW) ";
 $APIMODULE["x1unlocknetnotes"] = "This x1unlock.net api";

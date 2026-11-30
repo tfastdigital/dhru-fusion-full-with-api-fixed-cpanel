@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 namespace ns;
 
 define("DEFINE_MY_ACCESS", true);
@@ -22,9 +15,9 @@ $_nav .= "<a href=\"#\">" . $lng_languag["viewticket"] . "</a>";
 $templatefile = "viewticket";
 $pageicon = "";
 installclient($pagetitle, $pageicon, $breadcrumbnav);
-$tid = preg_replace("[^a-zA-Z0-9]", "", $tid);
-$access = preg_replace("[^A-Za-z0-9]", "", $access);
-$id = preg_replace("[^A-Za-z0-9]", "", $id);
+$tid = preg_replace("/[^a-zA-Z0-9]/", "", (string) ($tid ?? ""));
+$access = preg_replace("/[^A-Za-z0-9]/", "", (string) ($access ?? ""));
+$id = preg_replace("/[^A-Za-z0-9]/", "", (string) ($id ?? ""));
 if ($id && $close) {
     dquery("UPDATE tbl_support_tickets SET sid='2' WHERE tid='" . $id . "'");
 }

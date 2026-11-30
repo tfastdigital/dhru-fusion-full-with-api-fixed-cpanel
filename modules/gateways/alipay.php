@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 class alipay_service
 {
     public $gateway = "https://www.alipay.com/cooperate/gateway.do?";
@@ -30,7 +23,7 @@ class alipay_service
         $sort_array = [];
         $arg = "";
         $sort_array = $this->arg_sort($this->parameter);
-        while (list($key, $val) = each($sort_array)) {
+        foreach ($sort_array as $key => $val) {
             $arg .= $key . "=" . $this->charset_encode($val, $this->parameter["_input_charset"]) . "&";
         }
         $prestr = substr($arg, 0, count($arg) - 2);
@@ -42,7 +35,7 @@ class alipay_service
         $sort_array = [];
         $arg = "";
         $sort_array = $this->arg_sort($this->parameter);
-        while (list($key, $val) = each($sort_array)) {
+        foreach ($sort_array as $key => $val) {
             $arg .= $key . "=" . urlencode($this->charset_encode($val, $this->parameter["_input_charset"])) . "&";
         }
         $url .= $arg . "sign=" . $this->mysign . "&sign_type=" . $this->sign_type;
@@ -69,7 +62,7 @@ class alipay_service
     public function para_filter($parameter)
     {
         $para = [];
-        while (list($key, $val) = each($parameter)) {
+        foreach ($parameter as $key => $val) {
             if (!($key == "sign" || $key == "sign_type" || $val == "")) {
                 $para[$key] = $parameter[$key];
             }

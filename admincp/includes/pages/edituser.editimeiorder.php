@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $DonotLoad = 1;
 include_once "includes/3rdparty/editor/editor.php";
 require_once ROOTDIR . "/includes/imeiservices.fun.php";
@@ -258,7 +251,7 @@ if (0 < $row[$md5id]["allfield"]["acceptedtime"]) {
     echo " </span>\n                                       ";
     echo gettime($row[$md5id]["allfield"]["acceptedtime"], $row[$md5id]["allfield"]["time"]);
     echo "                                      [";
-    echo $accept[username];
+    echo $accept["username"];
     echo "]\n                                  </div>\n                                  ";
 }
 if (0 < $row[$md5id]["allfield"]["reply_time"]) {
@@ -282,7 +275,7 @@ if (0 < $row[$md5id]["allfield"]["reply_time"]) {
     echo "</strong>\n                                      ";
     echo $LNG["by"];
     echo " ";
-    echo $accept[username];
+    echo $accept["username"];
     echo "                                     </div>\n                                  ";
 }
 echo "                              <div  class=\"table-row\"> <span class=\"text-muted\">";

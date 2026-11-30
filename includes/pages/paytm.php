@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<html>\r\n<head>\r\n    <title>Merchant Check Out Page</title>\r\n</head>\r\n";
 $paytmParams["MID"] = "TQoWKM24614518880575";
 $paytmParams["ORDER_ID"] = "SER123";

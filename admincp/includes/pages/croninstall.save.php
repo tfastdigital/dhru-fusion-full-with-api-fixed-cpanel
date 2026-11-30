@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 if ($DEMOMODE) {
@@ -132,7 +125,7 @@ class Dhru_Cpanel
             return $crons;
         }
         foreach ($crons as $k => $v) {
-            $para[line] = $v[count];
+            $para["line"] = $v["count"];
             $result = $this->callapi($this->buildUrl("Cron", "remove_line", $para));
         }
         return $result;

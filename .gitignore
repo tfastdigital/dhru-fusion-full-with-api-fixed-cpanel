@@ -1,12 +1,18 @@
 /configs/config.php
-/configs/*.php
+!/configs/config.php.example
 /php.ini
 /error_log
 /admincp/error_log
-/templates_c/
+/templates_c/*
+!/templates_c/.htaccess
+/api/rate_limits/*
+!/api/rate_limits/.htaccess
+/database/*.sql
 /DHRU FUSION/tmp/
 /DHRU FUSION/*.log
 *.DS_Store
 Thumbs.db
 *.bak
 *.zip
+*.sql
+*.log

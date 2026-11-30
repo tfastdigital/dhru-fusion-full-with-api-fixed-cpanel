@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "\t<script src=\"http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js\" type=\"text/javascript\"></script>\n\t\n\n\t<script type=\"text/javascript\" src=\"includes/3rdparty/code/codemirror.js\"></script>\n\t<link type=\"text/css\" rel=\"stylesheet\" href=\"includes/3rdparty/code/codemirror.css\" />\n\t\n\n\t<script type=\"text/javascript\" src=\"includes/3rdparty/code/mergely.js\"></script>\n\t<link type=\"text/css\" rel=\"stylesheet\" href=\"includes/3rdparty/code/mergely.css\" />\n";

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -42,7 +35,7 @@ if ($action == "verifyphone") {
         $POST["json"] = true;
         $POST["licensekey"] = $licinfo["licensekey"];
         $POST["otp"] = $otp;
-        $POST["coname"] = utf8_encode($config["companyname"]);
+        $POST["coname"] = mb_convert_encoding($config["companyname"], "UTF-8", "ISO-8859-1");
         $POST["channel"] = $verifyby;
         $POST["accesskey"] = md5($licinfo["licensekey"] . "369");
         $POST["to"] = "+" . $phonenumber1 . $phonenumber;

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 if (!function_exists("curl_init")) {
     throw new Exception("Facebook needs the CURL PHP extension.");
 }
@@ -207,14 +200,14 @@ class Facebook
                 $session = $this->createSessionFromSignedRequest($signedRequest);
             }
             if (!$session && isset($_REQUEST["session"])) {
-                $session = json_decode(get_magic_quotes_gpc() ? stripslashes($_REQUEST["session"]) : $_REQUEST["session"], true);
+                $session = json_decode((function_exists("get_magic_quotes_gpc") && get_magic_quotes_gpc()) ? stripslashes($_REQUEST["session"]) : $_REQUEST["session"], true);
                 $session = $this->validateSessionObject($session);
             }
             if (!$session && $this->useCookieSupport()) {
                 $cookieName = $this->getSessionCookieName();
                 if (isset($_COOKIE[$cookieName])) {
                     $session = [];
-                    parse_str(trim(get_magic_quotes_gpc() ? stripslashes($_COOKIE[$cookieName]) : $_COOKIE[$cookieName], "\""), $session);
+                    parse_str(trim((function_exists("get_magic_quotes_gpc") && get_magic_quotes_gpc()) ? stripslashes($_COOKIE[$cookieName]) : $_COOKIE[$cookieName], "\""), $session);
                     $session = $this->validateSessionObject($session);
                     $write_cookie = empty($session);
                 }

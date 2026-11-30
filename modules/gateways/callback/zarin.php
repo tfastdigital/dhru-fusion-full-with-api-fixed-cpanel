@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 include "../../../comm.php";
@@ -36,7 +29,7 @@ if ($_GET["Status"] == "OK") {
     $err = curl_error($ch);
     curl_close($ch);
     $result = json_decode($result, true);
-    if ($invoice[status] == "Unpaid") {
+    if ($invoice["status"] == "Unpaid") {
         if ($result["Status"] == 100) {
             $transactionid = $result["RefID"];
             addPayment($invoice["id"], $transactionid, $invoice["total"], 0, "zarin", 1, "", "", "");

@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"tabcontent\">\r\n\r\n<ul id=\"tabmenu\"> \r\n<li class=\"tabmenu-header\"><span>Submenu</span></li>\r\n<li><a ";
 if ($defaultloadpage != "apisetting.php") {
     echo "class=tabmenu_active";

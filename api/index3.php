@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("API", true);
@@ -92,7 +85,7 @@ if ($telegramtoken) {
                             $validator["userstatus"][0] = 0;
                             $validator["note"][0] = "Registred from Telegram";
                             $UID = addNewUser($validator, true, "", 1, "", "", $emailid = "", "quick");
-                            sendtelegram($lng_languag["welcome"] . " <b>" . $contact[first_name] . " " . $contact[last_name] . "</b> - " . $lng_languag["registrationsucessful"] . "\n" . $HelpNotes, $userid, $keyboard["home"]);
+                            sendtelegram($lng_languag["welcome"] . " <b>" . $contact["first_name"] . " " . $contact["last_name"] . "</b> - " . $lng_languag["registrationsucessful"] . "\n" . $HelpNotes, $userid, $keyboard["home"]);
                             unlink("chat/reg_" . md5($userid) . ".json");
                             exit;
                         }
@@ -143,7 +136,7 @@ if ($telegramtoken) {
                 if (mysqli_num_rows($query)) {
                     $User = mysqli_fetch_assoc($query);
                     dquery("update tblUsers set messengerid='" . $userid . "'\n                where id='" . $User["id"] . "' and usertype!=3");
-                    sendtelegram($lng_languag["welcome"] . " <b>" . $User[first_name] . " " . $User[last_name] . "</b> - " . $lng_languag["pairedsucessfully"] . "\n" . $HelpNotes, $userid, $keyboard["home"]);
+                    sendtelegram($lng_languag["welcome"] . " <b>" . $User["first_name"] . " " . $User["last_name"] . "</b> - " . $lng_languag["pairedsucessfully"] . "\n" . $HelpNotes, $userid, $keyboard["home"]);
                 } else {
                     sendtelegram($lng_languag["invalidpairingcode"] . $message, $userid);
                 }
@@ -211,7 +204,7 @@ if ($telegramtoken) {
                                     }
                                 }
                             }
-                            $Result .= $Status . " <b>" . $r[imei] . "</b>\n<pre>" . strip_tags(br2nl($r[reply])) . "</pre>\n";
+                            $Result .= $Status . " <b>" . $r["imei"] . "</b>\n<pre>" . strip_tags(br2nl($r["reply"])) . "</pre>\n";
                         }
                         sendtelegram($Result, $userid);
                     } else {
@@ -240,7 +233,7 @@ if ($telegramtoken) {
                                         }
                                     }
                                 }
-                                $Result .= $Status . "<b>" . $r[order_id] . "</b> <pre>" . strip_tags(br2nl($r[reply])) . "</pre>\n\n";
+                                $Result .= $Status . "<b>" . $r["order_id"] . "</b> <pre>" . strip_tags(br2nl($r["reply"])) . "</pre>\n\n";
                             }
                             sendtelegram($Result, $userid);
                         } else {
@@ -255,11 +248,11 @@ if ($telegramtoken) {
                                     $sendmessage = "";
                                     while ($ro = mysqli_fetch_assoc($order)) {
                                         if ($ro["order_id"]) {
-                                            $sendmessage .= $StatusArray[$ro[user_can_c]] . "<b>" . $ro[imei] . "</b>\n";
-                                            if ($ro[reply]) {
-                                                $sendmessage .= "      <pre>" . strip_tags(br2nl($ro[reply])) . "</pre>\n";
+                                            $sendmessage .= $StatusArray[$ro["user_can_c"]] . "<b>" . $ro["imei"] . "</b>\n";
+                                            if ($ro["reply"]) {
+                                                $sendmessage .= "      <pre>" . strip_tags(br2nl($ro["reply"])) . "</pre>\n";
                                             }
-                                            $sendmessage .= "      <i>" . $ro[date] . "</i>\n      \n";
+                                            $sendmessage .= "      <i>" . $ro["date"] . "</i>\n      \n";
                                         }
                                     }
                                     sendtelegram($sendmessage, $userid);
@@ -285,13 +278,13 @@ if ($telegramtoken) {
                                         if ($order["order_id"]) {
                                             $NotificationSend = true;
                                             $Filed = getCustomFields("serviceimei", $order["service_id"], $order["order_id"]);
-                                            $sendmessage .= $StatusArray[$order["user_can_c"]] . "<b>" . $order[service] . " X " . $order[qnt] . "</b>\n";
-                                            if ($order[reply]) {
-                                                $sendmessage .= "      <pre>" . strip_tags(br2nl($order[reply])) . "</pre>\n";
+                                            $sendmessage .= $StatusArray[$order["user_can_c"]] . "<b>" . $order["service"] . " X " . $order["qnt"] . "</b>\n";
+                                            if ($order["reply"]) {
+                                                $sendmessage .= "      <pre>" . strip_tags(br2nl($order["reply"])) . "</pre>\n";
                                             }
-                                            $sendmessage .= "      <i>" . $order[date] . "</i>\n";
+                                            $sendmessage .= "      <i>" . $order["date"] . "</i>\n";
                                             foreach ($Filed as $fieldetail) {
-                                                $sendmessage .= "      <i>" . $fieldetail[name] . ": " . $fieldetail[value] . "</i>\n\n";
+                                                $sendmessage .= "      <i>" . $fieldetail["name"] . ": " . $fieldetail["value"] . "</i>\n\n";
                                             }
                                         }
                                     }
@@ -303,7 +296,7 @@ if ($telegramtoken) {
                                     if ($message == "/me" || contains($message, $lng_languag["myaccount"])) {
                                         $query = dquery("select * from tblUsers \n                 where messengerid='" . $userid . "' and usertype!=3");
                                         $User = mysqli_fetch_assoc($query);
-                                        $sendmessage = $User["first_name"] . " " . $User["last_name"] . "\n" . $icon["user"] . "<b>" . $User["username"] . "</b>\n\n" . $User[credit_left] . " " . $Currency["code"];
+                                        $sendmessage = $User["first_name"] . " " . $User["last_name"] . "\n" . $icon["user"] . "<b>" . $User["username"] . "</b>\n\n" . $User["credit_left"] . " " . $Currency["code"];
                                         sendtelegram($sendmessage, $userid, $keyboard["home"]);
                                     } else {
                                         if ($message == "/unpair") {

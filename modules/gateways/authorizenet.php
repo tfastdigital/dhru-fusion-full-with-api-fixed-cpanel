@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function authorizenet_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "authorize.net"], "loginid" => ["Name" => "Login ID", "Type" => "text", "Size" => "50"], "transactionkey" => ["Name" => "Transaction Key", "Type" => "text", "Size" => "50"]];

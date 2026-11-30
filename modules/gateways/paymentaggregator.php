@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function paymentaggregator_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Payment Aggregator"], "siteurl" => ["Type" => "text", "Name" => "Site URL", "Size" => "50"], "apikey" => ["Type" => "text", "Name" => "APi Key", "Size" => "30"]];

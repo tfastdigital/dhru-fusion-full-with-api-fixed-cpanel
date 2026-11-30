@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<div id=\"notification\"></div>\n<div id=\"content\">\n    <div id=\"content_padded\">\n        <div  class=\"groupstabes\">\n\n\n\n            <div class=\"groupstabescontant\">\n                ";
 $result = dquery("select id,name from tbl_emailtemplates where \n    (for_reseller='1' or name='Price update notification')\n    AND ( type='imeiorder' or type='fileorder' or type='serverorder' \n    or type='imeiorder' or type='product' )");
 echo "                <form id=\"frmedituser\" name=\"\" method=\"post\" enctype=\"multipart/form-data\">\n                    <input type=\"hidden\" name=\"uid\" value=\"";

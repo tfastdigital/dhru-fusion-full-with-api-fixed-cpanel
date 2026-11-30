@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\r\n";
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
@@ -75,7 +68,7 @@ class alipay_notify
         $veryfy_result = $this->get_verify($veryfy_url);
         $post = $this->para_filter($_POST);
         $sortpost = $this->arg_sort($post);
-        while (list($key, $val) = each($sort_post)) {
+        foreach ($sort_post as $key => $val) {
             $arg .= $key . "=" . $val . "&";
         }
         $prestr = substr($arg, 0, count($arg) - 2);
@@ -88,7 +81,7 @@ class alipay_notify
     public function return_verify()
     {
         $sort_get = $this->arg_sort($_GET);
-        while (list($key, $val) = each($sort_get)) {
+        foreach ($sort_get as $key => $val) {
             if ($key != "sign" && $key != "sign_type") {
                 $arg .= $key . "=" . $val . "&";
             }
@@ -128,7 +121,7 @@ class alipay_notify
         }
         fclose($fp);
         $info = implode(",", $info);
-        while (list($key, $val) = each($_POST)) {
+        foreach ($_POST as $key => $val) {
             $arg .= $key . "=" . $val . "&";
         }
         return $info;
@@ -154,7 +147,7 @@ class alipay_notify
     public function para_filter($parameter)
     {
         $para = [];
-        while (list($key, $val) = each($parameter)) {
+        foreach ($parameter as $key => $val) {
             if (!($key == "sign" || $key == "sign_type" || $val == "")) {
                 $para[$key] = $parameter[$key];
             }

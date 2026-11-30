@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("UNLOCKBASE_API_KEY", $VAL["apikey"]);
 define("UNLOCKBASE_API_DEBUG", false);
 define("UNLOCKBASE_API_URL", "http://www.unlockbase.com/xml/api/v3");

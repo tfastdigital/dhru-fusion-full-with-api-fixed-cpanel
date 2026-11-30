@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<script>\nfunction rSp(val){\n    document.getElementById('page').value =val.replace(/[^a-zA-Z0-9]+/g,'');\n}\n</script>\n<style>\n#tabmenu a{text-decoration: none; color: #666}\n#tabmenu{border-radius:0}\n</style>\n\n<div class=\"outertabdiv\"> \n<ul id=\"tabmenu\"> \n";

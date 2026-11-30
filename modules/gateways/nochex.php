@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function nochex_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Nochex"], "email" => ["Type" => "text", "Name" => "NoChex Merchant ID", "Size" => "50", "Description" => "This is the email you have registered with NoChex"], "hide" => ["Type" => "yesno", "Name" => "Hide Details", "Description" => "Tick to stop customer details being repeated on Nochex payment page"], "testmode" => ["Type" => "yesno", "Name" => "Test Mode", "Description" => "Tick to enable test transaction mode"]];

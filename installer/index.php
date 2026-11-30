@@ -15,15 +15,20 @@ if(isset($_POST['install'])) {
         $error = "Connection failed: " . $conn->connect_error;
     } else {
         // Write Config File
-        $config_content = "<?php\n";
-        $config_content .= "\$db_host = \"$db_host\";\n";
-        $config_content .= "\$db_username = \"$db_user\";\n";
-        $config_content .= "\$db_password = \"$db_pass\";\n";
-        $config_content .= "\$db_name = \"$db_name\";\n";
-        $config_content .= "\$config['site_address'] = \"$site_url\";\n";
-        $config_content .= "\$cc_encryption_hash = \"".md5(time())."\";\n";
-        $config_content .= "\$config['config_template_c'] = \"templates_c\";\n";
-        $config_content .= "?>";
+        $encHash = bin2hex(random_bytes(16));
+        $config_content = "<?php\n"
+            . "defined(\"DEFINE_DHRU_FILE\") || exit(\"Restricted Access\");\n\n"
+            . "\$config = [\n"
+            . "    \"server\"            => " . var_export($db_host, true) . ",\n"
+            . "    \"user\"              => " . var_export($db_user, true) . ",\n"
+            . "    \"pass\"              => " . var_export($db_pass, true) . ",\n"
+            . "    \"database\"          => " . var_export($db_name, true) . ",\n"
+            . "    \"site_address\"      => " . var_export(rtrim($site_url, "/"), true) . ",\n"
+            . "    \"admin_directory\"   => \"admincp\",\n"
+            . "    \"config_template_c\" => \"templates_c\",\n"
+            . "    \"cron_password\"     => " . var_export(bin2hex(random_bytes(16)), true) . ",\n"
+            . "];\n\n"
+            . "\$cc_encryption_hash = " . var_export($encHash, true) . ";\n";
 
         if(!is_dir("../configs")) mkdir("../configs", 0777, true);
         file_put_contents("../configs/config.php", $config_content);

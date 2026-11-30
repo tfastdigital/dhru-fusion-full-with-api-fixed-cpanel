@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 /**
 *
 * nusoap_parser class parses SOAP XML messages into native PHP values
@@ -329,7 +322,7 @@ class nusoap_parser extends nusoap_base
     {
         $pos = $this->depth_array[$this->depth];
         if ($this->xml_encoding == "UTF-8" && $this->decode_utf8) {
-            $data = utf8_decode($data);
+            $data = mb_convert_encoding($data, "ISO-8859-1", "UTF-8");
         }
         $this->message[$pos]["cdata"] .= $data;
         if ($this->status == "header") {

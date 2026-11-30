@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function rakbankpay_config()
 {
     $configarray = ["name" => ["Type" => "System", "Value" => "Rakbankpay Hosted Checkout"], "merchant_id" => ["Name" => "Merchant ID", "Type" => "text", "Size" => "20"], "api_password" => ["Name" => "API Password", "Type" => "text", "Size" => "20"], "test" => ["Name" => "SendBox/Test Mode", "Type" => "yesno", "Size" => "20"]];
@@ -23,7 +16,7 @@ function rakbankpay_link($params)
         } else {
             $PassInvoice = $_SESSION["uid"] . "_" . $params["invoiceid"];
         }
-        $_pass["merchant_id"] = ($params[test] ? "TEST" : "") . $params["merchant_id"];
+        $_pass["merchant_id"] = ($params["test"] ? "TEST" : "") . $params["merchant_id"];
         $Log["header"] = "merchant." . $params["merchant_id"] . ":" . $params["api_password"];
         $Log["link"] = "https://rakbankpay.gateway.mastercard.com/api/rest/version/55/merchant/" . $params["merchant_id"] . "/order/" . $PassInvoice;
         logTransaction("rakbankpay", json_encode($Log), $IsWallet . "-Before Curl", "invoice");
@@ -137,17 +130,17 @@ function rakbankpay_link($params)
     }
     unset($params["api_password"]);
     unset($params["clientdetails"]);
-    $_pass["merchant_id"] = ($params[test] ? "TEST" : "") . $params["merchant_id"];
+    $_pass["merchant_id"] = ($params["test"] ? "TEST" : "") . $params["merchant_id"];
     if ($IsWallet) {
-        $_pass["invoiceid"] = $params[invoiceid];
+        $_pass["invoiceid"] = $params["invoiceid"];
     } else {
-        $params[invoiceid] = $_SESSION["uid"] . "_" . $params[invoiceid];
-        $_pass["invoiceid"] = $params[invoiceid];
+        $params["invoiceid"] = $_SESSION["uid"] . "_" . $params["invoiceid"];
+        $_pass["invoiceid"] = $params["invoiceid"];
     }
-    $_pass["amount"] = $params[amount];
-    $_pass["currency"] = $params[currency];
-    $_pass["description"] = $params[description];
-    $_pass["companyname"] = $config[companyname];
+    $_pass["amount"] = $params["amount"];
+    $_pass["currency"] = $params["currency"];
+    $_pass["description"] = $params["description"];
+    $_pass["companyname"] = $config["companyname"];
     $_pass["session_id"] = $_req["session"]["id"];
     if ($IsWallet) {
         return "<form method=\"post\" action=\".." . _url("placeholder/actiongateway/rakbankpay/invoiceid/" . $params["invoiceid"]) . "\">\n    <input type=\"hidden\" value=\"" . encrypt(json_encode($_pass), "AKSDFLK239RLAKJDLK239FUALJFLADJ") . "\" name=\"q\">\n    <button class=\"btn-primary paymentbtn btn\" onclick=\"this.submit()\">Pay Now.</button>\n    </form>";

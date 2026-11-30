@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 defined("DEFINE_MY_ACCESS") || exit("<h1 style=\"color: #C00; text-align: center;\"><strong>Restricted Access</strong></h1>");
 class LightOpenID
 {
@@ -427,7 +420,7 @@ class LightOpenID
         $server = $this->discover($this->claimed_id);
         foreach (explode(",", $this->data["openid_signed"]) as $item) {
             $value = $this->data["openid_" . str_replace(".", "_", $item)];
-            $params["openid." . $item] = get_magic_quotes_gpc() ? stripslashes($value) : $value;
+            $params["openid." . $item] = (function_exists("get_magic_quotes_gpc") && get_magic_quotes_gpc()) ? stripslashes($value) : $value;
         }
         $params["openid.mode"] = "check_authentication";
         $response = $this->request($server, "POST", $params);

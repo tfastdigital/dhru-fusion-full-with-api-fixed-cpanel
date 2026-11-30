@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 define("CLIENT", true);
@@ -22,8 +15,21 @@ if (!isset($_SESSION["uid"])) {
     exit;
 }
 $user = mysqli_fetch_assoc(dquery("select email,id,username from tblUsers where id='" . $_SESSION["uid"] . "'"));
-$reasons = $reason == 1 ? "Wrong item ordered" : $reason == 2 ? "Wrong description online" : $reason == 3 ? "Do not like the product" : $reason == 4 ? "Can't get it to work" : $reason == 5 ? "Manufacturer defect or DOA" : $reason == 6 ? "Damaged during shipping" : "Wrong item sent";
-$actions = $action == 1 ? "Send replacement if within warranty" : $action == 2 ? "Repair and ship back" : $action == 3 ? "Give me a credit for future purchase" : "Other";
+$reasonMap = [
+    1 => "Wrong item ordered",
+    2 => "Wrong description online",
+    3 => "Do not like the product",
+    4 => "Can't get it to work",
+    5 => "Manufacturer defect or DOA",
+    6 => "Damaged during shipping",
+];
+$actionMap = [
+    1 => "Send replacement if within warranty",
+    2 => "Repair and ship back",
+    3 => "Give me a credit for future purchase",
+];
+$reasons = $reasonMap[$reason] ?? "Wrong item sent";
+$actions = $actionMap[$action] ?? "Other";
 $message = "Reason : " . $reasons . " <br />\n        Action : " . $actions . " <br />";
 if ($action == 4) {
     $other = nl2br($other);

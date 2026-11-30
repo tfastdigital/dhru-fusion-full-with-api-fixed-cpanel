@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 licince\chklite();
 $pageid = 209;
 checkPagePermission($pageid);
@@ -39,7 +32,7 @@ while ($row = mysqli_fetch_assoc($sql)) {
     echo " ";
     echo $LNG["perunit"];
     echo "</td>\n        <td class=\"fieldarea\">\n            <input type=\"text\"  class=\"txt small po";
-    echo $row[code];
+    echo $row["code"];
     echo "\"  value=\"";
     echo $price;
     echo "\" name=\"purchase[";

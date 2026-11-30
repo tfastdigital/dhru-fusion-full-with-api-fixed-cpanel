@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 namespace Stripe\Util;
 
 class Util
@@ -73,7 +66,7 @@ class Util
             }
         }
         if (is_string($value) && self::$isMbstringAvailable && mb_detect_encoding($value, "UTF-8", true) != "UTF-8") {
-            return utf8_encode($value);
+            return mb_convert_encoding($value, "UTF-8", "ISO-8859-1");
         }
         return $value;
     }

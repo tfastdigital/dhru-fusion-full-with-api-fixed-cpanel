@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\n\$('#templatepreview').change(function() {\n    var str;\n    str = \$(this).val();\n     if(str!=''){\n                \$.get(\"includes/pages/gettemplatePreview.php\", {id: str},\n                 function(data){\n                    \$(\"#templateimage\").html(data);\n                });\n      }\n});\n\n\$('#carttpl').change(function() {\n    var str;\n    str = \$(this).val();\n     if(str!=''){\n                \$.get(\"includes/pages/gettemplatePreview.php?display=cart\", {id: str},\n                 function(data){\n                    \$(\"#templateimagecart\").html(data);\n                });\n      }\n});\n\n</script>\n\n";
 $pageid = 283;
 checkPagePermission($pageid);

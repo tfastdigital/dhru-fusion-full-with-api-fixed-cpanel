@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script type=\"text/javascript\" src=\"includes/js/editinplace.js\"></script>\n<script type=\"text/javascript\">\n\n      \$(\"document\").ready(function() {\n       setClickable();\n      });\n\n      function setClickable() {\n          \$('div#editInPlace').click(function() {\n             var input = '<div id=\"after\"><input type=\"text\" style=\"width: 180px;\" value=\"'+\$(this).html()+'\" name=\"replacecode\"/> <input  value=\"";
 echo $LNG["update"];
 echo "\" name=\"btnreplace\" id=\"btnreplace\" class=\"btn\" type=\"button\"  onclick=\"SubmitForm (\\'#btnreplace\\',\\'edituser.editserverorderreplacesuccess\\',\\'#frmedituser\\',\\'#notification\\',\\'true\\',\\'#main_loader\\');\"/>';\n              var button     = '<input type=\"button\" value=\"cancel\" class=\"cancelButton\" /></div>';\n              var revert = \$(this).html();\n\n              \$(this).after(input+button).remove();\n              \$('.cancelButton').click(function(){saveChanges(this, revert);});\n          })\n      };\n\n      function saveChanges(obj, revert) {\n      \$(obj).parent().after('<div id=\"editInPlace\">'+revert+'</div>').remove();\n      }\n\n </script>\n<script>\n\n\$(function() {\n  \$(\".click\").editable(\"includes/pages/editshipping.php\", {\n      tooltip   : \"click here to edit\",\n      style  : \"inherit\",\n      cancel    : 'Cancel',\n      submit    : 'OK'\n  });\n\n});\n\n\n</script>\n<style>\n.click{\n  padding-right:20px;\n  background-image: url('images/edit.png');\n  background-repeat: no-repeat;\n  background-position: right;\n}\n</style>\n";

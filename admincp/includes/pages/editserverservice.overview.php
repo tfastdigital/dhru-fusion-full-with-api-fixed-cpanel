@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\n<script>\nfunction resetDiscount(){\n    var answer = confirm('";
 echo $LNG["areyousuretoresetdiscount"];
 echo "');\n    if(answer)\n    {\n        SubmitForm ('#btnreset','editserverservice.resetdiscount','#frm','#notification','true','#main_loader');\n    }\n}\nfunction getMyTempl(val){\n    \$.post('includes/pages/emailtempedit.php?action=imei&val='+val, function(data) {\n         \$('#editimail').html(data);\n    });\n}\nfunction getMyTempl2(val){\n    \$.post('includes/pages/emailtempedit.php?action=imei&val='+val, function(data) {\n         \$('#editimail2').html(data);\n    });\n}\n</script>\n<script language=\"JavaScript\">\nfunction newWindow(file,window)\n {msgWindow=open(file,window,'scrollbars=yes,resizable=no,width=550,height=400');\n    if (msgWindow.opener == null) msgWindow.opener = self;\n }\n</script>\n";

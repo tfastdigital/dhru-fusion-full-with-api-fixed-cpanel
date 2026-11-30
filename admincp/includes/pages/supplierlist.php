@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<style>\n    .default_dg_table thead tr th:last-child, #main_tbl thead tr th:last-child {\n        width: auto !important;\n    }\n</style>\n<div id=\"tabcontent\">\n\n";
 include "supplier.head.php";
 echo "<style>\n    .imei,.file,.server,.shop{height:15px;width:15px;float: left;margin:3px}\n    .imei{background: #F0AA65;}\n    .file{background: #c4bfd9;}\n    .server{background: #90c0db;}\n    .shop{background: #a4cc8a;}\n    .default_dg_table thead tr th:last-child, #main_tbl thead tr th:last-child{width:auto}\n</style>\n";

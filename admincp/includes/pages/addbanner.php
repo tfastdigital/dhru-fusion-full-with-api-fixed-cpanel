@@ -1,13 +1,6 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 require_once "includes/3rdparty/editor/editor.php";
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 echo "<link rel=\"stylesheet\" media=\"screen\" type=\"text/css\" href=\"../includes/colorpicker/css/colorpicker.css\" />\n<script type=\"text/javascript\" src=\"../includes/colorpicker/js/colorpicker.js\"></script>\n<script>\n    \$(document).ready(function() {\n        \$('#backgroundColor').ColorPicker({\n            onSubmit: function(hsb, hex, rgb, el) {\n                \$(el).val(\"#\"+hex);\n                \$(el).ColorPickerHide();\n            },\n                onBeforeShow: function () {\n                \$(this).ColorPickerSetColor(this.value);\n            },\n            onShow: function (colpkr) {\n                \$(colpkr).fadeIn(500);\n                return false;\n            },\n            onHide: function (colpkr) {\n                \$(colpkr).fadeOut(500);\n                return false;\n            },\n            onChange: function (hsb, hex, rgb) {\n                \$('#backgroundColor').css({'background-color':'#'+hex});\n            }\n        });\n        bannerTypeSelection('image');\n    });\n    function bannerTypeSelection(type) {\n        \$('.bannertype.selected').removeClass('selected');\n        \$('.'+type).addClass('selected');\n    }\n</script>\n\n<style>\n    .bannertype{\n        display: none;\n    }\n    .bannertype.selected{\n        display: block;\n    }\n</style>\n\n<div id=\"notification\"></div>\n<div id=\"content\" style=\"width: 100%;!important \">\n\n<script language=\"JavaScript\">\nfunction newWindow(file,window)\n {msgWindow=open(file,window,'scrollbars=yes,resizable=no,width=550,height=400');\n    if (msgWindow.opener == null) msgWindow.opener = self;\n }\n</script>\n\n\n<div  class=\"groupstabes\" >\n<h2>\n<span class=\"groupstabesheadertext\">";

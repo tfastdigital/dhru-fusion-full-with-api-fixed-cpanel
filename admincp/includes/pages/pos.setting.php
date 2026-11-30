@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<link rel=\"stylesheet\" href=\"includes/3rdparty/code/doc/docs.css\">\n<link rel=\"stylesheet\" href=\"includes/3rdparty/code/codemirror.css\">\n<link rel=\"stylesheet\" href=\"includes/3rdparty/code/addon/lint/lint.css\">\n<link rel=\"stylesheet\" href=\"includes/3rdparty/code/addon/display/fullscreen.css\">\n<script src=\"includes/3rdparty/code/codemirror.js\"></script>\n\n<script src=\"includes/3rdparty/code/mode/javascript/javascript.js\"></script>\n<script src=\"includes/3rdparty/code/mode/htmlmixed/htmlmixed.js\"></script>\n<script src=\"includes/3rdparty/code/mode/smarty/smarty.js\"></script>\n<script src=\"includes/3rdparty/code/mode/smartymixed/smartymixed.js\"></script>\n\n<script src=\"includes/3rdparty/code/css.js\"></script>\n<script src=\"includes/3rdparty/code/addon/lint/lint.js\"></script>\n<script src=\"includes/3rdparty/code/addon/lint/javascript-lint.js\"></script>\n<script src=\"includes/3rdparty/code/addon/lint/json-lint.js\"></script>\n<script src=\"includes/3rdparty/code/addon/lint/css-lint.js\"></script>\n<script src=\"includes/3rdparty/code/mode/xml/xml.js\"></script>\n<script src=\"includes/3rdparty/code/addon/display/fullscreen.js\"></script>\n";
 $set = mysqli_fetch_assoc(dquery("select * from tbl_pos_setting"));
 licince\reqaddon("POS");

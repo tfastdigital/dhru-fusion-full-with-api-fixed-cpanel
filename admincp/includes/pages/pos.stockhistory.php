@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "\n";
 if ($_ff_onSUBMIT_FILTER) {
     echo "<ul id=\"tabmenu\"> \n<li><a\nonclick=\"getContect('#tab','main2.php?page=pos.addstock&s=ok','";

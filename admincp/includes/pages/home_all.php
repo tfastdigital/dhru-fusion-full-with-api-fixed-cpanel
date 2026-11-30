@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script type=\"text/javascript\" src=\"includes/js/highcharts.js\"></script>\r\n<!--[if IE]><script type=\"text/javascript\" src=\"includes/js/excanvas.compiled.js\"></script><![endif]-->\r\n<script src=\"includes/js/jquery.columnhover.js\" type=\"text/javascript\"></script>\r\n<script src=\"includes/js/chili.js\" type=\"text/javascript\"></script>\r\n<script>\r\n\$(document).ready(function() {\r\n    \$('#deshbordsub').columnHover({eachCell:true, hoverClass:'betterhover'});\r\n});\r\n\r\n</script>\r\n<style>\r\n.leftarrow,.rightarrow{height: 35px;width: 15px;display: block;margin-top: -4px;}\r\n.leftarrow{background: url('images/leftar.png') left center;}\r\n.rightarrow{background: url('images/rightar.png') right center;}\r\n.leftarrow:hover{background: url('images/leftar.png') right center;}\r\n.rightarrow:hover{background: url('images/rightar.png') left center;}\r\n</style>\r\n<div style=\"min-width: 980px;\">\r\n";
 $pageid = 298;
 checkPagePermission($pageid);

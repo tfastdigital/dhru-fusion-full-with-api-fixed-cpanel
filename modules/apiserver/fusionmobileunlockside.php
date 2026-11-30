@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $APIMODULE["fusionmobileunlocksidename"] = "fusionmobileunlockside";
 $APIMODULE["fusionmobileunlocksidevisiblename"] = "Mobileunlockside.com (Wholesale Unlock Side)";
 $APIMODULE["fusionmobileunlocksidenotes"] = "\nEmail: mobileunlockside@gmail.com<br/>\n";

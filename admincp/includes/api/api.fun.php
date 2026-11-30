@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 function getAcceptedServer($start = 0, $limit = 20)
 {
     $sql = dquery("SELECT \r\n        order_id,date,server,CONCAT(credit-discount) as total,user_can_c, \r\n        CONCAT((SELECT prefix FROM tbl_currencies where id=tblUsers.default_currency),' ',(credit-discount)) AS curtotal,\r\n        (SELECT `service_name` FROM `tbl_server_log` WHERE `id`=tbl_order_server.service_id) as service,\r\n        (SELECT `username` FROM `tblUsers` WHERE `id`=tbl_order_server.user_id) as username\r\n        FROM `tbl_order_server` LEFT OUTER JOIN tblUsers ON\r\n        `tbl_order_server`.user_id = tblUsers.id where user_can_c='1'\r\n        limit " . $start . "," . $limit);

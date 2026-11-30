@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 506;
 checkPagePermission($pageid);
 include ROOTDIR . "/includes/clients.fun.inc.php";
@@ -21,13 +14,12 @@ if ($stype == "remote") {
         $commonwhere = " and useasserver=0";
     }
 }
-i
-$DB_USER = "dkmunssk_dhru10";
-$DB_PASS = "dkmunssk_dhru10";      
-$DB_HOST = "localhost";      
-$DB_NAME = "dkmunssk_dhru10";  
+$DB_USER = $config["user"] ?? "";
+$DB_PASS = $config["pass"] ?? "";
+$DB_HOST = $config["server"] ?? "localhost";
+$DB_NAME = $config["database"] ?? "";
 
-  $pdo = new PDO("mysql:host=localhost;dbname=dkmunssk_dhru10", "dkmunssk_dhru10", "dkmunssk_dhru10");
+$pdo = new PDO("mysql:host=" . $DB_HOST . ";dbname=" . $DB_NAME . ";charset=utf8mb4", $DB_USER, $DB_PASS);
   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $pdo->query("SELECT * FROM tbl_order_imei");
     $users = $stmt->fetchAll();

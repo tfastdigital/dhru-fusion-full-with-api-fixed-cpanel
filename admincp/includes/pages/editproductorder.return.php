@@ -1,12 +1,5 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
-if (!isset($_SESSION[adminid])) {
+if (!isset($_SESSION["adminid"])) {
     exit;
 }
 include_once ROOTDIR . "/includes/products.fun.php";
@@ -23,8 +16,21 @@ if ($accept) {
     if ($OrderDtl) {
         $service = mysqli_fetch_assoc(dquery("select `service_name`,bundle,`template_id1` \n            from `tbl_products` where `id`='" . $OrderDtl["service_id"] . "'"));
         $email_merge_fields["product"] .= "<br>\r\n" . $service["service_name"] . "<br>\r\n";
-        $email_merge_fields["reason"] = $reason == 1 ? "Wrong item ordered" : $reason == 2 ? "Wrong description online" : $reason == 3 ? "Do not like the product" : $reason == 4 ? "Can't get it to work" : $reason == 5 ? "Manufacturer defect or DOA" : $reason == 6 ? "Damaged during shipping" : "Wrong item sent";
-        $email_merge_fields["action"] = $action == 1 ? "Send replacement if within warranty" : $action == 2 ? "Repair and ship back" : $action == 3 ? "Give me a credit for future purchase" : "Other";
+        $reasonMap = [
+            1 => "Wrong item ordered",
+            2 => "Wrong description online",
+            3 => "Do not like the product",
+            4 => "Can't get it to work",
+            5 => "Manufacturer defect or DOA",
+            6 => "Damaged during shipping",
+        ];
+        $actionMap = [
+            1 => "Send replacement if within warranty",
+            2 => "Repair and ship back",
+            3 => "Give me a credit for future purchase",
+        ];
+        $email_merge_fields["reason"] = $reasonMap[$reason] ?? "Wrong item sent";
+        $email_merge_fields["action"] = $actionMap[$action] ?? "Other";
         $email_merge_fields["comment"] = $return_comment;
         $email_merge_fields["refid"] = $returnid;
         $email_merge_fields["address"] = nl2br($return_address);
@@ -49,8 +55,21 @@ if ($save) {
             if ($OrderDtl) {
                 $service = mysqli_fetch_assoc(dquery("select `service_name`,bundle,`template_id1` from `tbl_products` where `id`='" . $OrderDtl["service_id"] . "'"));
                 $email_merge_fields["product"] .= "<br>\r\n" . $service["service_name"] . "<br>\r\n";
-                $email_merge_fields["reason"] = $reason == 1 ? "Wrong item ordered" : $reason == 2 ? "Wrong description online" : $reason == 3 ? "Do not like the product" : $reason == 4 ? "Can't get it to work" : $reason == 5 ? "Manufacturer defect or DOA" : $reason == 6 ? "Damaged during shipping" : "Wrong item sent";
-                $email_merge_fields["action"] = $action == 1 ? "Send replacement if within warranty" : $action == 2 ? "Repair and ship back" : $action == 3 ? "Give me a credit for future purchase" : "Other";
+                $reasonMap = [
+                    1 => "Wrong item ordered",
+                    2 => "Wrong description online",
+                    3 => "Do not like the product",
+                    4 => "Can't get it to work",
+                    5 => "Manufacturer defect or DOA",
+                    6 => "Damaged during shipping",
+                ];
+                $actionMap = [
+                    1 => "Send replacement if within warranty",
+                    2 => "Repair and ship back",
+                    3 => "Give me a credit for future purchase",
+                ];
+                $email_merge_fields["reason"] = $reasonMap[$reason] ?? "Wrong item sent";
+                $email_merge_fields["action"] = $actionMap[$action] ?? "Other";
                 $email_merge_fields["comment"] = $return_comment;
                 $email_merge_fields["refid"] = $returnid;
                 $email_merge_fields["address"] = nl2br($return_address);
@@ -151,7 +170,15 @@ if (mysqli_num_rows($sql)) {
     while ($row = mysqli_fetch_assoc($sql)) {
         $prod = mysqli_fetch_assoc(dquery("select \n    (select service_name from tbl_products where id=service_id) product ,reply_date\n    from tbl_order_product where order_id='" . $row["oid"] . "'"));
         $reason = $row["reason"];
-        $reason = $reason == 1 ? "Wrong item ordered" : $reason == 2 ? "Wrong description online" : $reason == 3 ? "Do not like the product" : $reason == 4 ? "Can't get it to work" : $reason == 5 ? "Manufacturer defect or DOA" : $reason == 6 ? "Damaged during shipping" : "Wrong item sent";
+        $reasonMap = [
+            1 => "Wrong item ordered",
+            2 => "Wrong description online",
+            3 => "Do not like the product",
+            4 => "Can't get it to work",
+            5 => "Manufacturer defect or DOA",
+            6 => "Damaged during shipping",
+        ];
+        $reason = $reasonMap[$reason] ?? "Wrong item sent";
         echo "<tr>\n<td>";
         echo $row["date"];
         echo "</td>\n<td>";

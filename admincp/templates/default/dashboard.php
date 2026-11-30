@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo " \n \n<script src=\"templates/";
 echo $_SESSION["admin_template"];
 echo "/js/highcharts.js\"></script>\n<script src=\"templates/";

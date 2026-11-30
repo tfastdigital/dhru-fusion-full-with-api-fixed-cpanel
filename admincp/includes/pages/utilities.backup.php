@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 echo "<script>\nfunction restore(file){\n    var answer = confirm('";
 echo $LNG["areyousuretorestore"];
 echo "');\n    if(answer)\n    {\n        RestoreDatabase(file,'utilities.databaserestore','#frm','#notification','true','#main_loader');\n    }\n}\nfunction sortTable(f,n){\n  var rows = \$('#main_tbl tbody  tr').get();\n\n  rows.sort(function(a, b) {\n\n  var A = \$(a).children('td').eq(n).text().toUpperCase();\n  var B = \$(b).children('td').eq(n).text().toUpperCase();\n\n  if(A < B) {\n    return -1*f;\n  }\n  if(A > B) {\n    return 1*f;\n  }\n  return 0;\n  });\n\n  \$.each(rows, function(index, row) {\n    \$('#main_tbl').children('tbody').append(row);\n  });\n}\nvar f_sl = 1;\nvar f_nm = 1;\n\$(\"#sl\").click(function(){\n    f_sl *= -1;\n    var n = \$(this).prevAll().length;\n    sortTable(f_sl,n);\n});\n\$(\"#nm\").click(function(){\n    f_nm *= -1;\n    var n = \$(this).prevAll().length;\n    sortTable(f_nm,n);\n});\n</script>\n<style>\n#sl{\n    cursor:pointer;\n}\n</style>\n";

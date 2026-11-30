@@ -1,11 +1,4 @@
 <?php
-/*
- * @ https://EasyToYou.eu - IonCube v11 Decoder Online
- * @ PHP 7.2 & 7.3
- * @ Decoder version: 1.0.6
- * @ Release: 10/08/2022
- */
-
 $pageid = 538;
 checkPagePermission($pageid);
 echo "<link rel=\"stylesheet\" media=\"screen\" type=\"text/css\" href=\"../includes/colorpicker/css/colorpicker.css\" />\n\n    \n<!--\n<script>\n    \$(document).ready(function() {        \n        \$(\"img.dbanner\").Lazy();       \n    });\n</script>\n--> \n<style>    \n.banner-box {\n    border: 1px solid #cccccc;\n    box-sizing: border-box;\n    display: none;\n    float: left;\n    height: 210px;\n    margin: 0 10px 10px 0;\n    padding: 10px;\n    position: relative;\n    width: 320px;\n}\n.banner-box.Other-Template{height:150px;}\n.dbanner{background-repeat: no-repeat;background-size: cover;max-width:300px;}    \n.tag-free {\n    bottom: 13px;\n    color: #008000;\n    font-size: 15px;\n    position: absolute;\n    right: 11px;\n    text-transform: uppercase;\n}\n.tag-install{background: black;color:white;padding:8px 10px;display:block}\n.downloadb{background: black;color:white;padding:2px 10px;bottom:10px;left:10px;margin-top:5px;position: absolute;}\n.temp-tab {    \n    text-align: left;\n}\n.temp-tab li{display:inline-block;cursor: pointer;padding:5px;margin-right:10px;}\n.temp-tab li.active {\n    background: #ffffff none repeat scroll 0 0;\n    color: #d66061;\n    margin-bottom: -1px;\n    padding: 10px 15px;\n}\n \n    \n</style>\n\n   \n";
