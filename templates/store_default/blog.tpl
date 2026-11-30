@@ -36,9 +36,8 @@
                            {* <div class="d-flex">
 
                                 <div class="m-2">
-                                    {literal} <script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js?pub=xa-4a51bb7478842e2e"></script> {/literal}
                                     {if $facebooklike}
-                                        <iframe src="http://www.facebook.com/plugins/like.php?href={$siteurl}/blog?postid={$post.id}&amp;layout=button_count&amp;show_faces=true&amp;width=450&amp;action=like&amp;colorscheme=light" scrolling="no" frameborder="0" allowTransparency="true" style="border:none; overflow:hidden; width:80px; height:20px"></iframe>
+                                        <iframe src="https://www.facebook.com/plugins/like.php?href={$siteurl}/blog?postid={$post.id}&amp;layout=button_count&amp;show_faces=true&amp;width=450&amp;action=like&amp;colorscheme=light" scrolling="no" frameborder="0" allowTransparency="true" style="border:none; overflow:hidden; width:80px; height:20px"></iframe>
                                     {/if}
                                 </div>
 
@@ -48,7 +47,7 @@
                                 <div>
                                     <h4	 class="">{$lang.usercomments} ({$totalcomments})</h4>
                                     {foreach from=$comments item=comment}
-                                        <div> <img src="http://www.gravatar.com/avatar/{$comment.email|@md5}.jpg?s=80&d=mm" class="span1"  style="border-radius:50%;margin-top:10px"/> <strong>{$comment.author} </strong>
+                                        <div> <img src="https://www.gravatar.com/avatar/{$comment.email|@md5}.jpg?s=80&d=mm" class="span1"  style="border-radius:50%;margin-top:10px"/> <strong>{$comment.author} </strong>
                                             <div> {$comment.content} </div>
                                             <small> {$comment.date} </small>
                                         </div>

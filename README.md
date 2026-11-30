@@ -63,6 +63,9 @@ Deployment-ready Dhru Fusion package with API gateway support, cPanel cron autom
 ## History / Changelog
 
 ### `v2.0.1` — `2026-11-30`
+* Restored missing Smarty `4.3.0` [smarty_internal_templateparser.php](includes/smarty/sysplugins/smarty_internal_templateparser.php); verified all `453` `.tpl` templates compile with `0` errors.
+* Restored missing frontend & admin assets (`jquery-3.2.1.min.js`, `jquery.min.js`, `bootstrap.min.css`, `bootstrap.css`, `bootstrap.bundle.js`, `Chart.bundle.min.js`, `all.css`, `jquery.tablesorter.js`, and `admincp/templates/default2/x-main2.css`).
+* Fixed mixed-content `http://` links across user `.tpl` files and admin mobile CSS, and removed dead `s7.addthis.com` widget script.
 * Disabled remote Dhru license checks in [admincp/includes/gallery.comm.php](admincp/includes/gallery.comm.php) and [includes/license.php](includes/license.php) so the app runs standalone without a license key.
 * Added [includes/cron2.php](includes/cron2.php) dispatcher with `hash_equals()` `cron_password` verification.
 * Hardened [includes/cron3.php](includes/cron3.php): added `cron_password` auth, fixed PHP 8 `count(RegexIterator)` fatal `TypeError`, and disabled auto-`unlink()`.

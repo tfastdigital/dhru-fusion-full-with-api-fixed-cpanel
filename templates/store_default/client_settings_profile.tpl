@@ -56,7 +56,7 @@
                                                     <div class="form-group   col-lg-12">
                                                        <div> <div class="text-muted font-normal">{$lang.username} </div>  {$username}  </div>
                                                         <div class="my-3"> <div class="text-muted font-normal"> {$lang.email} </div> {$email}  </div>
-                                                        <div>   <div class="text-muted font-normal"> {$lang.avtar} </div> <a href="http://en.gravatar.com/"
+                                                        <div>   <div class="text-muted font-normal"> {$lang.avtar} </div> <a href="https://en.gravatar.com/"
                                                                            target="_blank">{$lang.uploadfrom}
                                                                 gravatar.com </a> </div>
                                                     </div>

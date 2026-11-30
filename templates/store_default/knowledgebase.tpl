@@ -99,7 +99,7 @@
 								</div>
 								<div class="m-2">
 									{if $facebooklike}
-										<iframe src="http://www.facebook.com/plugins/like.php?href={$siteurl}/blog?postid={$post.id}&amp;layout=button_count&amp;show_faces=true&amp;width=450&amp;action=like&amp;colorscheme=light" scrolling="no" frameborder="0" allowTransparency="true" style="border:none; overflow:hidden; width:80px; height:20px"></iframe>
+										<iframe src="https://www.facebook.com/plugins/like.php?href={$siteurl}/blog?postid={$post.id}&amp;layout=button_count&amp;show_faces=true&amp;width=450&amp;action=like&amp;colorscheme=light" scrolling="no" frameborder="0" allowTransparency="true" style="border:none; overflow:hidden; width:80px; height:20px"></iframe>
 									{/if}
 								</div>
 								<div class="m-2">
