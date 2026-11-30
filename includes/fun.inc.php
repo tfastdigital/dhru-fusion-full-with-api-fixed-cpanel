@@ -411,20 +411,24 @@ if (!function_exists("formatCurrency")) {
         return trim($prefix . " " . number_format((float) $amount, 2) . " " . $suffix);
     }
 }
-if (!function_exists("getCustomFields")) {
-    function getCustomFields($type = "", $relid = 0, $extra = "")
+if (!function_exists("getCustomFields") && defined("ROOTDIR") && is_file(ROOTDIR . "/includes/customfield.fun.inc.php")) {
+    require_once ROOTDIR . "/includes/customfield.fun.inc.php";
+}
+if (!function_exists("initCurl")) {
+    function initCurl($url, $post = [])
     {
-        $fields = [];
-        if (function_exists("dquery")) {
-            $t = descape((string) $type);
-            $res = @dquery("SELECT * FROM `tbl_customfields` WHERE `type`='" . $t . "' ORDER BY `sortorder` ASC, `id` ASC");
-            if ($res instanceof \mysqli_result) {
-                while ($row = mysqli_fetch_assoc($res)) {
-                    $fields[] = $row;
-                }
-            }
+        if (!function_exists("curl_init")) {
+            return false;
         }
-        return $fields;
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        if (!empty($post)) {
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+        }
+        $res = curl_exec($ch);
+        return $res;
     }
 }
 if (!function_exists("getCurrencyCodeList")) {
@@ -432,10 +436,15 @@ if (!function_exists("getCurrencyCodeList")) {
     {
         $list = [];
         if (function_exists("dquery")) {
-            $res = dquery("SELECT id, code FROM tbl_currencies ORDER BY id ASC");
+            $res = dquery("SELECT id, code, prefix FROM tbl_currencies ORDER BY id ASC");
             if ($res instanceof \mysqli_result) {
                 while ($row = mysqli_fetch_assoc($res)) {
-                    $list[$row["id"]] = $row["code"];
+                    $c = $row["code"] ?? "USD";
+                    $list[$c] = [
+                        "id" => $row["id"],
+                        "name" => $c,
+                        "symbol" => $row["prefix"] ?? "$",
+                    ];
                 }
             }
         }

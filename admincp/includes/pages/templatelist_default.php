@@ -61,8 +61,8 @@ $i = 0;
 while (false !== ($file = readdir($handle))) {
     if ($file != "." && $file != ".." && $file != "style.css" && $file != "master.css" && $file != "invoice.css" && $file != "tooltip.css" && $file != "tm.css") {
         $time = explode(".", $file);
-        if ($time[0] != "") {
-            $datetime = date("Y-M-d h:i", $time[0]);
+        if ($time[0] != "" && is_numeric($time[0])) {
+            $datetime = date("Y-M-d h:i", (int) $time[0]);
             echo "<tr><td><a href=includes/pages/templatepreviewdefault.php?id=" . $time[0] . "  class=jTip id=" . $time[0] . ">View</a></td><td>" . $datetime . "</td><td>";
             echo "\t                            <form id=\"frmtemplate\" name=\"form[";
             echo $time[0];

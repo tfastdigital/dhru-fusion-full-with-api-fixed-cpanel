@@ -6,12 +6,13 @@ if (!$p2) {
 
     $pageid = 208;
     checkPagePermission($pageid);
-$DB_USER = "dkmunssk_dhru10";
-$DB_PASS = "dkmunssk_dhru10";      
-$DB_HOST = "localhost";      
-$DB_NAME = "dkmunssk_dhru10";  
+global $db_host, $db_user, $db_pass, $db_name;
+$DB_USER = $db_user ?: "root";
+$DB_PASS = $db_pass ?? "";
+$DB_HOST = $db_host ?: "127.0.0.1";
+$DB_NAME = $db_name ?: "dhru_local";  
 
-  $pdo = new PDO("mysql:host=localhost;dbname=dkmunssk_dhru10", "dkmunssk_dhru10", "dkmunssk_dhru10");
+  $pdo = new PDO("mysql:host=" . ($DB_HOST ?: "127.0.0.1") . ";dbname=" . ($DB_NAME ?: "dhru_local"), $DB_USER ?: "root", $DB_PASS ?? "");
   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $pdo->query("SELECT * FROM tbl_blogposts");
     $users = $stmt->fetchAll();

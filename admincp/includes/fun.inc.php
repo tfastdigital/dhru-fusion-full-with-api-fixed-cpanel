@@ -158,5 +158,58 @@ function saveConfig($customfields)
         }
     }
 }
+if (!function_exists("getIMEIhappyhours")) {
+    function getIMEIhappyhours()
+    {
+        return [];
+    }
+}
+if (!function_exists("getserverServices")) {
+    function getserverServices($group = "", $id = "")
+    {
+        $where = ["useasserver=1"];
+        if ($group !== "") {
+            $where[] = "group_id='" . (int) $group . "'";
+        }
+        $res = dquery("SELECT * FROM tbl_services_imei WHERE " . implode(" AND ", $where) . " ORDER BY service_name ASC");
+        $list = [];
+        if ($res instanceof \mysqli_result) {
+            while ($row = mysqli_fetch_assoc($res)) {
+                $list[$row["id"]] = $row;
+            }
+        }
+        return $list;
+    }
+}
+if (!function_exists("getProductGroup")) {
+    function getProductGroup()
+    {
+        $res = dquery("SELECT * FROM tbl_product_group ORDER BY group_name ASC");
+        $groups = [];
+        if ($res instanceof \mysqli_result) {
+            while ($row = mysqli_fetch_assoc($res)) {
+                $groups[$row["id"]] = $row;
+            }
+        }
+        return $groups;
+    }
+}
+if (!function_exists("getProductGroupArray")) {
+    function getProductGroupArray()
+    {
+        return getProductGroup();
+    }
+}
+if (!function_exists("buildProductGrou")) {
+    function buildProductGrou($selected = 0)
+    {
+        $html = "";
+        foreach (getProductGroup() as $id => $g) {
+            $sel = ((int) $selected === (int) $id) ? " selected" : "";
+            $html .= "<option value='" . (int) $id . "'" . $sel . ">" . htmlspecialchars((string) ($g["group_name"] ?? ""), ENT_QUOTES, "UTF-8") . "</option>";
+        }
+        return $html;
+    }
+}
 
 ?>
