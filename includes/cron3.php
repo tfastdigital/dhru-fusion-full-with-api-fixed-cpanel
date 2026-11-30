@@ -2,6 +2,10 @@
 define("DEFINE_MY_ACCESS", true);
 define("DEFINE_DHRU_FILE", true);
 require "../comm.php";
+$autho = (string) ($_REQUEST["autho"] ?? ($_REQUEST["a"] ?? ""));
+if (!empty($config["cron_password"]) && !hash_equals((string) $config["cron_password"], $autho)) {
+    exit("Authentication failed");
+}
 require_once ROOTDIR . "/includes/fun.inc.php";
 require_once ROOTDIR . "/includes/mail.fun.php";
 require_once ROOTDIR . "/" . $admindirpath . "/" . "includes/gallery.comm.php";
@@ -21,13 +25,12 @@ function checkSecurity($basepath)
     unset($txt);
     unset($txtphp);
     unset($MD5FILEARRY);
-    if (0 < count($Regex)) {
+    if (0 < iterator_count($Regex)) {
         echo "Ok<br />";
         foreach ($Regex as $file) {
             if (!preg_match("/templates_c/i", $file[0]) && !preg_match("/templates/i", $file[0]) && !preg_match("/configs\\/config.php/i", $file[0])) {
                 if (preg_match("/tpl.php/i", $file[0]) || preg_match("/setup_/i", $file[0])) {
                     $DELARR[] = $file[0];
-                    unlink($file[0]);
                 } else {
                     $filemd5 = md5_file($file[0]);
                     $filepath = str_replace($basepath, "", $file[0]);

@@ -143,29 +143,19 @@ class no
 }
 function determineIPOnPage()
 {
-    if (checkIPOnpage($_SERVER["HTTP_CF_CONNECTING_IP"])) {
-        return $_SERVER["HTTP_CF_CONNECTING_IP"];
+    global $config;
+    if (!empty($config["trust_proxy_headers"])) {
+        if (!empty($_SERVER["HTTP_CF_CONNECTING_IP"]) && checkIPOnpage($_SERVER["HTTP_CF_CONNECTING_IP"])) {
+            return $_SERVER["HTTP_CF_CONNECTING_IP"];
+        }
+        if (!empty($_SERVER["HTTP_X_FORWARDED_FOR"])) {
+            $ip_array = explode(",", $_SERVER["HTTP_X_FORWARDED_FOR"]);
+            if (checkIPOnpage(trim($ip_array[0]))) {
+                return trim($ip_array[0]);
+            }
+        }
     }
-    if (checkIPOnpage($_SERVER["HTTP_CLIENT_IP"])) {
-        return $_SERVER["HTTP_CLIENT_IP"];
-    }
-    $ip_array = explode(",", $_SERVER["HTTP_X_FORWARDED_FOR"]);
-    if (checkIPOnpage(trim($ip_array[0]))) {
-        return trim($ip_array[0]);
-    }
-    if (checkIPOnpage($_SERVER["HTTP_X_FORWARDED"])) {
-        return $_SERVER["HTTP_X_FORWARDED"];
-    }
-    if (checkIPOnpage($_SERVER["HTTP_X_CLUSTER_CLIENT_IP"])) {
-        return $_SERVER["HTTP_X_CLUSTER_CLIENT_IP"];
-    }
-    if (checkIPOnpage($_SERVER["HTTP_FORWARDED_FOR"])) {
-        return $_SERVER["HTTP_FORWARDED_FOR"];
-    }
-    if (checkIPOnpage($_SERVER["HTTP_FORWARDED"])) {
-        return $_SERVER["HTTP_FORWARDED"];
-    }
-    return $_SERVER["REMOTE_ADDR"];
+    return $_SERVER["REMOTE_ADDR"] ?? "127.0.0.1";
 }
 function checkIPOnpage($ip)
 {

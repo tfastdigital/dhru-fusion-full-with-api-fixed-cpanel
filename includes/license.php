@@ -13,7 +13,7 @@ function CheckLincense($licensekey = "", $localkey = "", $forcechk = false)
     }
     $serverlink = "http://dhru.com/";
     $licensing_secret_key = "6e8a052jaf8ca8hadssdrran5fee44";
-    $check_token = time() . md5(mt_rand(1000000000, 0) . $licensekey);
+    $check_token = time() . md5(mt_rand(0, 1000000000) . $licensekey);
     $checkdate = date("Ymd");
     $usersip = isset($_SERVER["SERVER_ADDR"]) ? $_SERVER["SERVER_ADDR"] : $_SERVER["LOCAL_ADDR"];
     $localkeydays = 15;

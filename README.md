@@ -62,6 +62,15 @@ Deployment-ready Dhru Fusion package with API gateway support, cPanel cron autom
 
 ## History / Changelog
 
+### `v2.0.1` — `2026-11-30`
+* Added [includes/cron2.php](includes/cron2.php) dispatcher with `hash_equals()` `cron_password` verification.
+* Hardened [includes/cron3.php](includes/cron3.php): added `cron_password` auth, fixed PHP 8 `count(RegexIterator)` fatal `TypeError`, and disabled auto-`unlink()`.
+* Fixed PHP 8 `ValueError` (`mt_rand(0, 1000000000)`) in [includes/license.php](includes/license.php).
+* Removed plaintext `$_SESSION["tmp_p"]` and hidden password `<input>` from [admincp/index.php](admincp/index.php) OTP login flow.
+* Hardened `determineIPOnPage()` in [api/index.php](api/index.php) to default to `REMOTE_ADDR` unless `trust_proxy_headers` is enabled.
+* Unified `comm.php` and `Database` to reuse a single MySQLi connection and skip `htmlspecialchars_array` on `API` requests.
+* Replaced `@strftime()` in Smarty `modifier.date_format.php` and `function.html_select_date.php` with `date()`.
+
 ### `v2.0.0` — `2026-11-30` (Commit `280a2a7`)
 * **IonCube Removal & File Reconstruction:**
   * Stripped `3,426` IonCube decoder header blocks across `3,355` PHP files.

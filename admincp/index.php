@@ -120,42 +120,54 @@ if ($reset) {
 }
 $FlagforEntry = true;
 $failedattempt = (int) $config["loginfailed"];
-if (($username || $password) && $FlagforEntry) {
+if ((($username && $password) || ($otp && !empty($_SESSION["otp_pending_admin_id"]))) && $FlagforEntry) {
     if (check_token()) {
         $loginsuccess = false;
-        $username = trim($username);
-        $password = trim($password);
-        $tmppass = $password;
-        $tmpuser = $username;
-        $_SESSION["tmp_p"] = $password;
         $err_output = NULL;
-        if ($username) {
-            if ($password) {
+        $data = null;
+        if ($otp && !empty($_SESSION["otp_pending_admin_id"])) {
+            $pendingId = (int) $_SESSION["otp_pending_admin_id"];
+            $result = dquery("SELECT tbl_admin.*,tbl_admin_access_group.access,tbl_admin_access_group.group_name FROM `tbl_admin`,`tbl_admin_access_group` WHERE tbl_admin.id='" . $pendingId . "' and `status`='0' and tbl_admin.group_id=tbl_admin_access_group.id");
+            $data = mysqli_fetch_assoc($result);
+            $username = $data["username"] ?? "";
+            $tmppass = "";
+            $tmpuser = $username;
+            if ($data) {
+                if (\Google2FA::verify_key($data["seclogin"], $otp)) {
+                    $checkotp = false;
+                    unset($_SESSION["otp_pending_admin_id"]);
+                } else {
+                    $checkotp = true;
+                    echo "<script>alert(\"Wrong OTP\");</script>";
+                }
+            }
+        } else {
+            $username = trim((string) $username);
+            $password = trim((string) $password);
+            $tmppass = $password;
+            $tmpuser = $username;
+            if ($username && $password) {
                 $username = descape($username);
                 $password = descape($password);
                 $password = md5(md5($password) . "9486");
                 $result = dquery("SELECT tbl_admin.*,tbl_admin_access_group.access,tbl_admin_access_group.group_name FROM `tbl_admin`,`tbl_admin_access_group`\n                 WHERE `username`='" . $username . "' and `password`='" . $password . "' and `status`='0' and tbl_admin.group_id=tbl_admin_access_group.id");
                 $data = mysqli_fetch_assoc($result);
-                if ($data) {
-                    if ($data["ip_range"]) {
-                        $ipvalidation = checkIPinList($data["ip_range"], $remote_ip);
-                    } else {
-                        $ipvalidation = false;
-                    }
-                    if ($data["google"] && !$ipvalidation) {
-                        $checkotp = true;
-                        $_SESSION["tmp_u"] = $username;
-                    }
-                    if ($otp) {
-                        if (\Google2FA::verify_key($data["seclogin"], $otp)) {
-                            $checkotp = false;
-                        } else {
-                            echo "                            <script>alert(\"Wrong OTP\");</script>\n                            ";
-                        }
-                    }
-                    if (!$checkotp) {
-                        unset($_SESSION["tmp_u"]);
-                        unset($_SESSION["tmp_p"]);
+            }
+        }
+        if ($data) {
+            if ($data["ip_range"]) {
+                $ipvalidation = checkIPinList($data["ip_range"], $remote_ip);
+            } else {
+                $ipvalidation = false;
+            }
+            if ($data["google"] && !$ipvalidation && !$otp) {
+                $checkotp = true;
+                $_SESSION["tmp_u"] = $username;
+                $_SESSION["otp_pending_admin_id"] = $data["id"];
+            }
+            if (!$checkotp) {
+                unset($_SESSION["tmp_u"]);
+                unset($_SESSION["otp_pending_admin_id"]);
                         $ins = NULL;
                         $ins["username"] = $username;
                         $ins["userid"] = $data["id"];
@@ -222,22 +234,12 @@ if (($username || $password) && $FlagforEntry) {
                         $_cols[0]["titel"] = "IP";
                         $_cols[0]["text"] = "<https://tools.keycdn.com/geo?host=" . $remote_ip . "|" . $remote_ip . ">";
                         $_cols[1]["titel"] = $username;
-                        $_cols[1]["text"] = substr($password, 0, 2, "**");
+                        $_cols[1]["text"] = substr($password, 0, 2) . "**";
                         SlackSendMsg($config["slack_adminloginfailed"], "Invalid administrator login attempt!", "danger", $_cols, true);
                     }
                     echo "                    <script> alert('";
                     echo $LNG["invaliduserpass"];
                     echo "');</script>\n                    ";
-                }
-            } else {
-                echo "                <script> alert('";
-                echo $LNG["passreq"];
-                echo "');</script>\n                ";
-            }
-        } else {
-            echo "            <script> alert('";
-            echo $LNG["usernamereq"];
-            echo "');</script>\n            ";
         }
     } else {
         echo "        <script> alert('";
@@ -309,10 +311,8 @@ if ($action == "remind") {
     echo "\n\n                                            ";
     if ($checkotp) {
         echo "\n                                                <input value=\"\" placeholder=\"Enter OTP\" type=\"password\" name=\"otp\"\n                                                       size=\"30\"/></td>\n                                                <input type=\"hidden\" value=\"";
-        echo $_SESSION["tmp_u"];
-        echo "\" name=\"username\"\n                                                       size=\"30\"\n                                                       class=\"username\"/>\n                                                <input type=\"hidden\" value=\"";
-        echo $_SESSION["tmp_p"];
-        echo "\" name=\"password\"\n                                                       size=\"30\"\n                                                       class=\"username\"/>\n\n                                                ";
+        echo htmlspecialchars((string) ($_SESSION["tmp_u"] ?? ""), ENT_QUOTES, "UTF-8");
+        echo "\" name=\"username\"\n                                                       size=\"30\"\n                                                       class=\"username\"/>\n\n                                                ";
     } else {
         echo "                                                <div class=\"form-group\">\n                                                    <label>Username</label>\n                                                    <input type=\"text\" placeholder=\"Username\" autocomplete=\"off\"\n                                                           class=\"form-control\"\n                                                           id=\"username\" autocomplete=\"off\" value=\"\" tabindex=\"1\"\n                                                           value=\"";
         echo $_COOKIE["FUSION_ADM"];

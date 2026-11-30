@@ -78,8 +78,13 @@ function smarty_modifier_date_format($string, $format = null, $default_date = ''
             }
             $format = str_replace($_win_from, $_win_to, $format);
         }
-        // @ to suppress deprecation errors when running in PHP8.1 or higher.
-        return @strftime($format, $timestamp);
+        $strftimeToDate = [
+            '%Y' => 'Y', '%y' => 'y', '%m' => 'm', '%n' => 'n', '%d' => 'd', '%e' => 'j',
+            '%B' => 'F', '%b' => 'M', '%h' => 'M', '%A' => 'l', '%a' => 'D',
+            '%H' => 'H', '%I' => 'h', '%l' => 'g', '%M' => 'i', '%S' => 's',
+            '%p' => 'A', '%P' => 'a', '%T' => 'H:i:s', '%R' => 'H:i', '%D' => 'm/d/y', '%F' => 'Y-m-d',
+        ];
+        return date(strtr($format, $strftimeToDate), $timestamp);
     } else {
         return date($format, $timestamp);
     }

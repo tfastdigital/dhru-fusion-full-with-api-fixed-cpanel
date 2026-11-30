@@ -90,10 +90,12 @@ if (!defined("COMMSTART")) {
     foreach ($_COOKIE as $reg_globals_key => $reg_globals_value) {
         unset($_REQUEST[$reg_globals_key]);
     }
-    $_GET = htmlspecialchars_array($_GET);
-    $_POST = htmlspecialchars_array($_POST);
-    $_REQUEST = htmlspecialchars_array($_REQUEST);
-    $_COOKIE = htmlspecialchars_array($_COOKIE);
+    if (!defined("API")) {
+        $_GET = htmlspecialchars_array($_GET);
+        $_POST = htmlspecialchars_array($_POST);
+        $_REQUEST = htmlspecialchars_array($_REQUEST);
+        $_COOKIE = htmlspecialchars_array($_COOKIE);
+    }
     if ($_FILES) {
         foreach ($_FILES as $fk => $fv) {
             if (!$_FILES[$fk]["name"]) {
@@ -150,7 +152,7 @@ if (!defined("COMMSTART")) {
             $db->debug = false;
         }
         $db->connect();
-        $db_conn2 = mysqli_connect($config["server"], $config["user"], $config["pass"], $config["database"]);
+        $db_conn2 = $db->getLink();
         if (!$db_conn2) {
             exit("<strong>Critical Error</strong><br>Could not connect to the database");
         }

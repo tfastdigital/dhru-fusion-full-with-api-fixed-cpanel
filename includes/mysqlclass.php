@@ -41,6 +41,10 @@ class Database
         $this->pass = "";
         $this->database = "";
     }
+    public function getLink()
+    {
+        return $this->link_id;
+    }
     public function close()
     {
         if (!mysqli_close($this->link_id)) {
