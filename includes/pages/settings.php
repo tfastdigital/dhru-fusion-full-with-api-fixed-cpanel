@@ -193,6 +193,10 @@ if ($action === "profile") {
     $pagetitle = $lng_languag["masterpin"] ?? "Master Pin";
     $_nav .= "<a href=\"" . _url("settings/pin") . "\">" . $pagetitle . "</a>";
     $templatefile = "client_settings_pin";
+} elseif ($action === "apps") {
+    $pagetitle = $lng_languag["installapp"] ?? "Install App";
+    $_nav .= "<a href=\"" . _url("settings/apps") . "\">" . $pagetitle . "</a>";
+    $templatefile = "client_settings_apps";
 } elseif ($action === "api") {
     $pagetitle = $lng_languag["apiaccess"] ?? "API Access";
     $_nav .= "<a href=\"" . _url("settings/api") . "\">" . $pagetitle . "</a>";

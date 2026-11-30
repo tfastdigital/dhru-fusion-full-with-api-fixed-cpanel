@@ -14,6 +14,10 @@ if (!function_exists("getClientsDetails")) {
             $row["lastname"] = $row["last_name"] ?? "";
             $row["twofa"] = !empty($row["sndlogin"]);
             $row["currency_id"] = (int) ($row["currency"] ?? 1);
+            $decodedTheme = @json_decode((string) ($row["themesettings"] ?? ""), true);
+            if (!is_array($decodedTheme) || !is_array($decodedTheme["column"] ?? null)) {
+                $row["themesettings"] = '{"orderstyle":"","mode":"","column":{"orderid":1,"credit":1,"date":1,"imei":1,"service":1,"status":1,"reply":1}}';
+            }
             $row["access"] = [
                 "imeiservice" => 1,
                 "serverlogservice" => 1,
