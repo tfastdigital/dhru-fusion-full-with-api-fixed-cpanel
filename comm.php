@@ -570,8 +570,14 @@ if (!defined("COMMSTART")) {
         }
         if (defined("AUTOREFRESH") && AUTOREFRESH == "1") {
         }
-        if (defined("CLIENT") && CLIENT == "1" && $_SESSION["uid"]) {
-            if (1800 < time() - $_SESSION["USER_LAST_ACTIVITY"]) {
+        if (!function_exists("_getUserFingerPrint")) {
+            function _getUserFingerPrint()
+            {
+                return md5((string) ($_SERVER["HTTP_USER_AGENT"] ?? "") . "|" . (string) determineIP());
+            }
+        }
+        if (defined("CLIENT") && CLIENT == "1" && !empty($_SESSION["uid"])) {
+            if (!empty($_SESSION["USER_LAST_ACTIVITY"]) && 1800 < time() - (int) $_SESSION["USER_LAST_ACTIVITY"]) {
                 unset($_SESSION["uid"]);
                 unset($_SESSION["fingerprint"]);
                 unset($_COOKIE["x-token"]);
@@ -579,7 +585,7 @@ if (!defined("COMMSTART")) {
             } else {
                 $_SESSION["USER_LAST_ACTIVITY"] = time();
             }
-            if (_getUserFingerPrint() !== $_SESSION["fingerprint"]) {
+            if (!empty($_SESSION["fingerprint"]) && _getUserFingerPrint() !== $_SESSION["fingerprint"]) {
                 unset($_SESSION["uid"]);
                 unset($_SESSION["fingerprint"]);
                 unset($_COOKIE["x-token"]);

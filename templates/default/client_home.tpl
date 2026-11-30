@@ -11,7 +11,7 @@
     {if $ht_ui.show_dashboard_2fa && !$userdetails.twofa}
         <div class="alert ht-alert-2fa d-flex align-items-center justify-content-between mb-4">
             <div><i class="fas fa-shield-alt mr-2"></i><strong>Two-Factor Authentication is disabled.</strong> Protect your account and balance.</div>
-            <a href="client_profile.php" class="btn btn-sm btn-light font-weight-bold">Enable</a>
+            <a href="index.php/settings" class="btn btn-sm btn-light font-weight-bold">Enable</a>
         </div>
     {/if}
 
@@ -28,7 +28,7 @@
                 <div class="ht-card-value text-success mb-2">
                     {$userdetails.currency.prefix} {$userdetails.credit.credit|default:0|string_format:"%.2f"} {$userdetails.currency.suffix}
                 </div>
-                <a href="addfunds.php" class="btn btn-sm ht-btn-crimson"><i class="fas fa-plus-circle mr-1"></i> Buy Credit</a>
+                <a href="index.php/addfunds" class="btn btn-sm ht-btn-crimson"><i class="fas fa-plus-circle mr-1"></i> Buy Credit</a>
             </div>
         </div>
         <div class="col-xl-3 col-md-6 mb-3">
