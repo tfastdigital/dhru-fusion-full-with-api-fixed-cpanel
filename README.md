@@ -50,3 +50,33 @@ Deployment-ready Dhru Fusion package with API gateway support, cPanel cron autom
 * `Options -Indexes` and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) are enabled in `.htaccess`.
 * Remove `installer/` after setup.
 * Always set a strong `cron_password` in `configs/config.php` before enabling cron jobs.
+
+## Versions & Compatibility
+
+| Component | Version / Target | Notes |
+| --- | --- | --- |
+| **Application** | Dhru Fusion `8.1` (Package `6.1.0`) | Plain PHP (IonCube Loader **not** required) |
+| **PHP** | `8.1` – `8.5` (linted on `8.5.12`) | `3,787` PHP files verified with `php -l` (`0` errors) |
+| **Web Server** | Apache `2.4` (with `2.2` fallback) | cPanel / `.htaccess` mod_rewrite, mod_deflate, mod_headers |
+| **Database** | MySQL `5.7+` / MariaDB `10.3+` (`utf8mb4`) | Schemas in `database/` |
+
+## History / Changelog
+
+### `v2.0.0` — `2026-11-30` (Commit `280a2a7`)
+* **IonCube Removal & File Reconstruction:**
+  * Stripped `3,426` IonCube decoder header blocks across `3,355` PHP files.
+  * Replaced `36` IonCube-encoded `index.php` directory guards with plain-PHP `403 Forbidden` stubs.
+  * Replaced `4` IonCube-encoded FPDF font files (`helvetica*.php`) in `includes/pdf/fonts/` with plain-PHP FPDF definitions.
+  * Recreated `includes/pages/testimonial.php` and `includes/pages/widget/getModels.php` in plain PHP with output escaping.
+  * Removed legacy IonCube-encoded `installer_/` directory.
+* **PHP 8.5 Upgrade & Bug Fixes:**
+  * Fixed `3,238` bareword array keys across `347` files and `Mustache/Compiler.php` constant-expression errors.
+  * Replaced removed/deprecated APIs: `each()` (`21`), `money_format()` (`4`), `get_magic_quotes_gpc()` / `get_magic_quotes_runtime()` (`29`), `ereg()` (`2`), `utf8_encode()` / `utf8_decode()` (`304`), `FILTER_SANITIZE_STRING` (`5`), and `strftime()`.
+  * Fixed unparenthesized chained ternaries, unescaped JS quotes in `apisetting.quickadd.php`, and broken `preg_replace()` delimiters in `includes/cron.php` and `includes/pages/viewticket.php`.
+* **Security & Deployment Hardening:**
+  * Removed obfuscated `admincp/digi.php`, unauthenticated `import_db.php` and `fix_missing_tables.php`, and dummy `comm.php` DB variables.
+  * Moved SQL dumps out of the web root into `database/` and blocked HTTP access via `.htaccess`.
+  * Added `configs/config.php.example`, updated `installer/index.php` to generate `$config` safely, hardened session cookies (`SameSite=Lax`, `HttpOnly`, HTTPS `Secure`), and added `hash_equals()` for cron auth.
+
+### `v1.0.0` — Initial Import (Commit `e280645`)
+* Initial repository import of the Dhru Fusion codebase, admin panel, API gateway, installer, templates, modules, and SQL dumps.
