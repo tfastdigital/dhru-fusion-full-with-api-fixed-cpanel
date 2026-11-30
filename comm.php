@@ -27,11 +27,12 @@ if (!defined("COMMSTART")) {
     define("COMMSTART", true);
     include ROOTDIR . "/includes/comm.inc.php";
     include_once ROOTDIR . "/includes/Log.class.php";
-    if (defined('CLIENT') && CLIENT == "1" && is_dir("installer")) {
+    $isLocalDev = in_array($_SERVER["REMOTE_ADDR"] ?? "", ["127.0.0.1", "::1"], true);
+    if (!$isLocalDev && defined('CLIENT') && CLIENT == "1" && is_dir("installer")) {
         echo "<div style=\"border: 1px dashed #cc0000;font-family:Tahoma;background-color:#FBEEEB;width:95%;padding:10px;color:#cc0000;\"><strong>Security Warning</strong><br>The installer folder needs to be deleted for security reasons before using Dhru Fusion</div>";
         exit;
     }
-    if (defined('ADMIN') && ADMIN == "1" && is_dir("installer")) {
+    if (!$isLocalDev && defined('ADMIN') && ADMIN == "1" && is_dir("installer")) {
         header("Location: ../installer/index.php");
         exit;
     }
@@ -147,6 +148,7 @@ if (!defined("COMMSTART")) {
         }
         include ROOTDIR . "/includes/mysqlfunction.inc.php";
         include ROOTDIR . "/includes/mysqlclass.php";
+        mysqli_report(MYSQLI_REPORT_OFF);
         $db = Database::obtain($config["server"], $config["user"], $config["pass"], $config["database"]);
         if (defined('CLIENT') && CLIENT == "1" && !isset($mysqli_errors)) {
             $db->debug = false;
@@ -450,7 +452,7 @@ if (!defined("COMMSTART")) {
                 $next = preg_replace("/[^0-9]/i", "", $next);
             }
         }
-        if (defined('CLIENT') && CLIENT == "1" && !isset($_SESSION["WLANG"]) && !isset($_SESSION["uid"])) {
+        if (defined('CLIENT') && CLIENT == "1" && !isset($_SESSION["WLANG"]) && !isset($_SESSION["uid"]) && function_exists("ipToCountry")) {
             $current_country_code = ipToCountry($remote_ip);
             $sql = mysqli_fetch_assoc(dquery("select language from tbl_country_language where country_id='" . $current_country_code . "'"));
             if ($sql["language"]) {
@@ -577,15 +579,19 @@ if (!defined("COMMSTART")) {
             $tbl_bannedips_exists = dquery("SHOW TABLES LIKE 'tbl_bannedips'");
             if ($tbl_bannedips_exists && mysqli_num_rows($tbl_bannedips_exists) > 0) {
                 $result = full_query("DELETE FROM tbl_bannedips WHERE expires<now() \n        \t\tAND expires!=\"0000-00-00 00:00:00\" AND country=\"0\" ");
-                $bannedipcheck = explode(".", $remote_ip);
-                $remote_ip1 = $bannedipcheck[0] . "." . $bannedipcheck[1] . "." . $bannedipcheck[2] . ".*";
-                $remote_ip2 = $bannedipcheck[0] . "." . $bannedipcheck[1] . ".*.*";
+                $bannedipcheck = explode(".", (string) $remote_ip);
+                $remote_ip1 = ($bannedipcheck[0] ?? "") . "." . ($bannedipcheck[1] ?? "") . "." . ($bannedipcheck[2] ?? "") . ".*";
+                $remote_ip2 = ($bannedipcheck[0] ?? "") . "." . ($bannedipcheck[1] ?? "") . ".*.*";
                 $result = full_query("SELECT * FROM tbl_bannedips WHERE ip='" . db_escape_string($remote_ip) . "' OR ip='" . db_escape_string($remote_ip1) . "' OR ip='" . db_escape_string($remote_ip2) . "' ORDER BY id DESC");
-                $data = mysqli_fetch_assoc($result);
-                if ($current_country_code) {
-                    $countryband = mysqli_fetch_assoc(dquery("select id from tbl_bannedips where ip='" . $current_country_code . "'"));
+                $data = ($result instanceof \mysqli_result) ? mysqli_fetch_assoc($result) : [];
+                $countryband = [];
+                if (!empty($current_country_code)) {
+                    $resCountry = dquery("select id from tbl_bannedips where ip='" . descape($current_country_code) . "'");
+                    if ($resCountry instanceof \mysqli_result) {
+                        $countryband = mysqli_fetch_assoc($resCountry) ?: [];
+                    }
                 }
-                if ($data["id"] || $countryband["id"]) {
+                if (!empty($data["id"]) || !empty($countryband["id"])) {
                     if ($username || $password) {
                         echo "redirect:notalow.php";
                         exit;

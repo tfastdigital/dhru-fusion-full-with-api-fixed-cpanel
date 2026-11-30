@@ -318,10 +318,14 @@ function full_query($query, $time = false, $orderby = "", $type = "single")
         }
     }
     $query_count++;
+    if (!($result instanceof \mysqli_result)) {
+        return $type == "single" ? false : [];
+    }
     if ($type == "single") {
         $result = mysqli_fetch_assoc($result);
         return $result == NULL ? false : $result;
     }
+    $data = [];
     while ($row = mysqli_fetch_assoc($result)) {
         $data[] = $row;
     }

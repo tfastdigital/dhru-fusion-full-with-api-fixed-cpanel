@@ -199,7 +199,9 @@ if (!isset($_SESSION["uid"]) && $config["popbefenable"]) {
     $tempalte_ver["popupcontent"] = $popus["value"];
 }
 $result = mysqli_fetch_assoc(dquery("SELECT *\nFROM `tbl_custom_page` WHERE type='index' and language='" . $lang . "'"));
-$tempalte_ver["indexcontent"] = trim(htmlspecialchars_decode($result["content"]));
+$tempalte_ver["indexcontent"] = trim(htmlspecialchars_decode((string) ($result["content"] ?? "")));
+$companyDisplay = $config["companyname"] ?? ($config["config_site_name"] ?? "Dhru Fusion");
+$tempalte_ver["indexcontent"] = str_replace('{$companyname}', htmlspecialchars((string) $companyDisplay, ENT_QUOTES, "UTF-8"), $tempalte_ver["indexcontent"]);
 if ($cmslink["indexpage"]) {
     $tempalte_ver["indexcontent"] = $tempalte_ver["indexcontent"] . "<span style=\"float: right;\"><a href=\"" . $cmslink["indexpage"] . "\"\ntarget=\"_blank\">Edit Page</a></span>";
 }
