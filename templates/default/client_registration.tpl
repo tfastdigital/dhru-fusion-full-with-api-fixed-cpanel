@@ -197,7 +197,7 @@
                                     <div class="d-actionbar-mobile">
                                         <div class="col">
                                             <button type="button" class="btn btn-primary forward"
-                                                    onclick="checkStep(this,'?validateregistration=1&step=1')">{$lang.next} &nbsp; <i class="fal fa-arrow-right"></i>
+                                                    onclick="checkStep(this,'?validateregistration=1&step=1')">{$lang.next} &nbsp; <i class="fas fa-arrow-right"></i>
                                             </button>
                                         </div>
                                     </div>
@@ -292,7 +292,7 @@
                                                 {*<div class="form-group ">
                                                     <div class="custom-control custom-checkbox">
                                                         <input type="checkbox" class="custom-control-input" onclick="showshipping(this.checked)" id="check-shippinginfo" checked name="shipping" value="1">
-                                                        <label class="custom-control-label" for="check-shippinginfo"> <i class="fal fa-truck"></i> {$lang.shippinginfo}</label>
+                                                        <label class="custom-control-label" for="check-shippinginfo"> <i class="fas fa-truck"></i> {$lang.shippinginfo}</label>
                                                     </div>
 
                                                 </div>
@@ -303,7 +303,7 @@
                                                 <div class="form-group ">
                                                     <div class="custom-control custom-checkbox">
                                                         <input type="checkbox" class="custom-control-input"  id="check-gift" name="gift" value="1">
-                                                        <label class="custom-control-label" for="check-gift"> <i class="fal fa-gift"></i> {$lang.thisgift}</label>
+                                                        <label class="custom-control-label" for="check-gift"> <i class="fas fa-gift"></i> {$lang.thisgift}</label>
                                                     </div>
                                                 </div>*}
                                             {/if}
@@ -315,12 +315,12 @@
 
                                     <div class="d-actionbar-mobile">
                                         <div class="col mr-1">
-                                            <button type="button" class="btn btn-secondary backward"> <i class="fal fa-arrow-left"></i> &nbsp;   {$lang.previous}
+                                            <button type="button" class="btn btn-secondary backward"> <i class="fas fa-arrow-left"></i> &nbsp;   {$lang.previous}
                                             </button>
                                         </div>
                                         <div class="col ml-1">
                                             <button type="button" class="btn btn-primary forward"
-                                                    onclick="checkStep(this,'?validateregistration=1&step=2')"> {$lang.next} &nbsp; <i class="fal fa-arrow-right"></i>
+                                                    onclick="checkStep(this,'?validateregistration=1&step=2')"> {$lang.next} &nbsp; <i class="fas fa-arrow-right"></i>
                                             </button>
                                         </div>
                                     </div>
@@ -435,7 +435,7 @@
                                                     <div class="d-actionbar-mobile">
                                                         <div class="col mr-1">
                                                             <button type="button" class="btn btn-secondary backward">
-                                                                <i class="fal fa-arrow-left"></i> &nbsp;  {$lang.previous}
+                                                                <i class="fas fa-arrow-left"></i> &nbsp;  {$lang.previous}
                                                             </button>
                                                         </div>
                                                         <div class="col ml-1"  id="before-valid-mobile">
@@ -456,7 +456,7 @@
                                                         <div  class="col  ml-1"  id="after-valid-mobile" style="display: none">
                                                             <button type="button" class="btn btn-primary forward"
                                                                     onclick="checkStep(this,'?validateregistration=1&step=3')">
-                                                                {$lang.next}  &nbsp; <i class="fal fa-arrow-right"></i>
+                                                                {$lang.next}  &nbsp; <i class="fas fa-arrow-right"></i>
                                                             </button>
                                                         </div>
 
@@ -467,14 +467,14 @@
                                                 <div class="d-actionbar-mobile">
                                                     <div class="col mr-1">
                                                         <button type="button" class="btn btn-secondary backward">
-                                                            <i class="fal fa-arrow-left"></i> &nbsp;  {$lang.previous}
+                                                            <i class="fas fa-arrow-left"></i> &nbsp;  {$lang.previous}
                                                         </button>
                                                     </div>
 
                                                     <div  class="col ml-1">
                                                         <button type="button" class="btn btn-primary forward"
                                                                 onclick="checkStep(this,'?validateregistration=1&step=3')">
-                                                            {$lang.next} &nbsp; <i class="fal fa-arrow-right"></i>
+                                                            {$lang.next} &nbsp; <i class="fas fa-arrow-right"></i>
                                                         </button>
                                                     </div>
 
@@ -543,7 +543,7 @@
 
                                     <div class="d-actionbar-mobile">
                                         <div class="col mr-1">
-                                            <button type="button" class="btn btn-secondary backward"> <i class="fal fa-arrow-left"></i> &nbsp;  {$lang.previous}
+                                            <button type="button" class="btn btn-secondary backward"> <i class="fas fa-arrow-left"></i> &nbsp;  {$lang.previous}
                                             </button>
                                         </div>
                                         <div class="col ml-1">

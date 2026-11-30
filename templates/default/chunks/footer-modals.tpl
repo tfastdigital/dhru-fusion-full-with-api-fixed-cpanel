@@ -2,9 +2,9 @@
     <div class="modal    hide p-0" id="login"  tabindex='-1'>
         <div class="modal-dialog modal-dialog-centered  modal-md m-auto mw-400">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">{$lang.login} {$lang.toyouraccount} </h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">  <span class="d-none d-md-block">&times;</span><span class="d-block d-md-none"><i class="fal fa-times"></i></span> </button>
+                <div class="modal-header ht-modal-header">
+                    <h5 class="modal-title">{$lang.login|default:'Login'} {$lang.toyouraccount|default:'to Your Account'}</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
                 <div class="modal-body modal-body-login">
                     {include file="templates/default/login.tpl"}

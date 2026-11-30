@@ -7,58 +7,57 @@
 
         <div>
             <div class="alert alert-login"></div>
-            <h5 class="page-title">{$lang.login} {$lang.toyouraccount}</h5>
             <div class="form-group">
                 <div class="input-group">
                     <div class="input-group-prepend">
-                        <span class="input-group-text  border  bg-white"><i class="fal fa-user"></i></span>
+                        <span class="input-group-text border bg-white"><i class="fas fa-user text-muted"></i></span>
                     </div>
-                    <input type="text" autocomplete="off"   name="username" value=""
-                           class="form-control " placeholder="{$lang.username}"/>
+                    <input type="text" autocomplete="off" name="username" value=""
+                           class="form-control" placeholder="{$lang.username|default:'Username / Email'}"/>
                 </div>
             </div>
             <div class="form-group">
                 <div class="input-group">
                     <div class="input-group-prepend">
-                        <span class="input-group-text  border  bg-white"><i class="fal fa-lock"></i></span>
+                        <span class="input-group-text border bg-white"><i class="fas fa-lock text-muted"></i></span>
                     </div>
-                    <input type="password" autocomplete="off"  name="password"
-                           class="form-control " value="" placeholder="{$lang.password}"/>
+                    <input type="password" autocomplete="off" name="password"
+                           class="form-control" value="" placeholder="{$lang.password|default:'Password'}"/>
                 </div>
 
                 {if !$smarty.request.standalone}
                 <div class="text-right">
-                    <div class="cursor-pointer" style="font-size: 14px;padding: 0.2rem 0;" href="{$linkresetpassword}/?standalone=true" data-dismiss="modal" data-target="#modal-ajax"
+                    <div class="cursor-pointer text-muted" style="font-size: 13px;padding: 0.35rem 0;" href="{$linkresetpassword}/?standalone=true" data-dismiss="modal" data-target="#modal-ajax"
                        data-size="modal-md" data-toggle="modal"
-                       data-whatever="Forgot Password">{$lang.forgot} {$lang.password}?</div></div>
+                       data-whatever="Forgot Password">{$lang.forgot|default:'Forgot'} {$lang.password|default:'Password'}?</div></div>
                 {/if}
             </div>
 
         </div>
 
 
-        <div class="form-group  onetimepass" style="display: none">
+        <div class="form-group onetimepass" style="display: none">
 
             <div class="input-group">
                 <div class="input-group-prepend">
-                    <span class="input-group-text border bg-white"><i class="fal fa-lock"></i></span>
+                    <span class="input-group-text border bg-white"><i class="fas fa-lock text-muted"></i></span>
                 </div>
-                <input type="number" class="form-control"  name="seckey" placeholder="OTP"/>
+                <input type="number" class="form-control" name="seckey" placeholder="OTP"/>
             </div>
 
         </div>
 
 
         {if $capthaimage}
-            <div class="form-group  input-captcha">
+            <div class="form-group input-captcha">
                 {$capthaimage}
             </div>
         {/if}
 
             <div class="d-actionbar-mobile">
-        <button type="submit"   value="{$lang.login}"
+        <button type="submit" value="{$lang.login|default:'Login'}"
                 onclick="SubmitFormJSON('#loginbut{$unique_id}','{$actionlogin}','#login_forms{$unique_id}','.alert-login','true','#loader');"
-                class="btn btn-primary w-100" id="loginbut{$unique_id}">{$lang.login}</button>
+                class="btn ht-btn-crimson w-100 py-2" id="loginbut{$unique_id}">{$lang.login|default:'Login'}</button>
 
             </div>
         </div>

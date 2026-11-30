@@ -1,4 +1,5 @@
 <?php
+namespace {
 defined("DEFINE_MY_ACCESS") || exit("Restricted Access");
 
 require_once ROOTDIR . "/includes/smarty/Smarty.class.php";
@@ -56,6 +57,7 @@ if (!function_exists("installclient")) {
         $tempalte_ver["template"] = $tplName;
         $tempalte_ver["themecolor"] = $config["themecolor"] ?? "default";
         $tempalte_ver["siteurl"] = rtrim((string) ($config["site_address"] ?? ""), "/");
+        $tempalte_ver["assiteurl"] = $tempalte_ver["siteurl"] !== "" ? ($tempalte_ver["siteurl"] . "/") : "/";
         $tempalte_ver["companyname"] = $config["companyname"] ?? ($config["config_site_name"] ?? "Dhru Fusion");
         $tempalte_ver["charset"] = $config["charset"] ?? "UTF-8";
         $tempalte_ver["lang"] = $lng_languag ?? [];
@@ -64,6 +66,18 @@ if (!function_exists("installclient")) {
         $tempalte_ver["userdetails"] = $_ClientsDetails ?? [];
         $tempalte_ver["seofriendly"] = (($config["cms_seofriendly"] ?? "") === "on");
         $tempalte_ver["ht_ui"] = getHalabtechUISettings();
+        $tempalte_ver["actionlogin"] = "index.php/widget/save/login";
+        $tempalte_ver["linkresetpassword"] = "index.php/forgetpassword";
+        if (!empty($config["captcha_login"]) && empty($_SESSION["uid"])) {
+            if (!function_exists("createVerification")) {
+                @include_once ROOTDIR . "/includes/pages/widget/verificationimage.php";
+            }
+            $captchaB64 = function_exists("createVerification") ? createVerification("login") : "";
+            $tempalte_ver["capthaimage"] = "<div class=\"d-flex align-items-center\" style=\"gap:10px;\">"
+                . ($captchaB64 !== "" ? "<img src=\"data:image/jpeg;base64," . $captchaB64 . "\" alt=\"Captcha\" style=\"height:40px;border:1px solid #ced4da;border-radius:4px;\" />" : "")
+                . "<input type=\"text\" name=\"verification\" class=\"form-control\" placeholder=\"Verification Code\" autocomplete=\"off\" />"
+                . "</div>";
+        }
         if ($smarty instanceof Smarty) {
             foreach ($tempalte_ver as $k => $v) {
                 $smarty->assign($k, $v);
@@ -114,4 +128,26 @@ if (!function_exists("DisplayOutput")) {
             $smarty->display("footer.tpl");
         }
     }
+}
+
+if (!function_exists("_url")) {
+    function _url($path = "")
+    {
+        global $config;
+        $p = ltrim((string) $path, "/.");
+        if (($config["cms_seofriendly"] ?? "") === "on") {
+            return "./" . $p;
+        }
+        return "./index.php/" . $p;
+    }
+}
+}
+
+namespace ns {
+if (!function_exists("ns\\_url")) {
+    function _url($path = "")
+    {
+        return \_url($path);
+    }
+}
 }

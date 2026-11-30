@@ -305,3 +305,56 @@ body.ht-theme.ht-dark .ht-footer-heading::after {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     text-decoration: none !important;
 }
+
+/* HalabTech Login Modal & Registration Page */
+.ht-modal-header {
+    background: var(--ht-charcoal) !important;
+    color: #ffffff !important;
+    border-bottom: none;
+}
+.ht-modal-header .close {
+    color: #ffffff;
+    opacity: 0.9;
+}
+.page-login .card {
+    border: none;
+    box-shadow: none;
+}
+.card-registration {
+    background: var(--ht-card-bg);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    padding: 32px 24px;
+    max-width: 780px;
+    margin: 0 auto;
+}
+.card-registration .nav-wizard {
+    border-bottom: none;
+    display: flex;
+    gap: 8px;
+}
+.card-registration .nav-wizard .nav-item {
+    flex: 1;
+}
+.card-registration .nav-wizard .nav-link {
+    height: 4px;
+    padding: 0;
+    background: #e0e2e6;
+    border: none;
+    border-radius: 2px;
+}
+.card-registration .nav-wizard .nav-item.checked .nav-link,
+.card-registration .nav-wizard .nav-link.active {
+    background: var(--ht-charcoal);
+}
+.card-registration .btn-primary,
+.card-registration .btn-secondary,
+.card-registration .nexttab,
+.card-registration .next-step,
+.page-login .btn-primary {
+    background: var(--ht-crimson) !important;
+    border-color: var(--ht-crimson) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}

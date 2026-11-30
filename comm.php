@@ -471,32 +471,29 @@ if (!defined("COMMSTART")) {
             }
         }
         if (defined('CLIENT') && CLIENT == "1" || (defined('API') && API == "1")) {
-            if ($_SESSION["WLANG"]) {
-                ob_start();
-                if (file_exists(ROOTDIR . "/" . $config["lang_folder"] . "/" . $_SESSION["WLANG"] . ".custom.txt")) {
-                    include ROOTDIR . "/" . $config["lang_folder"] . "/" . $_SESSION["WLANG"] . ".custom.txt";
-                } else {
-                    if (file_exists(ROOTDIR . "/" . $config["lang_folder"] . "/" . $_SESSION["WLANG"] . ".txt")) {
-                        include ROOTDIR . "/" . $config["lang_folder"] . "/" . $_SESSION["WLANG"] . ".txt";
-                    } else {
-                        include ROOTDIR . "/" . $config["lang_folder"] . "/English.txt";
-                    }
-                }
-            } else {
-                ob_start();
-                if (file_exists(ROOTDIR . "/" . $config["lang_folder"] . "/" . $config["language"] . ".custom.txt")) {
-                    include ROOTDIR . "/" . $config["lang_folder"] . "/" . $config["language"] . ".custom.txt";
-                } else {
-                    if (file_exists(ROOTDIR . "/" . $config["lang_folder"] . "/" . $config["language"] . ".txt")) {
-                        include ROOTDIR . "/" . $config["lang_folder"] . "/" . $config["language"] . ".txt";
-                    } else {
-                        include ROOTDIR . "/" . $config["lang_folder"] . "/English.txt";
-                    }
-                }
+            $langDir = ROOTDIR . "/" . (!empty($config["lang_folder"]) ? $config["lang_folder"] : "language");
+            $selLang = !empty($_SESSION["WLANG"]) ? $_SESSION["WLANG"] : (!empty($config["language"]) ? $config["language"] : "English");
+            $selLang = preg_replace("/[^0-9a-zA-Z_-]/", "", (string) $selLang);
+            $loadedJson = false;
+            ob_start();
+            if (file_exists($langDir . "/" . $selLang . ".custom.txt")) {
+                include $langDir . "/" . $selLang . ".custom.txt";
+            } elseif (file_exists($langDir . "/" . $selLang . ".txt")) {
+                include $langDir . "/" . $selLang . ".txt";
+            } elseif (file_exists($langDir . "/" . $selLang . ".json")) {
+                $lng_languag = json_decode((string) file_get_contents($langDir . "/" . $selLang . ".json"), true) ?: [];
+                $loadedJson = true;
+            } elseif (file_exists($langDir . "/English.txt")) {
+                include $langDir . "/English.txt";
+            } elseif (file_exists($langDir . "/English.json")) {
+                $lng_languag = json_decode((string) file_get_contents($langDir . "/English.json"), true) ?: [];
+                $loadedJson = true;
             }
             $lang_cont = ob_get_contents();
             ob_end_clean();
-            eval($lang_cont);
+            if (!$loadedJson && trim($lang_cont) !== "") {
+                eval($lang_cont);
+            }
         }
         if (!$pagelimit) {
             $pagelimit = $config["default_page_limit"];
