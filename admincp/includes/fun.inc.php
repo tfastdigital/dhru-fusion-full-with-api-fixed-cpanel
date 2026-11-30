@@ -53,7 +53,7 @@ function DiscplyOutputAdmin($template, $pagetitle, $mobilebrowser)
     } else {
         $mobilebrowser = NULL;
     }
-    $admin_template = $_SESSION["admin_template"];
+    $admin_template = !empty($_SESSION["admin_template"]) ? $_SESSION["admin_template"] : "default2";
     $token = generate_token("plain");
     if ($fileverioncheck == "6.1.0") {
         include_once "templates/" . $admin_template . "/header" . $mobilebrowser . ".php";
@@ -69,7 +69,13 @@ function DiscplyOutputAdmin($template, $pagetitle, $mobilebrowser)
 function checkPagePermission($pageid, $dontshowmessage = true)
 {
     global $LNG;
-    if (in_array($pageid, explode(",", $_SESSION["page_access"]))) {
+    if (empty($_SESSION["page_access"]) && !empty($_SESSION["adminid"])) {
+        $resPerm = dquery("SELECT g.access FROM `tbl_admin` a INNER JOIN `tbl_admin_access_group` g ON a.group_id=g.id WHERE a.id='" . (int) $_SESSION["adminid"] . "' LIMIT 1");
+        if ($resPerm instanceof \mysqli_result && ($rowPerm = mysqli_fetch_assoc($resPerm))) {
+            $_SESSION["page_access"] = $rowPerm["access"] ?? "";
+        }
+    }
+    if (in_array($pageid, explode(",", (string) ($_SESSION["page_access"] ?? "")))) {
         return true;
     }
     if ($dontshowmessage) {
@@ -77,6 +83,20 @@ function checkPagePermission($pageid, $dontshowmessage = true)
         exit;
     }
     return false;
+}
+if (!function_exists("saveConfigers")) {
+    function saveConfigers($attr, $value, $attribute = "")
+    {
+        $attrEsc = descape((string) $attr);
+        $valStr = is_array($value) ? serialize($value) : (string) $value;
+        $valEsc = descape($valStr);
+        $exists = dquery("SELECT `id` FROM `tbl_configer` WHERE `attribute`='" . $attrEsc . "' LIMIT 1");
+        if ($exists instanceof \mysqli_result && mysqli_num_rows($exists) > 0) {
+            dquery("UPDATE `tbl_configer` SET `value`='" . $valEsc . "' WHERE `attribute`='" . $attrEsc . "'");
+        } else {
+            dquery("INSERT INTO `tbl_configer` (`attribute`, `value`) VALUES ('" . $attrEsc . "', '" . $valEsc . "')");
+        }
+    }
 }
 function saveSettings($attr, $value, $attribute = "")
 {

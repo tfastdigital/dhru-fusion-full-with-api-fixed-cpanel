@@ -16,46 +16,13 @@ global $liteplus;
 global $versioncatch;
 $lite = $WhiteLabel = $liteplus = $versioncatch = false;
 $addons = [];
-try {
-    $licinfo = "ads";
-    if ($debug_output) {
-        echo "<textarea cols=100 rows=20>";
-        print_r($licinfo);
-        echo "</textarea>";
-    }
-    if (1==1) {
-      
-        
-       
-        if (1==1) {
-            $lite = false;
-        } else {
-            if (1==1) {
-                $liteplus = false;
-            }
-        }
-       
-            if (1==1) {
-                $WhiteLabel = false;
-            }
-        
-        if (1==1) {
-            $addons = $licinfo["addons"];
-        }
-        if ($devmode) {
-            $versioncatch = md5(time());
-        } else {
-            $versioncatch = $licinfo["version"]["release"];
-        }
-        if ($config["release_candidate"] == "BETA") {
-            $versioncatch = md5(time());
-        }
-    } else {
-         $versioncatch = md5(time());
-    }
-} catch (\Exception $e) {
-  $versioncatch = md5(time());
-}
+$licinfo = [
+    "status" => "Active",
+    "addons" => [],
+    "version" => ["release" => "8.1"],
+];
+$addons = $licinfo["addons"];
+$versioncatch = !empty($devmode) || (($config["release_candidate"] ?? "") == "BETA") ? md5(time()) : "8.1";
 if (mysqli_num_rows(dquery("select id from tbl_services_imei")) != 0 && mysqli_num_rows(dquery("select pricingid from tbl_service_pricing")) == 0) {
     include "includes/pages/newpricingmigration.php";
     exit;

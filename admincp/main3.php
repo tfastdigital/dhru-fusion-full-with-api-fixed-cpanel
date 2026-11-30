@@ -18,7 +18,7 @@ global $versioncatch;
 $lite = $WhiteLabel = $liteplus = $versioncatch = false;
 $addons = [];
 try {
-    $licinfo = "asd";
+    $licinfo = ["status" => "Active", "productid" => "", "releasecandidate" => "8.1", "addons" => [], "version" => ["release" => "8.1"]];
     if ($debug_output) {
         echo "<textarea cols=100 rows=20>";
         print_r($licinfo);

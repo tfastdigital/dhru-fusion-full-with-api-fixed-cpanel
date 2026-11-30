@@ -45,7 +45,7 @@ while ($row = mysqli_fetch_assoc($sql)) {
 echo "     \n                 <small>Last Login ip : ";
 echo $ip;
 echo "</small>   <br />\n                 <small>Last Login Time : ";
-echo date("d-m-Y h:i", $date);
+echo date("d-m-Y h:i", (int) ($date ?? time()));
 echo "</small>          \n                 <div style=\"height: 1px;border-top: #ccc solid 1px;margin:10px 0\"></div>\n                \n                <a href=\"";
 echo $config["site_address"];
 echo "\" target=\"_blank\">";

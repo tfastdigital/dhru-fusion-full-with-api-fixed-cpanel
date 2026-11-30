@@ -162,14 +162,21 @@ if (!defined("COMMSTART")) {
         // dquery("SET sql_mode = ''");
         // @mysqli_query($db_conn2, "SET SESSION sql_mode = ''");
         mysqli_set_charset($db_conn2, "utf8mb4");
-        $DB_HOST = "localhost";
-        $DB_NAME = "admin_test";
+        $fileConfig = is_array($config ?? null) ? $config : [];
         $remote_ip = determineIP();
         $config = [];
         $result = mysqli_fetch_assoc(select_query("tbl_settings", "", ["attribute" => "config"]));
         $config = isset($result["value"]) ? @unserialize($result["value"]) : [];
         if (!is_array($config)) {
             $config = [];
+        }
+        foreach (["server", "user", "pass", "database", "site_address", "admin_directory", "config_template_c", "cron_password"] as $_cfgKey) {
+            if (!empty($fileConfig[$_cfgKey])) {
+                $config[$_cfgKey] = $fileConfig[$_cfgKey];
+            }
+        }
+        if (empty($config["admin_directory"])) {
+            $config["admin_directory"] = "admincp";
         }
         if ($config["quick_checkout"] != "disable" && $config["quick_checkout"] != 5) {
             $config["quick_checkout"] = 4;
@@ -228,8 +235,12 @@ if (!defined("COMMSTART")) {
         if ($tbl_visitors_exists && mysqli_num_rows($tbl_visitors_exists) > 0) {
             dquery("DELETE FROM tbl_visitors WHERE (time+300)<'" . $time . "'");
         }
-        if ($admindirpath) {
+        if (!empty($admindirpath)) {
             $config["admin_directory"] = $admindirpath;
+        } elseif (!empty($fileConfig["admin_directory"])) {
+            $config["admin_directory"] = $fileConfig["admin_directory"];
+        } elseif (is_dir(ROOTDIR . "/admincp")) {
+            $config["admin_directory"] = "admincp";
         } else {
             $config["admin_directory"] = "admin";
         }
@@ -515,8 +526,8 @@ if (!defined("COMMSTART")) {
         }
         if (defined('ADMIN') && ADMIN == "1") {
             $_SESSION["currency_admin"] = $_SESSION["system_default_currency"];
-            if (!$_SESSION["admin_template"]) {
-                $_SESSION["admin_template"] = $config["admin_template"];
+            if (empty($_SESSION["admin_template"]) || !is_dir(ROOTDIR . "/" . $config["admin_directory"] . "/templates/" . $_SESSION["admin_template"])) {
+                $_SESSION["admin_template"] = !empty($config["admin_template"]) && is_dir(ROOTDIR . "/" . $config["admin_directory"] . "/templates/" . $config["admin_template"]) ? $config["admin_template"] : "default2";
             }
             if ($selectadminlanguage) {
                 $_SESSION["admin_language"] = $selectadminlanguage;

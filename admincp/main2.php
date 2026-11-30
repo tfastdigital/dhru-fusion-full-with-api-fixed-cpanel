@@ -23,7 +23,7 @@ if (!checkAdminlogin() || !$_SESSION["adminid"]) {
 include ROOTDIR . "/includes/mobiledevice.inc.php";
 $mobilebrowser = mobile_device_detect();
 global $lite;
-$licinfo = "zxx";
+$licinfo = ["status" => "Active", "productid" => "", "releasecandidate" => "8.1", "addons" => [], "version" => ["release" => "8.1"]];
 if ($devmode) {
     $versioncatch = time();
 } else {
